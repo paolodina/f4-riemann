@@ -77,12 +77,12 @@ obiettivo.
 | `scripts/certify_f4_near_zero.py` | certificazione su `[0,0.0005]` | `dps=300`, `K=50`, `DELTA=5e-4`, `N_THETA=20` | **[V]** eseguito 2026-12-03; log in `results/logs/` |
 | `scripts/certify_m0_complex_bound.py` | `M0` su `|t|≤0.08` e propagazione `0.08→0.04` con `d=0.01` | `dps=120`, 50 termini | **[V]** eseguito 2026-12-03; `M4=4.45215307477032e117` |
 | `scripts/audit_direct_eval.py` | valutazione diretta di `f1..f4` e `W1..W5` in un punto `t` dalla serie theta | `dps=300`, `N_THETA=30`, `MAX_DERIV=8` | **[V]** nuovo 2026-12-03; controllo numerico, non certificato |
-| `scripts/check_asymptotic_constants.py` | costanti di base del lemma asintotico a `T=0.2` | `dps=120` | **[V]** nuovo 2026-12-03; `C0=2.505`, `K_C=1.788`, `K_ρ=3.30` |
+| `scripts/archive/check_asymptotic_constants.py` | costanti di base del lemma asintotico a `T=0.2` (alternativa storica) | `dps=120` | **[V]** nuovo 2026-12-03; archiviato |
 | `scripts/verify_p4_shift.py` | certificato `P4>0` per `x≥√0.2` con shift positivo | `dps=220` | **[V]** 2026-12-04; 736 coefficienti, minimo `4.135e19` |
-| `scripts/script_non_so_a_cosa_e_se_servono/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** dipende da `M4_BOUND`; bug `rlo` |
-| `scripts/script_non_so_a_cosa_e_se_servono/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** prototipo, fuori dalla catena |
-| `scripts/script_non_so_a_cosa_e_se_servono/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** prototipo |
-| `scripts/script_non_so_a_cosa_e_se_servono/f4_0.py` | certificazione puntuale di `f4(0)` e diagnostica | `J_MAX=12`, 12 termini | **[R]** prototipo |
+| `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
+| `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
+| `scripts/archive/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** archiviato |
+| `scripts/archive/f4_0.py` | certificazione puntuale di `f4(0)` e diagnostica | `J_MAX=12`, 12 termini | **[R]** archiviato |
 
 ### 2.3 Risultati
 
@@ -195,7 +195,8 @@ le foglie non vengono esportate. Consiglio: in una copia dello script, scrivere
 
 ### 4.5 Bug di rigore `rlo` [V]
 
-In `scan_f4_positive.py:160` (e nella copia `fa.py:125`), `compute_tail` usa
+In `scripts/archive/scan_f4_positive.py:160` (e nella copia
+`scripts/archive/fa.py:125`), `compute_tail` usa
 
 ```python
 rlo ** (ell - 2 * k)
@@ -438,8 +439,8 @@ per concludere `f4(s)>0`.
   `scripts/audit_direct_eval.py` e le griglie dirette; `f4>0` su `[0.0005,10]`
   (evidenza numerica); secondo giro di risposte ChatGPT archiviato.
 - **2026-12-03** — bozza del lemma asintotico `docs/ASYMPTOTIC.md` e
-  `scripts/check_asymptotic_constants.py`; a `T=0.2` il rapporto critico
-  stimato è `≈0.51<1`.
+  `scripts/archive/check_asymptotic_constants.py`; a `T=0.2` il rapporto
+  critico stimato è `≈0.51<1`.
 - **2026-12-04** — certificato `P4>0` per `x≥√0.2`: 736 coefficienti shiftati,
   tutti positivi (minimo `4.135e19`), `scripts/verify_p4_shift.py`. Resta la
   coda `s−s_1`.

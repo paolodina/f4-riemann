@@ -73,8 +73,11 @@ results/    CSV prodotti dagli scan
 - `docs/`: `STATUS.md`, `HANDOFF.md`, `MATHEMATICS.md`, `COMPUTATIONAL_METHOD.md`,
   `OPEN_ISSUES.md`, `PROOF_STRUCTURE.md`.
 - `scripts/`: `certify_f4_full_interval.py`, `certify_f4_near_zero.py`,
-  `certify_m0_complex_bound.py`; in `script_non_so_a_cosa_e_se_servono/` i
-  prototipi (`scan_f4_positive.py`, `fa.py`, `f4_foo.py`, `f4_0.py`).
+  `certify_m0_complex_bound.py`, `audit_direct_eval.py`,
+  `verify_p4_shift.py`, `asymptotic_p4.py`.
+- `scripts/archive/`: prototipi storici (`scan_f4_positive.py`, `fa.py`,
+  `f4_foo.py`, `f4_0.py`, `check_asymptotic_constants.py`), con README di
+  provenienza; non fanno parte della catena attuale.
 - `results/`: due scan completi da 9500 righe, due tentativi falliti e
   `results/logs/` con gli stdout dei run di riproduzione; vedi `docs/STATUS.md`
   per la provenienza.
@@ -94,8 +97,9 @@ uv sync  # opzionale: riallinea .venv a uv.lock
 
 Avvertenze:
 
-- `scan_f4_positive.py` apre `f4_scan_verified_0005_001.csv` in **scrittura**
-  nella directory corrente: non eseguirlo da `results/` senza backup.
+- `scripts/archive/scan_f4_positive.py` apre `f4_scan_verified_0005_001.csv`
+  in **scrittura** nella directory corrente: non eseguirlo da `results/` senza
+  backup.
 - `certify_f4_full_interval.py` non salva le foglie certificate su file; per ora
   stampa solo il riepilogo.
 

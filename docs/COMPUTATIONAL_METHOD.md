@@ -630,27 +630,32 @@ Gli script principali sono:
 certify_f4_full_interval.py
 certify_f4_near_zero.py
 certify_m0_complex_bound.py
-scan_f4_positive.py
+audit_direct_eval.py
+verify_p4_shift.py
+asymptotic_p4.py
+```
+
+Lo scan storico e i prototipi sono in `scripts/archive/` (vedi il README della
+cartella):
+
+```text
+scripts/archive/scan_f4_positive.py
+scripts/archive/check_asymptotic_constants.py
+scripts/archive/f4_0.py
+scripts/archive/f4_foo.py
+scripts/archive/fa.py
 ```
 
 File di risultato:
 
 ```text
-f4_scan_verified_0005_001.csv
-f4_taylor_cauchy_0005_001.csv
+results/f4_scan_verified_0005_001.csv
+results/f4_taylor_cauchy_0005_001.csv
+results/f4_scan_0005_001.csv
+results/f4_scan.csv
 ```
 
-Altri file presenti nella directory:
-
-```text
-f4_0.py
-f4_foo.py
-f4_scan_0005_001.csv
-f4_scan.csv
-fa.py
-```
-
-Non eliminarli prima di averne verificato il contenuto e la provenienza.
+Non eliminare i file di risultato prima di averne verificato la provenienza.
 
 ---
 

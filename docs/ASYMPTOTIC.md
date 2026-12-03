@@ -273,8 +273,8 @@ R_0:=9x+2\log\pi+\log(2-3/y).
 La coda modifica `R_0` di `\log(1+\varepsilon)`, esponenzialmente piccolo
 (Lemma 3.1), e non cambia le costanti in modo significativo.
 
-A `T=0.2` (`x=0.4472136`, `y=18.794876`) lo script
-`scripts/check_asymptotic_constants.py` dà:
+A `T=0.2` (`x=0.4472136`, `y=18.794876`) lo script archiviato
+`scripts/archive/check_asymptotic_constants.py` dà:
 
 | Quantità | Valore |
 |---|---:|

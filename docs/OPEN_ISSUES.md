@@ -43,7 +43,7 @@ Prima di proseguire è necessario recuperare e verificare i sorgenti effettivi d
 certify_f4_full_interval.py
 certify_f4_near_zero.py
 certify_m0_complex_bound.py
-scan_f4_positive.py
+scripts/archive/scan_f4_positive.py
 ```
 
 La verifica deve riguardare:
