@@ -4,13 +4,14 @@
 **Natura:** fotografia dello stato attuale. Non sostituisce `MATHEMATICS.md`,
 `COMPUTATIONAL_METHOD.md` e `OPEN_ISSUES.md`; li collega e registra che cosa è
 stato verificato, che cosa è assunto e che cosa manca. È stata costruita
-consolidando i documenti esistenti e un controllo di lettura di script e CSV;
-gli script non sono stati eseguiti.
+consolidando i documenti esistenti, un controllo di lettura di script e CSV e,
+dal 2026-12-03, la riproduzione dei tre run principali, la verifica del paper di
+Sra e una valutazione diretta di `f4`.
 
 Legenda:
 
 - **[R]** riportato in documenti o script, non riprodotto in questa sessione.
-- **[V]** verificato in questa sessione con controllo di lettura o sui dati.
+- **[V]** verificato con controllo di lettura, sui dati o per riproduzione.
 - **[A]** assunto, o dipendente da un maggiorante non verificato.
 - **[M]** mancante.
 
@@ -51,14 +52,17 @@ dell'ipotesi di Riemann.
 | `OPEN_ISSUES.md` | roadmap e criteri di completamento | da aggiornare dopo l'audit |
 | `PROOF_STRUCTURE.md` | struttura editoriale della futura dimostrazione | pianificazione preliminare |
 | `STATUS.md` | questo documento | stato consolidato |
+| `provenance/2026-12-03_chatgpt_qa.md` | risposte della sessione ChatGPT, primo giro | provenienza |
+| `provenance/2026-12-03_chatgpt_qa_2.md` | risposte della sessione ChatGPT, secondo giro | formule, errata, bibliografia |
 
 ### 2.2 Script
 
 | File | Ruolo | Parametri principali | Stato |
 |---|---|---|---|
-| `scripts/certify_f4_full_interval.py` | certificazione su `[0,0.01]`: Taylor globale in 0, resto di Cauchy, bisezione adattiva | `dps=800`, `K=160`, `N_THETA=50`, `N_CAUCHY=100`, `RHO_IN=0.20`, `RHO_OUT=0.30` | **[R]** non eseguito; non salva le foglie |
-| `scripts/certify_f4_near_zero.py` | certificazione su `[0,0.0005]` | `dps=300`, `K=50`, `DELTA=5e-4`, `N_THETA=20` | **[R]** non eseguito |
-| `scripts/certify_m0_complex_bound.py` | `M0` su `|t|≤0.08` e propagazione `0.08→0.04` con `d=0.01` | `dps=120`, 50 termini | **[R]** non eseguito; valore `M4` da confermare |
+| `scripts/certify_f4_full_interval.py` | certificazione su `[0,0.01]`: Taylor globale in 0, resto di Cauchy, bisezione adattiva | `dps=800`, `K=160`, `N_THETA=50`, `N_CAUCHY=100`, `RHO_IN=0.20`, `RHO_OUT=0.30` | **[V]** eseguito 2026-12-03; log in `results/logs/`; non salva le foglie |
+| `scripts/certify_f4_near_zero.py` | certificazione su `[0,0.0005]` | `dps=300`, `K=50`, `DELTA=5e-4`, `N_THETA=20` | **[V]** eseguito 2026-12-03; log in `results/logs/` |
+| `scripts/certify_m0_complex_bound.py` | `M0` su `|t|≤0.08` e propagazione `0.08→0.04` con `d=0.01` | `dps=120`, 50 termini | **[V]** eseguito 2026-12-03; `M4=4.45215307477032e117` |
+| `scripts/audit_direct_eval.py` | valutazione diretta di `f1..f4` e `W1..W5` in un punto `t` dalla serie theta | `dps=300`, `N_THETA=30`, `MAX_DERIV=8` | **[V]** nuovo 2026-12-03; controllo numerico, non certificato |
 | `scripts/script_non_so_a_cosa_e_se_servono/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/script_non_so_a_cosa_e_se_servono/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** prototipo, fuori dalla catena |
 | `scripts/script_non_so_a_cosa_e_se_servono/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** prototipo |
@@ -68,35 +72,45 @@ dell'ipotesi di Riemann.
 
 | File | Righe | Contenuto | Stato |
 |---|---:|---|---|
-| `results/f4_scan_verified_0005_001.csv` | 9500 | scan `[0.0005,0.01]`, tutte `CONDITIONALLY_CERTIFIED`, min lower `1.250493e28` | **[V]** struttura; **[A]** `M4` |
-| `results/f4_taylor_cauchy_0005_001.csv` | 9500 | stesse statistiche di sintesi, md5 diverso | **[V]** struttura; provenienza della differenza da documentare |
+| `results/f4_scan_verified_0005_001.csv` | 9500 | scan `[0.0005,0.01]`, tutte `CONDITIONALLY_CERTIFIED`, min lower `1.250493e28`; run con `M4 ≈ 4.45215e117` | **[V]** struttura; **[A]** `M4` |
+| `results/f4_taylor_cauchy_0005_001.csv` | 9500 | stesse colonne e statistiche, tranne `lower/upper/remainder`; run con `M4` implicito `≈ 1.51771e112` | **[V]** struttura; **[A]** `M4` |
 | `results/f4_scan.csv` | 1 | `[1e-6,1.0001e-6]`, `NOT_CERTIFIED`, lower ≈ `-3.0e120`, resto ≈ `3.0e120` | **[V]** tentativo fallito |
 | `results/f4_scan_0005_001.csv` | 1 | `[5e-4,5.01e-4]`, `NOT_CERTIFIED`, lower ≈ `-4.8e114`, resto ≈ `4.8e114` | **[V]** tentativo fallito |
 
+I log delle valutazioni dirette sono in
+`results/logs/2026-12-03_audit_direct_eval_{grid,fine,magnitudes}.log`.
+
 ### 2.4 Mancanti
 
-- **[M]** sorgente e CSV dello scan `[0.01,0.2]`.
-- **[M]** export della conversazione ChatGPT.
-- **[M]** stdout completi delle esecuzioni precedenti.
-- **[M]** provenienza della differenza tra i due CSV da 9500 righe.
+- **[M]** sorgente, metodo e CSV dello scan `[0.01,0.2]`: non recuperabili; il
+  claim è declassato a non supportato.
+- **[M]** export completo della conversazione ChatGPT; le risposte alle domande
+  di provenienza sono in `docs/provenance/2026-12-03_chatgpt_qa.md`.
+- **[M]** stdout delle esecuzioni precedenti al 2026-12-03; quelli del
+  2026-12-03 sono in `results/logs/`.
+- **[M]** certificato formale di `f4>0` oltre `[0,0.01]`; per ora c'è solo la
+  valutazione numerica diretta (§4.13).
 - **[M]** `fa.py` e `src/fa/` citati da `HANDOFF`: non presenti nel worktree.
   I sorgenti originali del vecchio pacchetto esistono in `/tmp/fa` (fuori dal
   repo); non sono più richiesti dopo la decisione di progetto virtuale.
 
 ---
 
-## 3. Risultati computazionali riportati
+## 3. Risultati computazionali: riportati e riprodotti
 
-| Dominio | Metodo | Parametri | Esito riportato | Stato |
+| Dominio | Metodo | Parametri | Esito | Stato |
 |---|---|---|---|---|
-| `[0, 0.0005]` | Taylor + Cauchy | `K=50`, `N_THETA=20`, `dps=300` | lower `≈ 3.9019e30` | **[R]** da auditare |
-| `[0.0005, 0.01]` | scan Taylor–Cauchy, 9500 intervalli | `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02` | tutte condizionatamente certificate; min lower `≈ 1.250493e28` | **[A]** `M4_BOUND` |
-| `[0, 0.01]` | Taylor globale + Cauchy + bisezione | `K=160`, `N_THETA=50`, `dps=800` | 15 elaborati, 8 foglie, 0 fallimenti; resto `≈ 2.3676e15`; min lower `≈ 9.89e27` | **[R]** da auditare |
-| `[0.01, 0.2]` | scan Arb dichiarato | sconosciuti | positivo | **[M]** sorgente/CSV |
+| `[0, 0.0005]` | Taylor + Cauchy | `K=50`, `N_THETA=20`, `dps=300` | lower `≈ 3.901919e30` | **[V]** riprodotto 2026-12-03 |
+| `[0.0005, 0.01]` | scan Taylor–Cauchy, 9500 intervalli | `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02` | tutte condizionatamente certificate; min lower `≈ 1.250493e28` | **[A]** `M4_BOUND`; CSV non rieseguiti |
+| `[0, 0.01]` | Taylor globale + Cauchy + bisezione | `K=160`, `N_THETA=50`, `dps=800` | 15 elaborati, 8 foglie, 0 fallimenti; resto `≈ 2.3676e15`; min lower `≈ 9.890567e27` | **[V]** riprodotto 2026-12-03 |
+| `[0.01, 0.2]` | scan Arb dichiarato | sconosciuti | non recuperabile | **[M]** non supportato; da rifare |
 | `[0.2, +∞)` | — | — | — | aperto |
 
 Valori di riferimento riportati dal main script: `M_s ≈ 2929.156422`,
 `M4 ≈ 1.5171716740070136e112`, `T/R_IN = 0.25`.
+
+Valutazione diretta (non certificata, §4.13): `f4>0` su tutti i punti
+campionati tra `0.0005` e `10`.
 
 ---
 
@@ -113,9 +127,14 @@ Ho parsato i centri degli intervalli Arb e verificato, per entrambi i file da
 - tutte le righe hanno stato `CONDITIONALLY_CERTIFIED`;
 - minimo lower `1.250493e28`, coerente con `f4(0.01) ≈ 1.2504935822e28`.
 
-I due file hanno md5 diverso ma le stesse statistiche di sintesi; la differenza
-non è documentata (formattazione o run diverso). Va chiarita prima di citarli
-come due certificazioni indipendenti.
+I due file differiscono **solo** nelle colonne `lower`, `upper` e `remainder`;
+`index`, `A`, `B`, `center_value`, `variation` e `status` sono identici. Il
+rapporto dei resti è costante su tutte le righe (`2.933465085639e5`), coerente
+con il rapporto tra i due `M4` (`4.452153e117 / 1.517711e112 ≈ 2.9335e5`).
+Quindi non sono due certificazioni indipendenti: sono due run dello stesso scan
+con maggioranti diversi. `f4_scan_verified_0005_001.csv` corrisponde al `M4` più
+grossolano (`≈ 4.45215e117`); `f4_taylor_cauchy_0005_001.csv` a quello più
+stretto (`M4` implicito `≈ 1.51771e112`).
 
 ### 4.2 CSV piccoli [V]
 
@@ -131,19 +150,23 @@ corretta per costruzione. Il problema non è la copertura, ma l'auditabilità:
 le foglie non vengono esportate. Consiglio: in una copia dello script, scrivere
 `left,right,lower,depth` in un CSV.
 
-### 4.4 `M_s` e `M4` [V: aritmetica a mano; A: non eseguiti]
+### 4.4 `M_s` e `M4` [V: eseguiti il 2026-12-03]
 
-- `M_s ≈ 2929.156` con `ρ=0.3`: la formula `M_Φ(ρ)` e i termini dominanti sono
-  coerenti con un calcolo manuale (≈ 2927). **[V]**
-- `M4 ≈ 1.517e112` è il risultato della propagazione dei maggioranti
-  `9→7→5→3→1` sul disco `|t|≤R_IN=0.04`; non è stato eseguito. **[R]**
-- `certify_m0_complex_bound.py` produce un `M4` diverso, dell'ordine di
-  `4.453e117`, sullo stesso disco `|t|≤0.04`, con una catena più grossolana
-  (`M0` su `|t|≤0.08`, quattro passi con `d=0.01`). La catena manuale
-  `M0≈1426 → M1≈6.1e10 → … → M4≈4e117` è coerente con il valore dichiarato.
-  **[V: plausibilità; A: valore da eseguire]**
-- I due `M4` vanno riconciliati: se `1.517e112` è valido, lo scan può usarlo e
-  guadagnare circa cinque ordini di grandezza nel resto.
+- `M_s = 2929.156422384…` riprodotto da `certify_f4_full_interval.py` e
+  `certify_f4_near_zero.py` con `ρ=0.3`. **[V]**
+- `certify_m0_complex_bound.py` eseguito: `M0 = 1431.312467…`,
+  `M1 = 6.145966137782152e10`, `M2 = 1.1331869930e26`,
+  `M3 = 3.8523382833e56`, `M4 = 4.45215307477032e117` su `|z|≤0.04`.
+  Il valore riportato `4.453e117` è quindi arrotondato. **[V]**
+- `certify_f4_full_interval.py` (e `certify_f4_near_zero.py`) producono
+  `M4 = 1.5171716740070136e112` sullo stesso disco `|t|≤0.04`, con una catena
+  più stretta (maggioranti iniziali con `gap=0.05`, propagazione
+  `9→7→5→3→1`). **[V]**
+- I due valori sono entrambi plausibili e di origine diversa; la differenza tra
+  i due CSV corrisponde esattamente a questo fattore (vedi §4.1). **[V]**
+- La *validità matematica* delle derivazioni non è ancora formalizzata: la
+  riproduzione conferma che gli script ristampano gli stessi numeri, non che i
+  maggioranti siano corretti. **[A]**
 
 ### 4.5 Bug di rigore `rlo` [V]
 
@@ -171,12 +194,14 @@ globale centrato in 0 con questo maggiorante: serve un argomento locale per
 centro, oppure una valutazione intervallare diretta di `Φ^(k)` su intervalli in
 `x`. Il sorgente mancante deve chiarire quale metodo è stato usato.
 
-### 4.7 `N_THETA = 20` in `certify_f4_near_zero.py` [V]
+### 4.7 `N_THETA = 20` in `certify_f4_near_zero.py` [V, eseguito]
 
 Il main script è passato a `N_THETA=50` perché con 20 la coda era troppo larga
-per gli ordini elevati. `certify_f4_near_zero.py` usa ancora 20, ma si ferma a
-`k=116` invece di 336; può bastare, ma le diagnostiche coda/derivata vanno
-rifatte.
+per gli ordini elevati. `certify_f4_near_zero.py` usa ancora 20 e si ferma a
+`k=116` invece di 336. Eseguito il 2026-12-03: `POSITIVITA' CERTIFICATA` su
+`[0,0.0005]` con lower `3.901919248920385e30`, resto `1.3455761626e15`,
+`M4=1.5171716740070136e112`. Con questi parametri il bound della coda è quindi
+sufficiente; le diagnostiche dettagliate restano da formalizzare.
 
 ### 4.8 Packaging [V, risolto 2026-12-03]
 
@@ -191,30 +216,132 @@ rifatte.
 Nota: nella shell corrente `VIRTUAL_ENV` può puntare a `/tmp/fa/.venv`; uv lo
 ignora. Per eseguire gli script usare il percorso esplicito `.venv/bin/python`.
 
-### 4.9 Riferimento a Sra [R]
+### 4.9 Riferimento a Sra [V, verificato sulla fonte]
 
-Il riferimento a *Sharp order-four sign regularity of a Jacobi theta kernel*
-(2026) non è verificato. In particolare va chiarita la convenzione: il dossier
-dice "ordine quattro" ma attribuisce al risultato solo `f1,f2,f3>0`. Da
-controllare sulla fonte originale prima di citarlo.
+Il preprint esiste ed è stato letto:
+
+- S. Sra, *Sharp order-four sign regularity of a Jacobi theta kernel*, v1,
+  10 ottobre 2026, 11 pp., identificatore `hexagon:2610.00721v1`,
+  <https://suvrit.github.io/papers/csordas/>. Nessun arXiv/DOI nella pagina.
+
+Contenuto verificato:
+
+- la `Φ` del paper è esattamente la (1.1) del progetto;
+- `H(z)=∫_0^∞ Φ(t)cos(zt)dt = Ξ(z/2)/8`, con `Ξ(z)=ξ(1/2+iz)`;
+- `s(t)=Φ(√t)`, `f=s'²−ss''`, kernel di Hankel `K(x,y)=Φ(√(x+y))`;
+- **Theorem 1.1**: `W1>0`, `W2<0`, `W3<0`, `W4>0` per `t≥0` (sotto
+  Assumption 1.5, modello di fiducia nell'aritmetica intervallare); il kernel è
+  strict reverse-regular fino all'ordine quattro, ma **non RR5**:
+  `W5[s](10⁻²)<0`;
+- **Corollary 4.1**: `L(s)`, `L²(s)`, `L³(s)>0`, cioè `f1,f2,f3>0`. **`f4` non è
+  trattato dal paper**;
+- metodo: stime polinomiali esatte per `t≥1` e aritmetica intervallare su
+  `[0,1]`; l'ordine quattro è sharp.
+
+### 4.10 Riproduzione dei run principali (2026-12-03) [V]
+
+| Script | Esito | Tempo | Log |
+|---|---|---|---|
+| `certify_m0_complex_bound.py` | `M0=1431.312467…`, `M4=4.45215307477032e117` | 0,03 s | `results/logs/2026-12-03_certify_m0_complex_bound.log` |
+| `certify_f4_near_zero.py` | `POSITIVITA' CERTIFICATA` su `[0,0.0005]`, lower `3.9019192489e30` | 0,14 s | `results/logs/2026-12-03_certify_f4_near_zero.log` |
+| `certify_f4_full_interval.py` | `POSITIVITA' CERTIFICATA SU [0,0.01]`, 15 elaborati / 8 certificati / 0 falliti, min lower `9.8905673426e27` | 6,7 s | `results/logs/2026-12-03_certify_f4_full_interval.log` |
+
+La riproduzione conferma che gli script, eseguiti senza modifiche, producono gli
+stessi valori riportati. Non sostituisce l'audit matematico delle derivazioni né
+la verifica indipendente dell'aritmetica intervallare.
+
+### 4.11 Interrogazione della sessione ChatGPT (2026-12-03)
+
+Le risposte grezze sono in `docs/provenance/2026-12-03_chatgpt_qa.md`. Punti
+salienti:
+
+- **[CONVO] NESSUN PONTE** tra `f4>0` e RH. L'obiettivo finale resta `f4>0`
+  globale; la relazione con Laguerre–Pólya è menzionata solo come contesto.
+- **[M] `[0.01,0.2]` non supportato.** La sessione non ricorda script, metodo,
+  parametri, `M4`, lower bound, né come sia stato trattato `t>0.154`. Il claim
+  va rimosso dall'evidenza e rifatto.
+- **`M4=4.453e117`**: la sessione non ne identifica la provenienza; localmente è
+  stato ricondotto a `certify_m0_complex_bound.py` (§4.4).
+- **Sra 2026**: la sessione non forniva DOI, arXiv né enunciato letterale; il
+  preprint è stato poi reperito e verificato esternamente (§4.9).
+- **Tentativi falliti**: l'unico documentato è il problema `N_THETA=20`; non
+  risulta alcun punto con `f4<0`.
+- **Coda `t→∞`**: nessuna dimostrazione, nessun lemma parziale.
+- **Script/output**: nessuna versione canonica ulteriore; i file del repo sono
+  byte-identici a `/tmp/fa` (§4.12).
+
+Secondo giro (2026-12-03): nessuna formula nuova rispetto ai documenti; il
+passaggio sign-regularity → `f1,f2,f3` non era documentato nella conversazione,
+ma è ora verificato nel paper di Sra (§4.9). Risposte grezze in
+`docs/provenance/2026-12-03_chatgpt_qa_2.md`.
+
+### 4.12 Provenienza dei file [V]
+
+Tutti gli script e i CSV del repo sono byte-identici alle copie originali in
+`/tmp/fa` (sha256). Non esistono quindi versioni perdute nel passaggio; non
+esiste però neanche lo script `[0.01,0.2]`, che non è mai stato salvato.
+
+### 4.13 Valutazione diretta di `f4` (2026-12-03) [V: evidenza numerica]
+
+Nuovo script `scripts/audit_direct_eval.py`: valuta `Φ^(l)(√t)` dalla serie
+theta, applica la regola della catena e calcola `L^k(s)` e i Wronskiani, senza
+usare la serie di Taylor in 0. Parametri: `dps=300`, `N_THETA=30`,
+`MAX_DERIV=8`.
+
+Punti scelti (`results/logs/2026-12-03_audit_direct_eval_magnitudes.log`):
+
+| t | f4 (mid) | segno |
+|---:|---:|---|
+| 0.01 | `1.2504935822e28` | POS |
+| 0.10 | `1.2066161703e-1` | POS |
+| 0.11 | `1.7498962735e-5` | POS |
+| 0.20 | `1.3082863667e-45` | POS |
+| 0.50 | `2.9190320317e-265` | POS |
+| 1 | `2.1715486955e-1065` | POS |
+| 2 | `1.7983944191e-6089` | POS |
+| 5 | `1.0023572349e-167075` | POS |
+| 10 | `2.7683502741e-6799448` | POS |
+
+Su tutti i punti campionati (`0.0005`–`10`) il segno è positivo. Il valore a
+`t=0.01` coincide con `f4(0.01)=1.2504935822e28` del certificato del progetto.
+Sui punti campionati la funzione decresce poi in modo super-esponenziale;
+l'infimo su `[0,∞)` sembra `0`, non raggiunto.
+
+Controlli di coerenza con il paper: a `t=0.01` si ha `W5[s]<0` e
+`(log W4)''>0`; l'identità `(log W4)'' = W3·W5/W4²` è verificata entro
+`3.4e-283`. Quindi il fallimento del quinto ordine **non** contraddice
+`f4>0`: la sign-regularity si ferma a `f3`, mentre `f4` resta positivo. La
+positività di `f4` non è una conseguenza della gerarchia di sign-regularity del
+kernel; richiede un argomento diverso.
+
+La valutazione diretta è un controllo numerico, non un certificato formale: non
+include una maggiorazione rigorosa della coda theta.
 
 ---
 
 ## 5. Priorità
 
-1. Eseguire i tre script principali **senza modifiche**, salvare stdout/stderr
-   completi, versioni di Python e `python-flint`.
-2. Verificare `M0`/`M4`, riconciliare `1.517e112` e `4.453e117`.
+1. **[fatto 2026-12-03]** Eseguire i tre script principali senza modifiche e
+   salvare stdout/stderr completi; log in `results/logs/`. Versioni: Python
+   3.14.4, `python-flint` 0.9.0.
+2. Verificare formalmente `M0`/`M4`: disuguaglianze complesse, ramo di `sqrt`,
+   propagazione. I valori sono riprodotti e riconciliati (§4.4), non ancora
+   dimostrati.
 3. Verificare formalmente il bound della coda theta (maggiorazione polinomiale,
    monotonia del rapporto, `N_THETA`).
 4. Correggere `rlo/rhi` in una copia e riprodurre lo scan; confrontare il CSV.
 5. Esportare le foglie adattive e verificare la copertura a livello di artefatto.
-6. Recuperare o rifare `[0.01,0.2]` con un metodo valido oltre `t≈0.154`.
+6. Rifare `[0.01,0.2]` da zero con un metodo valido oltre `t≈0.154`; il claim
+   precedente è non supportato.
 7. Dimostrare la coda `t→+∞`. Direzione promettente:
    `L[g]=-g^2(\log g)''`; per `t` grande `\log s ≈ 5\sqrt t-\pi e^{4\sqrt t}`,
    e se `\log f_k ≈ -c_k e^{4\sqrt t}` allora `f_{k+1}>0` e `c_{k+1}=2c_k`.
 8. Verificare che `uv sync` ricrei l'ambiente da zero (progetto virtuale).
 9. Valutare Lean 4 solo dopo la stabilizzazione.
+10. Trasformare la valutazione diretta in certificato per `[0.01,T]`; studiare
+    la monotonia di `f4` per `t≥T` e raccordarla con la coda asintotica.
+11. Usare il paper di Sra come riferimento metodologico (stime polinomiali
+    esatte per `t≥1` + aritmetica intervallare su `[0,1]`).
 
 ---
 
@@ -222,16 +349,23 @@ controllare sulla fonte originale prima di citarlo.
 
 - [x] `README.md` scritto.
 - [x] `STATUS.md` scritto.
-- [ ] baseline git committata.
+- [x] documenti più vecchi allineati a STATUS.
+- [x] baseline git committata.
 - [x] decisione sul packaging: progetto virtuale (2026-12-03).
-- [ ] provenienza dei due CSV da 9500 righe documentata.
-- [ ] script eseguiti e output conservati.
-- [ ] `M4` verificato e riconciliato.
+- [x] provenienza dei due CSV da 9500 righe documentata.
+- [x] script eseguiti e output conservati (`results/logs/`).
+- [x] `M4` riprodotto e riconciliato.
+- [ ] derivazione di `M4` verificata formalmente.
 - [ ] bug `rlo/rhi` corretto in una copia e scan riprodotto.
 - [ ] foglie adattive esportate.
 - [ ] `[0.01,0.2]` recuperato o rifatto.
 - [ ] coda `t→+∞` dimostrata.
-- [ ] nessuna affermazione su RH senza teorema esplicito.
+- [x] risposte ChatGPT acquisite (`docs/provenance/`).
+- [x] paper di Sra reperito e verificato.
+- [x] valutazione diretta di `f4` su griglia `[0.0005,10]` (evidenza numerica).
+- [ ] certificato formale di `f4>0` per `[0.01,T]`.
+- [ ] monotonia/asintotica per `t≥T` dimostrata.
+- [x] nessuna affermazione su RH senza teorema esplicito.
 
 ---
 
@@ -244,3 +378,12 @@ controllare sulla fonte originale prima di citarlo.
 - **2026-12-03** — progetto virtuale: rimossi `[build-system]` e
   `[project.scripts]`; `uv.lock` rigenerato; `.venv` riallineata con `uv sync`
   (`fa` rimosso). README e STATUS aggiornati.
+- **2026-12-03** — eseguiti e riprodotti i tre run principali; log in
+  `results/logs/`; risolte la provenienza di `M4` e la differenza tra i due CSV;
+  acquisite le risposte ChatGPT in `docs/provenance/`; `[0.01,0.2]` declassato a
+  non supportato.
+- **2026-12-03** — allineati `MATHEMATICS.md`, `COMPUTATIONAL_METHOD.md` e
+  `OPEN_ISSUES.md`: `[0.01,0.2]` marcato non supportato; rimandi a STATUS.
+- **2026-12-03** — reperito e verificato il paper di Sra; aggiunto
+  `scripts/audit_direct_eval.py` e le griglie dirette; `f4>0` su `[0.0005,10]`
+  (evidenza numerica); secondo giro di risposte ChatGPT archiviato.

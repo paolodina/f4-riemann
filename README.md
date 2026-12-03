@@ -29,11 +29,24 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 
 | Dominio | Metodo | Esito riportato | Stato |
 |---|---|---|---|
-| `[0, 0.0005]` | Taylor + Cauchy, `certify_f4_near_zero.py` | lower ≈ `3.9019e30` | riportato, da auditare |
-| `[0.0005, 0.01]` | scan Taylor–Cauchy, 9500 intervalli | tutti condizionatamente certificati, min lower ≈ `1.250493e28` | CSV verificato strutturalmente; dipende da `M4_BOUND` |
-| `[0, 0.01]` | Taylor globale + Cauchy + suddivisione adattiva | 8 foglie certificate, min lower ≈ `9.89e27` | riportato, da auditare |
-| `[0.01, 0.2]` | scan Arb (dichiarato) | positivo | **sorgente e CSV mancanti** |
+| `[0, 0.0005]` | Taylor + Cauchy, `certify_f4_near_zero.py` | lower ≈ `3.901919e30` | riprodotto 2026-12-03; derivazioni da auditare |
+| `[0.0005, 0.01]` | scan Taylor–Cauchy, 9500 intervalli | tutti condizionatamente certificati, min lower ≈ `1.250493e28` | CSV verificato strutturalmente; dipende da `M4_BOUND`; non rieseguito |
+| `[0, 0.01]` | Taylor globale + Cauchy + suddivisione adattiva | 8 foglie certificate, min lower ≈ `9.890567e27` | riprodotto 2026-12-03; derivazioni da auditare |
+| `[0.01, 0.2]` | scan Arb (dichiarato) | non recuperabile | **non supportato: metodo, parametri e dati mancanti; da rifare** |
 | `[0.2, +∞)` | — | — | **aperto** |
+
+## Contesto teorico
+
+S. Sra, *Sharp order-four sign regularity of a Jacobi theta kernel* (v1,
+10 ottobre 2026, Hexagon:2610.00721v1,
+<https://suvrit.github.io/papers/csordas/>) dimostra `f1,f2,f3>0` via
+sign-regularity del kernel `Φ(√(x+y))`; l'ordine quattro è sharp
+(`W5[s](10⁻²)<0`). **Non dimostra `f4>0`**: il quarto iterato resta il
+problema aperto.
+
+Una valutazione diretta (non certificata) del 2026-12-03 dà `f4>0` su tutti i
+punti campionati tra `0.0005` e `10`, con decadimento super-esponenziale;
+dettagli in `docs/STATUS.md` §4.13.
 
 Dettaglio, inventario e verifiche: [`docs/STATUS.md`](docs/STATUS.md).
 
@@ -50,8 +63,9 @@ results/    CSV prodotti dagli scan
 - `scripts/`: `certify_f4_full_interval.py`, `certify_f4_near_zero.py`,
   `certify_m0_complex_bound.py`; in `script_non_so_a_cosa_e_se_servono/` i
   prototipi (`scan_f4_positive.py`, `fa.py`, `f4_foo.py`, `f4_0.py`).
-- `results/`: due scan completi da 9500 righe e due tentativi falliti; vedi
-  `docs/STATUS.md` per la provenienza.
+- `results/`: due scan completi da 9500 righe, due tentativi falliti e
+  `results/logs/` con gli stdout dei run di riproduzione; vedi `docs/STATUS.md`
+  per la provenienza.
 
 ## Esecuzione
 
@@ -73,11 +87,17 @@ Avvertenze:
 - `certify_f4_full_interval.py` non salva le foglie certificate su file; per ora
   stampa solo il riepilogo.
 
+`certify_m0_complex_bound.py`, `certify_f4_near_zero.py` e
+`certify_f4_full_interval.py` sono stati rieseguiti il 2026-12-03: i valori
+riportati sono riprodotti; i log sono in `results/logs/`. La correttezza
+matematica delle derivazioni resta da auditare.
+
 ## Documenti
 
 | File | Contenuto |
 |---|---|
 | `docs/STATUS.md` | stato consolidato al 2026-12-03, inventario, verifiche, priorità |
+| `docs/provenance/2026-12-03_chatgpt_qa.md` | risposte della sessione ChatGPT sulle questioni di provenienza |
 | `docs/MATHEMATICS.md` | definizioni, ricorrenza \(Q_k\), operatore \(L\), formule |
 | `docs/COMPUTATIONAL_METHOD.md` | metodo di certificazione, parametri, maggioranti |
 | `docs/HANDOFF.md` | handoff dalla sessione ChatGPT; documento storico |

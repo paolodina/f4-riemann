@@ -1,5 +1,9 @@
 # MATHEMATICS — Positività del quarto iterato di Laguerre del kernel theta di Riemann
 
+> **Aggiornamento 2026-12-03.** Stato consolidato, verifiche e correzioni:
+> [`STATUS.md`](STATUS.md). Le certificazioni riprodotte coprono `[0,0.01]`; il
+> claim su `[0.01,0.2]` è risultato non supportato.
+
 ## 1. Obiettivo matematico
 
 L'obiettivo della ricerca è studiare la validità della proprietà:
@@ -317,9 +321,18 @@ Questa identità è alla base della propagazione dei maggioranti delle derivate 
 
 ## 8. Contesto teorico: sign-regularity
 
-Durante la ricerca è stato esaminato il lavoro di Suvrit Sra:
+**Verificato il 2026-12-03.** Il lavoro è:
 
-*Sharp order-four sign regularity of a Jacobi theta kernel* (2026).
+S. Sra, *Sharp order-four sign regularity of a Jacobi theta kernel*, v1,
+10 ottobre 2026, 11 pp., Hexagon:2610.00721v1,
+<https://suvrit.github.io/papers/csordas/> (nessun arXiv/DOI nella pagina).
+
+Theorem 1.1 del paper: `W1>0`, `W2<0`, `W3<0`, `W4>0` per `t≥0` (sotto
+Assumption 1.5, modello di fiducia nell'aritmetica intervallare); il kernel
+`Φ(√(x+y))` è strict reverse-regular fino all'ordine quattro, ma non RR5:
+`W5[s](10⁻²)<0`. Corollary 4.1: `L(s), L²(s), L³(s)>0`, cioè `f1,f2,f3>0`.
+Il paper **non tratta `f4`**. Metodo: stime polinomiali esatte per `t≥1` e
+aritmetica intervallare su `[0,1]`.
 
 Il risultato riguarda la sign-regularity del kernel theta fino all'ordine quattro.
 
@@ -380,13 +393,16 @@ f_4(t)>0
 
 per un valore finito di \(T\).
 
-Il lavoro computazionale ha già prodotto certificazioni riportate su intervalli contenuti in:
+Il lavoro computazionale ha prodotto certificazioni riprodotte su `[0,0.01]`
+(2026-12-03), ancora da auditare matematicamente. Il claim su `[0.01,0.2]` è
+risultato **non supportato**: metodo, parametri e dati non sono recuperabili.
+Vanno quindi distinte:
 
-\[
-[0,0.2].
-\]
+- la parte compatta effettivamente coperta: `[0,0.01]`;
+- la parte `[0.01,0.2]`, da rifare con un metodo valido oltre `t≈0.154`;
+- la coda `t≥T`, ancora aperta.
 
-Queste certificazioni richiedono ancora un audit indipendente.
+Dettagli: `STATUS.md` §3 e §4.11.
 
 ### Parte B — Coda asintotica
 

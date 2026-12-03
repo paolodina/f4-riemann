@@ -372,24 +372,19 @@ Occorre verificare:
 
 ## 11. Certificazione su [0.01, 0.2]
 
-È stato riportato uno scan Arb positivo su:
+**Aggiornamento 2026-12-03.** Il claim non è supportato: codice, parametri e CSV
+non sono recuperabili (vedi `STATUS.md` §4.11). Questa parte deve essere
+**rifatta da zero** con un metodo valido oltre `t≈0.154`; non basta recuperare
+un ipotetico script.
 
-\[
-[0.01,0.2].
-\]
+Requisiti per il nuovo scan:
 
-Questa parte deve essere ricostruita a partire dallo script e dai dati originali.
-
-Occorre recuperare:
-
-- il codice utilizzato;
-- la precisione Arb;
-- il numero di intervalli;
-- il lower bound minimo;
-- il metodo di controllo;
-- il CSV originale.
-
-Non considerare il risultato definitivamente verificato finché non è stata controllata la copertura completa.
+- codice e parametri espliciti;
+- precisione Arb;
+- numero di intervalli e copertura;
+- lower bound minimo;
+- metodo di controllo (in particolare per `t>0.154`);
+- CSV degli intervalli.
 
 ## 12. Raccordo degli intervalli
 
@@ -404,6 +399,9 @@ L'obiettivo della prima fase è ottenere una certificazione computazionale verif
 \[
 \boxed{f_4(t)>0\qquad t\in[0,0.2].}
 \]
+
+**Stato 2026-12-03:** la parte `[0,0.01]` è riprodotta; `[0.01,0.2]` è ancora da
+rifare, quindi il raccordo non è disponibile.
 
 ---
 
@@ -458,17 +456,20 @@ Non assumere che il termine dominante di \(\Phi\) determini automaticamente il s
 
 ## 15. Relazione con sign-regularity
 
-Il risultato di Suvrit Sra del 2026 sulla sign-regularity di ordine quattro è un riferimento teorico importante.
+**Aggiornamento 2026-12-03.** Il testo è stato reperito e verificato:
+S. Sra, *Sharp order-four sign regularity of a Jacobi theta kernel*, v1,
+10 ottobre 2026, Hexagon:2610.00721v1,
+<https://suvrit.github.io/papers/csordas/>.
 
-Occorre recuperare e verificare direttamente il testo originale, in particolare:
+- Theorem 1.1: `W1>0`, `W2<0`, `W3<0`, `W4>0`; il kernel `Φ(√(x+y))` è
+  strict reverse-regular fino all'ordine quattro, ma non RR5
+  (`W5[s](10⁻²)<0`);
+- Corollary 4.1: `f1,f2,f3>0`; `f4` non è trattato;
+- metodo: stime polinomiali esatte per `t≥1` e aritmetica intervallare su
+  `[0,1]`.
 
-- definizioni utilizzate;
-- enunciato esatto del teorema;
-- convenzioni di segno;
-- collegamento con gli iterati di Laguerre;
-- limiti dell'ordine quattro.
-
-Non attribuire al risultato la positività di \(f_4\): nel quadro discusso, il risultato sostiene la positività dei primi tre iterati, non del quarto.
+Non attribuire al risultato la positività di \(f_4\): il risultato sostiene la
+positività dei primi tre iterati, non del quarto.
 
 ## 16. Relazione con RH
 

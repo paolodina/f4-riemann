@@ -1,5 +1,8 @@
 # COMPUTATIONAL_METHOD — Certificazione computazionale della positività di f4
 
+> **Aggiornamento 2026-12-03.** I tre run principali sono stati riprodotti; log
+> in `results/logs/`. Stato consolidato e correzioni: [`STATUS.md`](STATUS.md).
+
 ## 1. Obiettivo
 
 Questo documento descrive il metodo numerico utilizzato per investigare e certificare:
@@ -612,9 +615,10 @@ Il risultato dipende dal maggiorante calcolato da:
 
 ### Intervallo [0.01, 0.2]
 
-Uno scan Arb separato ha riportato positività certificata su questo intervallo.
-
-Occorre recuperare il sorgente effettivo e i risultati per verificare esattamente il metodo utilizzato.
+**Aggiornamento 2026-12-03.** Il claim non è supportato: sorgente, metodo,
+parametri e CSV non sono recuperabili. Va rimosso dall'evidenza e rifatto con un
+metodo valido oltre `t≈0.154`, dove il maggiorante `A(ρ)` non è più positivo.
+Vedi `STATUS.md` §3, §4.6 e §4.11.
 
 ---
 
@@ -696,8 +700,9 @@ Occorre prima verificare matematicamente e computazionalmente il metodo esistent
 
 Una volta validato:
 
-1. riprodurre la certificazione su `[0, 0.01]`;
-2. verificare lo scan su `[0.01, 0.2]`;
+1. riprodurre la certificazione su `[0, 0.01]` (fatto il 2026-12-03);
+2. rifare lo scan su `[0.01, 0.2]`: il claim precedente non è supportato dai
+   materiali recuperati;
 3. raccordare i risultati;
 4. estendere il dominio compatto;
 5. sviluppare una dimostrazione analitica per la coda \(t\geq T\).
