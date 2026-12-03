@@ -18,7 +18,7 @@ PI = arb.pi()
 MAX_DERIV = 8
 N_THETA = 40
 X_MAX = 1.0
-TARGET = arb("1e-12")
+TARGET = arb("1e-15")
 INITIAL_STEP = arb("0.001")
 MIN_RADIUS = arb("1e-7")
 

@@ -204,7 +204,7 @@ A \(t=0.36\) il massimo scende a \(2.1\cdot10^{-39}\); a \(t=1\) a
 `scripts/verify_tail_ratios.py` certifica su 553 intervalli (passo \(10^{-3}\))
 che
 \[
-|\rho^{(r)}|/|s_1^{(r)}|\le 10^{-12}\qquad(r=0,\dots,8),
+|\rho^{(r)}|/|s_1^{(r)}|\le 10^{-15}\qquad(r=0,\dots,8),
 \]
 con massimo misurato \(3.489\cdot10^{-18}\). Il certificato è ancora parziale:
 non include la coda theta \(n>40\) né il passaggio dal rapporto delle derivate
@@ -216,6 +216,17 @@ al contributo su \(f_4\).
 \]
 a \(t=0.36\) si scende a \(1.1\cdot10^{-35}\), a \(t=1\) a
 \(1.4\cdot10^{-211}\). Il margine del certificato \(P_4\) è molto più grande.
+
+**Bound perturbativo (AD, 2026-12-04).** `scripts/perturbation_bound.py`
+calcola gradiente e Hessiana di \(f_4\) rispetto a \(s^{(0)},\dots,s^{(8)}\).
+Con \(\varepsilon=10^{-15}\), sul grid \(t=0.2,0.25,\dots,1\):
+- errore relativo del primo ordine \(\le 9.15\cdot10^{-6}\) (massimo a
+  \(t=1\));
+- errore relativo del secondo ordine \(\le 9.63\cdot10^{-14}\).
+
+Con un fattore di sicurezza 100 si resta sotto \(10^{-3}\), ben sotto il margine
+del certificato \(P_4\) (~7%). Restano la verifica intervallare uniforme del
+gradiente su \([0.2,1]\) e la coda theta \(n>40\).
 
 ## 4. Induzione
 
@@ -354,8 +365,8 @@ non solo certificata numericamente.
    minimo lower bound `4.135e19`).
 2. Chiudere la coda:
    - maggiorare la coda theta \(n>40\) (trascurabile);
-   - trasformare il bound sui rapporti in un bound rigoroso su
-     \(f_4(s)-f_4(s_1)\);
-   - bound crude per \(x\ge1\).
+   - bound intervallare uniforme del gradiente/Hessiana su \([0.2,1]\)
+     (misure AD: primo ordine \(\le 9.15\cdot10^{-6}\));
+   - bound crude per \(x\ge1\), con \(\varepsilon\) molto più piccolo.
 3. Se possibile, abbassare `T` a `0.15` con lo stesso metodo di shift.
 4. Collegare il lemma alla certificazione compatta `[0.01,0.2]`.
