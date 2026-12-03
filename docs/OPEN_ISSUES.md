@@ -1,5 +1,8 @@
 # OPEN ISSUES — Questioni aperte e roadmap della ricerca
 
+> **Aggiornamento 2026-12-03.** Stato consolidato e verifiche di lettura:
+> [`STATUS.md`](STATUS.md). Questo documento resta la roadmap di lavoro.
+
 ## 1. Obiettivo generale
 
 La ricerca mira a dimostrare:

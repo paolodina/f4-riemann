@@ -1,5 +1,10 @@
 # HANDOFF — Ricerca sulla positività del quarto iterato di Laguerre del kernel theta di Riemann
 
+> **Aggiornamento 2026-12-03.** Questo documento è storico. Lo stato consolidato,
+> l'inventario aggiornato e le verifiche di lettura sono in
+> [`STATUS.md`](STATUS.md); le priorità di lavoro restano in
+> [`OPEN_ISSUES.md`](OPEN_ISSUES.md).
+
 ## 1. Contesto e obiettivo
 
 Questo progetto nasce dall'indagine sulla possibile positività globale del quarto iterato dell'operatore di Laguerre applicato al kernel theta di Riemann.
