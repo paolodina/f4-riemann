@@ -33,7 +33,7 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 | `[0.0005, 0.01]` | scan Taylor–Cauchy, 9500 intervalli | tutti condizionatamente certificati, min lower ≈ `1.250493e28` | CSV verificato strutturalmente; dipende da `M4_BOUND`; non rieseguito |
 | `[0, 0.01]` | Taylor globale + Cauchy + suddivisione adattiva | 8 foglie certificate, min lower ≈ `9.890567e27` | riprodotto 2026-12-03; derivazioni da auditare |
 | `[0.01, 0.2]` | scan Arb (dichiarato) | non recuperabile | **non supportato: metodo, parametri e dati mancanti; da rifare** |
-| `[0.2, +∞)` | — | — | **aperto** |
+| `[0.2, +∞)` | lemma asintotico, `docs/ASYMPTOTIC.md` | schema con `T=0.2`; costanti base verificate | **bozza, non ancora dimostrato** |
 
 ## Contesto teorico
 
@@ -99,6 +99,7 @@ matematica delle derivazioni resta da auditare.
 | `docs/STATUS.md` | stato consolidato al 2026-12-03, inventario, verifiche, priorità |
 | `docs/provenance/2026-12-03_chatgpt_qa.md` | risposte della sessione ChatGPT sulle questioni di provenienza |
 | `docs/MATHEMATICS.md` | definizioni, ricorrenza \(Q_k\), operatore \(L\), formule |
+| `docs/ASYMPTOTIC.md` | bozza del lemma asintotico `f4>0` per `t≥0.2` |
 | `docs/COMPUTATIONAL_METHOD.md` | metodo di certificazione, parametri, maggioranti |
 | `docs/HANDOFF.md` | handoff dalla sessione ChatGPT; documento storico |
 | `docs/OPEN_ISSUES.md` | roadmap e criteri di completamento |
