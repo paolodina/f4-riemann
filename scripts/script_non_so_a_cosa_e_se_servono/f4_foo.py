@@ -1,0 +1,487 @@
+
+from flint import arb, arb_series, ctx
+from math import factorial, comb
+
+# ============================================================
+# CONFIGURAZIONE
+# ============================================================
+
+ctx.dps = 800
+
+T = arb("0.01")
+
+RHO_IN = arb("0.20")
+RHO_OUT = arb("0.30")
+
+R_IN = RHO_IN**2
+R_OUT = RHO_OUT**2
+
+K = 160
+J_MAX = K + 8
+MAX_K = 2 * J_MAX
+
+N_THETA = 20
+N_CAUCHY = 100
+
+MAX_DEPTH = 20
+MAX_INTERVALS = 100000
+
+ctx.cap = J_MAX + 1
+
+pi = arb.pi()
+
+# ============================================================
+# POLINOMI q_k
+# ============================================================
+
+Q = [[-3, 2]]
+
+for k in range(MAX_K):
+    old = Q[-1]
+    new = [0] * (len(old) + 1)
+
+    for j, v in enumerate(old):
+        new[j] += (4 * j + 5) * v
+        new[j + 1] -= 4 * v
+
+    Q.append(new)
+
+CPOLY = [
+    sum(abs(v) for v in p)
+    for p in Q
+]
+
+# ============================================================
+# DERIVATE DI THETA IN ZERO E CODA
+# ============================================================
+
+def theta_derivative(k):
+    total = arb(0)
+
+    for n in range(1, N_THETA + 1):
+        x = pi * n**2
+        q = arb(0)
+
+        for j, c in enumerate(Q[k]):
+            q += c * x**j
+
+        total += pi * n**2 * q * (-pi * n**2).exp()
+
+    n0 = N_THETA + 1
+    p = 2 * k + 4
+
+    first = (
+        arb(CPOLY[k])
+        * pi**(k + 2)
+        * n0**p
+        * (-pi * n0**2).exp()
+    )
+
+    ratio = (
+        (arb(n0 + 1) / n0)**p
+        * (-pi * (2 * n0 + 1)).exp()
+    )
+
+    if not ratio < 1:
+        raise ArithmeticError(
+            f"Coda theta non valida per k={k}: {ratio}"
+        )
+
+    tail = (first / (1 - ratio)).abs_upper()
+
+    return total, tail
+
+
+# ============================================================
+# COEFFICIENTI DI s(t)
+# ============================================================
+
+def build_s_coefficients():
+    coeff = []
+
+    for j in range(J_MAX + 1):
+        derivative, tail = theta_derivative(2 * j)
+
+        divisor = factorial(2 * j)
+
+        center = derivative / divisor
+        radius = tail / divisor
+
+        coeff.append(center + arb(0, radius))
+
+    return coeff
+
+
+# ============================================================
+# SERIE E OPERATORE DI LAGUERRE
+# ============================================================
+
+def L(g):
+    gp = g.derivative()
+    return gp**2 - g * gp.derivative()
+
+
+def compute_f4(s):
+    f = s
+
+    for _ in range(4):
+        f = L(f)
+
+    return f
+
+
+# ============================================================
+# MAGGIORANTE DI CAUCHY PER s
+# ============================================================
+
+def cauchy_bound_s(rho):
+    A = (
+        pi
+        * (-4 * rho).exp()
+        * (4 * rho).cos()
+    )
+
+    if not A.lower() > 0:
+        raise ArithmeticError(f"A non positivo: {A}")
+
+    total = arb(0)
+
+    for n in range(1, N_CAUCHY + 1):
+        term = (
+            pi * n**2
+            * (2 * pi * n**2 * (4 * rho).exp() + 3)
+            * (5 * rho - A * n**2).exp()
+        )
+
+        total += term
+
+    C = pi * (2 * pi * (4 * rho).exp() + 3)
+    n0 = N_CAUCHY + 1
+
+    first = (
+        C
+        * n0**4
+        * (5 * rho - A * n0**2).exp()
+    )
+
+    ratio = (
+        (arb(n0 + 1) / n0)**4
+        * (-A * (2 * n0 + 1)).exp()
+    )
+
+    if not ratio < 1:
+        raise ArithmeticError(f"Coda Cauchy non valida: {ratio}")
+
+    tail = first / (1 - ratio)
+
+    return (total + tail).upper()
+
+
+# ============================================================
+# MAGGIORANTE DELLE DERIVATE DI s
+# ============================================================
+
+def initial_derivative_bounds(M):
+    gap = R_OUT - R_IN
+
+    return [
+        (
+            arb(factorial(r))
+            * M
+            / gap**r
+        ).upper()
+        for r in range(9)
+    ]
+
+
+# ============================================================
+# PROPAGAZIONE DEI MAGGIORANTI ATTRAVERSO L
+# ============================================================
+
+def laguerre_derivative_bounds(G):
+    degree = len(G) - 1
+    H = []
+
+    for n in range(degree - 1):
+        total = arb(0)
+
+        for i in range(n + 1):
+            c = comb(n, i)
+
+            total += c * G[i + 1] * G[n - i + 1]
+            total += c * G[i] * G[n - i + 2]
+
+        H.append(total.upper())
+
+    return H
+
+
+def bound_f4_on_disk():
+    M = cauchy_bound_s(RHO_OUT)
+    G = initial_derivative_bounds(M)
+
+    for _ in range(4):
+        G = laguerre_derivative_bounds(G)
+
+    if len(G) != 1:
+        raise ArithmeticError("Dimensione inattesa dei maggioranti")
+
+    return G[0], M
+
+
+# ============================================================
+# TRASLAZIONE DEL POLINOMIO
+#
+# p(c+h) = d[0] + d[1]h + ... + d[K]h^K
+#
+# Algoritmo di Horner per i coefficienti.
+# ============================================================
+
+def shift_polynomial(coeff, center):
+    shifted = [coeff[-1]]
+
+    for k in range(len(coeff) - 2, -1, -1):
+        new = [arb(0)] * (len(shifted) + 1)
+
+        new[0] = coeff[k] + center * shifted[0]
+
+        for j in range(1, len(shifted)):
+            new[j] = (
+                center * shifted[j]
+                + shifted[j - 1]
+            )
+
+        new[-1] = shifted[-1]
+        shifted = new
+
+    return shifted
+
+
+# ============================================================
+# LOWER BOUND SU UN SINGOLO INTERVALLO
+#
+# Per |h| <= radius:
+#
+# p(c+h) >= d[0] - sum |d[j]| radius^j
+#
+# Poi sottraiamo il resto globale di Cauchy.
+# ============================================================
+
+def certify_local_interval(coeff, A, B, remainder):
+    center = (A + B) / 2
+    radius = (B - A) / 2
+
+    shifted = shift_polynomial(coeff, center)
+
+    variation = arb(0)
+    power = arb(1)
+
+    for j in range(1, len(shifted)):
+        power *= radius
+
+        variation += (
+            shifted[j].abs_upper() * power
+        )
+
+    lower_ball = (
+        shifted[0]
+        - variation
+        - remainder
+    )
+
+    return {
+        "center": center,
+        "radius": radius,
+        "center_value": shifted[0],
+        "variation": variation,
+        "lower": lower_ball.lower(),
+        "positive": lower_ball.lower() > 0,
+    }
+
+
+# ============================================================
+# CERTIFICAZIONE ADATTIVA
+# ============================================================
+
+def adaptive_certification(coeff, remainder):
+    pending = [(arb(0), T, 0)]
+
+    certified = []
+    failed = []
+
+    processed = 0
+
+    while pending:
+        A, B, depth = pending.pop()
+        processed += 1
+
+        if processed > MAX_INTERVALS:
+            raise RuntimeError(
+                "Superato MAX_INTERVALS"
+            )
+
+        result = certify_local_interval(
+            coeff, A, B, remainder
+        )
+
+        if result["positive"]:
+            certified.append((A, B, result["lower"]))
+
+        elif depth < MAX_DEPTH:
+            center = (A + B) / 2
+
+            pending.append((A, center, depth + 1))
+            pending.append((center, B, depth + 1))
+
+        else:
+            failed.append((A, B, result))
+            break
+
+        if processed % 100 == 0:
+            print(
+                f"\rIntervalli elaborati: {processed} "
+                f"| certificati: {len(certified)} "
+                f"| in attesa: {len(pending)}",
+                end="",
+                flush=True
+            )
+
+    print()
+
+    return certified, failed, processed
+
+
+# ============================================================
+# ESECUZIONE
+# ============================================================
+
+print("=" * 72)
+print("CERTIFICAZIONE DI f4 SU [0, 0.01]")
+print("=" * 72)
+
+print("\nCalcolo coefficienti di s...")
+
+coeff_s = build_s_coefficients()
+
+print("Coefficienti di s:", len(coeff_s))
+
+print("\nCostruzione della serie di f4...")
+
+s = arb_series(coeff_s, prec=J_MAX + 1)
+f4 = compute_f4(s)
+
+f_coeff = f4.coeffs()
+print("\n" + "=" * 72)
+print("DIAGNOSTICA GLOBALE DEI COEFFICIENTI")
+print("=" * 72)
+
+T = arb("0.01")
+
+for k in range(len(f_coeff)):
+    c = f_coeff[k]
+    w = c * T**k
+
+    denominator = max(abs(c.mid()), arb("1e-100"))
+    rel = c.rad() / denominator
+
+    if k % 5 == 0 or k >= 150:
+        print(f"k={k:3d}")
+        print("  contributo assoluto:", w.abs_upper())
+        print("  incertezza relativa:", rel)
+
+
+
+print("\n" + "=" * 72)
+print("DIAGNOSTICA COEFFICIENTI 25-40")
+print("=" * 72)
+
+T = arb("0.01")
+
+for k in range(25, 41):
+    c = f_coeff[k]
+
+    weighted = c * T**k
+
+    print(f"\nb[{k}]")
+    print("  coefficiente:", c)
+    print("  valore assoluto:", c.abs_upper())
+    print("  contributo a t=0.01:", weighted)
+    print("  contributo assoluto:", weighted.abs_upper())
+
+if len(f_coeff) < K + 1:
+    raise RuntimeError("Coefficienti di f4 insufficienti")
+
+coeff = f_coeff[:K + 1]
+
+print("\nPrimi coefficienti di f4:")
+
+for k in range(10):
+    print(f"b[{k}] =", coeff[k])
+
+# ============================================================
+# RESTO DI CAUCHY
+# ============================================================
+
+print("\nCalcolo maggiorante di Cauchy...")
+
+M4, M_S = bound_f4_on_disk()
+
+ratio = T / R_IN
+
+if not ratio < 1:
+    raise ArithmeticError("T/R_IN deve essere minore di 1")
+
+remainder = (
+    M4
+    * ratio**(K + 1)
+    / (1 - ratio)
+).upper()
+
+print("M_s =", M_S)
+print("M4 =", M4)
+print("T/R_IN =", ratio)
+print("Resto globale =", remainder)
+
+# ============================================================
+# SCANSIONE ADATTIVA
+# ============================================================
+
+print("\nAvvio certificazione adattiva...")
+
+certified, failed, processed = adaptive_certification(
+    coeff,
+    remainder
+)
+
+# ============================================================
+# RIEPILOGO
+# ============================================================
+
+print("\n" + "=" * 72)
+print("RIEPILOGO")
+print("=" * 72)
+
+print("Intervalli elaborati:", processed)
+print("Intervalli certificati:", len(certified))
+print("Intervalli non certificati:", len(failed))
+
+if certified:
+    minimum = min(x[2] for x in certified)
+    print("Minimo dei limiti inferiori:", minimum)
+
+if failed:
+    A, B, result = failed[0]
+
+    print("\nPRIMO INTERVALLO NON CERTIFICATO")
+    print("A =", A)
+    print("B =", B)
+    print("Centro =", result["center"])
+    print("Valore al centro =", result["center_value"])
+    print("Variazione maggiorata =", result["variation"])
+    print("Limite inferiore =", result["lower"])
+
+if not failed and len(certified) > 0:
+    print("\nPOSITIVITA' CERTIFICATA SU [0, 0.01].")
+else:
+    print("\nPOSITIVITA' NON CERTIFICATA.")
+    print("Un fallimento non implica negativita'.")
