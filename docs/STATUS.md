@@ -1,6 +1,6 @@
 # STATUS — Stato consolidato del dossier
 
-**Data:** 2026-12-03
+**Data:** 2026-12-04
 **Natura:** fotografia dello stato attuale. Non sostituisce `MATHEMATICS.md`,
 `COMPUTATIONAL_METHOD.md` e `OPEN_ISSUES.md`; li collega e registra che cosa è
 stato verificato, che cosa è assunto e che cosa manca. È stata costruita
@@ -65,6 +65,7 @@ dell'ipotesi di Riemann.
 | `scripts/certify_m0_complex_bound.py` | `M0` su `|t|≤0.08` e propagazione `0.08→0.04` con `d=0.01` | `dps=120`, 50 termini | **[V]** eseguito 2026-12-03; `M4=4.45215307477032e117` |
 | `scripts/audit_direct_eval.py` | valutazione diretta di `f1..f4` e `W1..W5` in un punto `t` dalla serie theta | `dps=300`, `N_THETA=30`, `MAX_DERIV=8` | **[V]** nuovo 2026-12-03; controllo numerico, non certificato |
 | `scripts/check_asymptotic_constants.py` | costanti di base del lemma asintotico a `T=0.2` | `dps=120` | **[V]** nuovo 2026-12-03; `C0=2.505`, `K_C=1.788`, `K_ρ=3.30` |
+| `scripts/verify_p4_shift.py` | certificato `P4>0` per `x≥√0.2` con shift positivo | `dps=220` | **[V]** 2026-12-04; 736 coefficienti, minimo `4.135e19` |
 | `scripts/script_non_so_a_cosa_e_se_servono/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/script_non_so_a_cosa_e_se_servono/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** prototipo, fuori dalla catena |
 | `scripts/script_non_so_a_cosa_e_se_servono/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** prototipo |
@@ -83,6 +84,7 @@ I log delle valutazioni dirette sono in
 `results/logs/2026-12-03_audit_direct_eval_{grid,fine,magnitudes}.log`.
 Le costanti del lemma asintotico sono in
 `results/logs/2026-12-03_asymptotic_constants_T0.2.log`.
+Il certificato `P4` è in `results/logs/2026-12-04_verify_p4_shift.log`.
 
 ### 2.4 Mancanti
 
@@ -321,6 +323,18 @@ kernel; richiede un argomento diverso.
 La valutazione diretta è un controllo numerico, non un certificato formale: non
 include una maggiorazione rigorosa della coda theta.
 
+### 4.14 Certificato `P4` (2026-12-04) [V: computer-assisted]
+
+Il numeratore `N` di `P4`, shiftato in `x=X+u`, `y=Y+z` con `X=√0.2`,
+`Y=πe^{4X}`, ha 736 coefficienti in `u,z`. `scripts/verify_p4_shift.py`
+(`dps=220`) verifica che tutti i lower bound Arb siano strettamente positivi;
+il minimo è `4.135e19`. Quindi `N>0` per `x≥X`, `y≥Y`; poiché
+`y(x)=πe^{4x}≥Y`, si ha `P4(x,y(x))>0` per ogni `x≥X`. Segue
+`f4(s_1)(t)>0` per ogni `t≥0.2`.
+
+Resta la coda `s−s_1`: le derivate di `ε` fino all'ordine 8 vanno maggiorate
+per concludere `f4(s)>0`.
+
 ---
 
 ## 5. Priorità
@@ -346,8 +360,8 @@ include una maggiorazione rigorosa della coda theta.
     la monotonia di `f4` per `t≥T` e raccordarla con la coda asintotica.
 11. Usare il paper di Sra come riferimento metodologico (stime polinomiali
     esatte per `t≥1` + aritmetica intervallare su `[0,1]`).
-12. Chiudere `docs/ASYMPTOTIC.md`: punto fisso di `ρ`, verifica Arb delle
-    costanti, eventualmente abbassare `T` a `0.15`.
+12. Chiudere `docs/ASYMPTOTIC.md`: stime della coda `s−s_1` fino all'ordine 8;
+    eventualmente abbassare `T` a `0.15`.
 
 ---
 
@@ -371,7 +385,8 @@ include una maggiorazione rigorosa della coda theta.
 - [x] valutazione diretta di `f4` su griglia `[0.0005,10]` (evidenza numerica).
 - [ ] certificato formale di `f4>0` per `[0.01,T]`.
 - [x] bozza del lemma asintotico `T=0.2`; costanti base verificate.
-- [ ] chiusura del lemma asintotico (punto fisso di `ρ`, costanti).
+- [x] certificato `P4>0` per `x≥√0.2` (736 coefficienti, Arb).
+- [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.
 - [x] nessuna affermazione su RH senza teorema esplicito.
 
@@ -398,3 +413,6 @@ include una maggiorazione rigorosa della coda theta.
 - **2026-12-03** — bozza del lemma asintotico `docs/ASYMPTOTIC.md` e
   `scripts/check_asymptotic_constants.py`; a `T=0.2` il rapporto critico
   stimato è `≈0.51<1`.
+- **2026-12-04** — certificato `P4>0` per `x≥√0.2`: 736 coefficienti shiftati,
+  tutti positivi (minimo `4.135e19`), `scripts/verify_p4_shift.py`. Resta la
+  coda `s−s_1`.
