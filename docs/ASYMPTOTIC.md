@@ -182,6 +182,27 @@ ogni derivazione introduce un fattore maggiorato da `4n^2y` (per `n` fissato),
 e per `x≥X`, `y≥18`, il fattore `y^2e^{-3y}` è molto minore di `e^{-2y}`.
 La verifica quantitativa è nel log citato in testa. ∎
 
+**Rapporti misurati (2026-12-04).** `scripts/check_tail_ratios.py` misura
+\(|\rho^{(r)}|/|s_1^{(r)}|\), \(\rho=s-s_1\), a \(t=0.2\):
+
+| \(r\) | rapporto |
+|---:|---:|
+| 0 | \(5.546\cdot10^{-24}\) |
+| 1 | \(2.457\cdot10^{-23}\) |
+| 2 | \(1.121\cdot10^{-22}\) |
+| 3 | \(5.293\cdot10^{-22}\) |
+| 4 | \(2.595\cdot10^{-21}\) |
+| 5 | \(1.329\cdot10^{-20}\) |
+| 6 | \(7.165\cdot10^{-20}\) |
+| 7 | \(4.112\cdot10^{-19}\) |
+| 8 | \(2.556\cdot10^{-18}\) |
+
+A \(t=0.36\) il massimo scende a \(2.1\cdot10^{-39}\); a \(t=1\) a
+\(4.2\cdot10^{-218}\). Il caso peggiore è quindi \(t=0.2\), \(r=8\). Sono
+misure numeriche, non un certificato: il passo successivo è una stima
+uniforme per \(x\ge X\), con costanti esplicite, e il conseguente bound sul
+contributo della coda a \(f_4\).
+
 ## 4. Induzione
 
 **Definizione 4.1.** Per `c>0` e `A,B,C>0`, sia `\mathcal C(c,A,B,C)` la
