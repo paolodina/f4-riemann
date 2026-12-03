@@ -85,6 +85,12 @@ I log delle valutazioni dirette sono in
 Le costanti del lemma asintotico sono in
 `results/logs/2026-12-03_asymptotic_constants_T0.2.log`.
 Il certificato `P4` è in `results/logs/2026-12-04_verify_p4_shift.log`.
+I 736 coefficienti shiftati esatti sono in
+`results/certificates/p4_shift_coefficients.json` (schema
+`p4-shift-coefficients` v1.0, SHA-256
+`be8f64d4a5b5a2e9bd354257fd7e20b2e2561f5d032cc6726f58ebc2181f95d2`);
+la verifica da file (0,6 s) è in
+`results/logs/2026-12-04_verify_p4_shift_from_file.log`.
 
 ### 2.4 Mancanti
 
@@ -332,6 +338,13 @@ il minimo è `4.135e19`. Quindi `N>0` per `x≥X`, `y≥Y`; poiché
 `y(x)=πe^{4x}≥Y`, si ha `P4(x,y(x))>0` per ogni `x≥X`. Segue
 `f4(s_1)(t)>0` per ogni `t≥0.2`.
 
+Riproducibilità: i 736 coefficienti shiftati sono esportati in
+`results/certificates/p4_shift_coefficients.json` (6,5 MB, schema
+`p4-shift-coefficients` v1.0, SHA-256 `be8f64d4…`).
+`scripts/verify_p4_shift.py --coefficients` controlla schema e hash prima di
+Arb e riproduce il certificato in 0,6 s (log
+`results/logs/2026-12-04_verify_p4_shift_from_file.log`).
+
 Resta la coda `s−s_1`: le derivate di `ε` fino all'ordine 8 vanno maggiorate
 per concludere `f4(s)>0`.
 
@@ -386,6 +399,7 @@ per concludere `f4(s)>0`.
 - [ ] certificato formale di `f4>0` per `[0.01,T]`.
 - [x] bozza del lemma asintotico `T=0.2`; costanti base verificate.
 - [x] certificato `P4>0` per `x≥√0.2` (736 coefficienti, Arb).
+- [x] coefficienti shiftati esportati con schema e hash (`results/certificates/`).
 - [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.
 - [x] nessuna affermazione su RH senza teorema esplicito.
@@ -416,3 +430,7 @@ per concludere `f4(s)>0`.
 - **2026-12-04** — certificato `P4>0` per `x≥√0.2`: 736 coefficienti shiftati,
   tutti positivi (minimo `4.135e19`), `scripts/verify_p4_shift.py`. Resta la
   coda `s−s_1`.
+- **2026-12-04** — reso riproducibile il certificato `P4`: esportati i 736
+  coefficienti shiftati (schema `p4-shift-coefficients` v1.0, SHA-256
+  `be8f64d4…`) e verificato il caricamento da file in 0,6 s
+  (`2026-12-04_verify_p4_shift_from_file.log`).

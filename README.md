@@ -50,7 +50,10 @@ dettagli in `docs/STATUS.md` §4.13.
 
 Il 2026-12-04 il polinomio `P4` per il termine `n=1` è stato certificato
 positivo per `x≥√0.2` (736 coefficienti shiftati, tutti positivi in Arb);
-resta la coda `s−s_1`. Dettagli in `docs/ASYMPTOTIC.md`.
+resta la coda `s−s_1`. I 736 coefficienti shiftati esatti sono in
+`results/certificates/p4_shift_coefficients.json` (schema
+`p4-shift-coefficients` v1.0, SHA-256 `be8f64d4…`).
+Dettagli in `docs/ASYMPTOTIC.md`.
 
 Dettaglio, inventario e verifiche: [`docs/STATUS.md`](docs/STATUS.md).
 

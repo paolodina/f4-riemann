@@ -66,6 +66,14 @@ P_4(x,y(x))>0\qquad\forall x\ge\sqrt{1/5},
 
 cioè `f4(s_1)(t)>0` per ogni `t≥0.2`.
 
+Il certificato è riproducibile: i 736 coefficienti shiftati esatti sono in
+`results/certificates/p4_shift_coefficients.json` (6,5 MB), con schema
+`p4-shift-coefficients` v1.0 e SHA-256
+`be8f64d4a5b5a2e9bd354257fd7e20b2e2561f5d032cc6726f58ebc2181f95d2`.
+Il verificatore controlla schema e hash **prima** di Arb; la verifica da file
+dà gli stessi 736 coefficienti, 0 non positivi, minimo `4.135e19` in 0,6 s
+(`results/logs/2026-12-04_verify_p4_shift_from_file.log`).
+
 Quindi:
 
 - per ogni `x≥√0.2` il polinomio è positivo per il certificato di shift;
