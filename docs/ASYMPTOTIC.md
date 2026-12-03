@@ -198,10 +198,24 @@ La verifica quantitativa è nel log citato in testa. ∎
 | 8 | \(2.556\cdot10^{-18}\) |
 
 A \(t=0.36\) il massimo scende a \(2.1\cdot10^{-39}\); a \(t=1\) a
-\(4.2\cdot10^{-218}\). Il caso peggiore è quindi \(t=0.2\), \(r=8\). Sono
-misure numeriche, non un certificato: il passo successivo è una stima
-uniforme per \(x\ge X\), con costanti esplicite, e il conseguente bound sul
-contributo della coda a \(f_4\).
+\(4.2\cdot10^{-218}\). Il caso peggiore è quindi \(t=0.2\), \(r=8\).
+
+**Bound intervallare su \([0.2,1]\) (2026-12-04).**
+`scripts/verify_tail_ratios.py` certifica su 553 intervalli (passo \(10^{-3}\))
+che
+\[
+|\rho^{(r)}|/|s_1^{(r)}|\le 10^{-12}\qquad(r=0,\dots,8),
+\]
+con massimo misurato \(3.489\cdot10^{-18}\). Il certificato è ancora parziale:
+non include la coda theta \(n>40\) né il passaggio dal rapporto delle derivate
+al contributo su \(f_4\).
+
+**Amplificazione su \(f_4\) (misura).** A \(t=0.2\),
+\[
+|f_4(s)-f_4(s_1)|/|f_4(s_1)|\le 7.93\cdot10^{-16};
+\]
+a \(t=0.36\) si scende a \(1.1\cdot10^{-35}\), a \(t=1\) a
+\(1.4\cdot10^{-211}\). Il margine del certificato \(P_4\) è molto più grande.
 
 ## 4. Induzione
 
@@ -338,7 +352,10 @@ non solo certificata numericamente.
 
 1. **[fatto 2026-12-04]** Certificare `P_4>0` per `x≥√0.2` (736 coefficienti,
    minimo lower bound `4.135e19`).
-2. Dimostrare le stime di `\varepsilon` e delle sue derivate fino all'ordine 8
-   (Lemma 3.1 esteso), e concludere `f4(s)>0` da `f4(s_1)>0`.
+2. Chiudere la coda:
+   - maggiorare la coda theta \(n>40\) (trascurabile);
+   - trasformare il bound sui rapporti in un bound rigoroso su
+     \(f_4(s)-f_4(s_1)\);
+   - bound crude per \(x\ge1\).
 3. Se possibile, abbassare `T` a `0.15` con lo stesso metodo di shift.
 4. Collegare il lemma alla certificazione compatta `[0.01,0.2]`.

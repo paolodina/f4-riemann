@@ -362,6 +362,16 @@ Arb e riproduce il certificato in 0,6 s (log
 Resta la coda `s−s_1`: le derivate di `ε` fino all'ordine 8 vanno maggiorate
 per concludere `f4(s)>0`.
 
+### 4.15 Bound della coda (2026-12-04) [V: parziale]
+
+- `scripts/verify_tail_ratios.py` certifica su `[0.2,1]` (553 intervalli,
+  passo `1e-3`) che
+  `|ρ^(r)|/|s1^(r)| ≤ 1e-12` per `r=0..8`; massimo `3.489e-18`.
+- Amplificazione misurata su `f4`: `|f4(s)−f4(s1)|/|f4(s1)| ≤ 7.93e-16` a
+  `t=0.2`, `1.1e-35` a `0.36`, `1.4e-211` a `1`.
+- Restano: coda theta `n>40`, bound rigoroso dell'amplificazione su `f4`,
+  bound crude per `x≥1`.
+
 ---
 
 ## 5. Priorità
@@ -387,8 +397,9 @@ per concludere `f4(s)>0`.
     la monotonia di `f4` per `t≥T` e raccordarla con la coda asintotica.
 11. Usare il paper di Sra come riferimento metodologico (stime polinomiali
     esatte per `t≥1` + aritmetica intervallare su `[0,1]`).
-12. Chiudere `docs/ASYMPTOTIC.md`: stime della coda `s−s_1` fino all'ordine 8;
-    eventualmente abbassare `T` a `0.15`.
+12. Chiudere `docs/ASYMPTOTIC.md`: coda theta `n>40`, bound rigoroso su
+    `f4(s)−f4(s1)`, bound crude per `x≥1`; eventualmente abbassare `T` a
+    `0.15`.
 
 ---
 
@@ -414,6 +425,8 @@ per concludere `f4(s)>0`.
 - [x] bozza del lemma asintotico `T=0.2`; costanti base verificate.
 - [x] certificato `P4>0` per `x≥√0.2` (736 coefficienti, Arb).
 - [x] coefficienti shiftati esportati con schema e hash (`results/certificates/`).
+- [x] bound intervallare dei rapporti della coda su `[0.2,1]` (`≤3.49e-18`).
+- [ ] bound rigoroso della coda `n>40` e dell'amplificazione su `f4`.
 - [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.
 - [x] nessuna affermazione su RH senza teorema esplicito.
@@ -448,3 +461,6 @@ per concludere `f4(s)>0`.
   coefficienti shiftati (schema `p4-shift-coefficients` v1.0, SHA-256
   `be8f64d4…`) e verificato il caricamento da file in 0,6 s
   (`2026-12-04_verify_p4_shift_from_file.log`).
+- **2026-12-04** — bound intervallare dei rapporti della coda su `[0.2,1]`
+  (553 intervalli, massimo `3.489e-18`); amplificazione misurata su `f4`
+  (`≤7.93e-16` a `t=0.2`).

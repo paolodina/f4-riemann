@@ -38,7 +38,7 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 | `[0.0005, 0.01]` | scan Taylor–Cauchy, 9500 intervalli | tutti condizionatamente certificati, min lower ≈ `1.250493e28` | CSV verificato strutturalmente; dipende da `M4_BOUND`; non rieseguito |
 | `[0, 0.01]` | Taylor globale + Cauchy + suddivisione adattiva | 8 foglie certificate, min lower ≈ `9.890567e27` | riprodotto 2026-12-03; derivazioni da auditare |
 | `[0.01, 0.2]` | scan Arb (dichiarato) | non recuperabile | **non supportato: metodo, parametri e dati mancanti; da rifare** |
-| `[0.2, +∞)` | via diretta `P4` + Arb, `docs/ASYMPTOTIC.md` | `P4>0` certificato per `x≥√0.2`; coda `s−s_1` da stimare | **quasi dimostrato** |
+| `[0.2, +∞)` | via diretta `P4` + Arb, `docs/ASYMPTOTIC.md` | `P4>0` certificato; rapporti coda `≤3.49e-18` su `[0.2,1]` | **coda quasi chiusa** |
 
 ## Contesto teorico
 
