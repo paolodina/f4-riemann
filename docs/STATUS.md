@@ -38,6 +38,19 @@ Definizioni e formule: `MATHEMATICS.md`.
 riguarda una proprietà di sign-regularity del kernel; non è una dimostrazione
 dell'ipotesi di Riemann.
 
+**Contesto esterno (2026-12-04).** Una dimostrazione di RH è stata annunciata
+e formalizzata in Lean 4 (L. Alpöge con Claude, 20 novembre 2026) e dichiarata
+verificata da Lean FRO/Mathlib; la comunità sta ancora discutendone portata e
+leggibilità e non esiste un'esposizione in prosa completa. Questo **non**
+cambia il lavoro locale: `f4>0` resta un problema indipendente e non è noto un
+ponte `f4>0 ⟹ RH`.
+
+**Obiettivo strategico (chiarimento 2026-12-04).** L'obiettivo finale resta
+dimostrare RH (vera o falsa) con una dimostrazione il più possibile leggibile,
+compatta e non ermetica. `f4>0` è un subgoal indipendente, non un ponte
+dimostrato. Se dopo `f4` non emergerà un ponte, cambieremo percorso, non
+obiettivo.
+
 ---
 
 ## 2. Inventario

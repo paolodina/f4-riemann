@@ -24,6 +24,11 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 > globale per \(t\to+\infty\). **Non** è noto un teorema che deduca RH da
 > \(f_4>0\): il progetto non va presentato come dimostrazione dell'ipotesi di
 > Riemann.
+>
+> **Nota (2026-12-04).** Una dimostrazione di RH è stata annunciata e
+> formalizzata in Lean (Alpöge/Claude, 20 novembre 2026); la comunità ne sta
+> ancora discutendo portata e leggibilità. Il progetto su \(f_4\) resta
+> indipendente: non è noto un ponte \(f_4>0\Longrightarrow RH\).
 
 ## Stato in breve
 
