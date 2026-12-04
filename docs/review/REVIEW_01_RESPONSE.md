@@ -80,5 +80,28 @@ geometrica). Lo stesso schema si applica a \(M_s\) e a \(M_k\).
 4. **Rigenerare** JSON/log e aggiornare i documenti.
 5. **Nuovo tag** `v0.1.1` e nuovo audit.
 
-Nessuna correzione è ancora applicata: questo documento registra solo
-verifiche e piano.
+## Stato della riparazione (2026-12-04)
+
+**Compatto \([0.01,0.2]\): riparato.** `certify_f4_local.py` ora usa il
+rettangolo `acb(arb(t0,r),arb(0,r))` (maggiorante sul disco), applica
+`laguerre_ad` quattro volte (gradiente di \(f_4\)) e somma \(|A[r][l]|\).
+Con \(K=160\), \(h=0.0005\), \(r=0.002\), il resto di Cauchy sul caso
+peggiore è \(4.4\cdot10^{-52}\) sotto il lower \(5.04\cdot10^{-46}\).
+Il generatore `scripts/certify_f4_compact.py` (prima mancante) rigenera
+le 190 celle e scrive il JSON con semantica esplicita
+`lower = endpoint, rad = margine`.
+
+**[0.2,1]: ancora aperto.** Il bound certificato \(E_0=1.532\cdot10^{-6}\)
+è \(10^{12}\) sopra il valore stretto (\(\sim2.6\cdot10^{-18}\) a
+\(t=0.2\)). Con un \(E_0\) stretto la propagazione tollererebbe un
+maggiorante di \(|1/M_k|\) entro un fattore \(10^3\). Il nodo residuo è
+proprio quel maggiorante sul disco: il punto \(c+iR_{\rm big}\) non è
+il sup (fattore fino a 3.77), l'intervallo grezzo di \(G_k\) contiene 0,
+la somma assoluta di Taylor a \(R=0.05\) è stretta ma la coda non è
+certificata, e la reverse triangle inequality fallisce per \(P_3,P_4\).
+La dominanza diretta con \(T_r\) strette chiude da \(t\approx0.25\) in
+poi (rapporto \(0.174\) a \(t=0.25\)), ma non a \(t=0.2\).
+Dettagli e domande in `checkpoints/40_review_01_02_1.md`.
+
+Nessuna correzione è ancora applicata a `certify_local.py`,
+`certify_m0_s6.py` e alla dominanza.
