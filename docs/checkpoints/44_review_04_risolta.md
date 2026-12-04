@@ -14,10 +14,10 @@ REVIEW_04 aveva individuato tre gap matematici nella dominanza
 \([1,\infty)\). I fix di verifica sono nel commit `4b9aafc`; i fix
 matematici di REVIEW_04 nei commit `881823b`, `fc61fc2`, `fce5b6e`.
 REVIEW_05 ha corretto il fattore \((y/Y_1)^k\) e la coda: i fix sono
-nei commit `753a5dc` e `1a90095`; i certificati sono stati rigenerati
-nel commit `fc9c66f`. La catena \([0,\infty)\) resta coperta; l'audit
-indipendente complessivo non è ancora stato fatto e `v0.1.1` non è
-taggato.
+nei commit `753a5dc`, `1a90095` e `a30282e`; i certificati sono stati
+rigenerati nel commit `64a7d5d`. La catena \([0,\infty)\) resta
+coperta; l'audit indipendente complessivo non è ancora stato fatto e
+`v0.1.1` non è taggato.
 
 ## 1. \(C_r\) e regola del prodotto
 
@@ -113,15 +113,23 @@ uniforme su tutta la coda, mentre \(B_{\max}(\log y)^8\) lo è.
 ## 4. Catena \(n\ge21\)
 
 La coda \(n\ge21\) della serie theta è ancora maggiorata da
-\(2\,T_{21}\). Ora il fattore 2 è giustificato da
-`verify_global_tail_ratio`: ogni termine è un polinomio in \(n\) di
-grado \(\le20\) per \(e^{-(n^2-1)Y}\); per \(n\ge22\),
-\((n^2-1)-440\ge43(n-21)\), quindi
+\(2\,T_{21}\). Il fattore 2 è ora giustificato da
+`verify_global_tail_ratio` in `certify_dominance_constants.py`:
+ogni termine è un polinomio in \(n\) di grado \(\le20\) per
+\(e^{-(n^2-1)Y}\), e si costruisce esplicitamente \(C_r\) con
+\(T_n\le C_r n^{20}e^{-(n^2-1)Y}\). Detti \(P_{21}\) la parte
+polinomiale di \(T_{21}\) e \(K_r=C_r/P_{21}\), per \(n\ge22\)
+\[
+(n^2-1)-440=43(n-21)+(n-21)(n-22)\ge43(n-21),
+\]
+quindi
 \[
 \frac{T_n}{T_{21}}\le
-\exp\!\left(\left(\frac{20}{21}-43Y\right)(n-21)\right),
+K_r\,e^{(20/21-43Y)(n-21)}.
 \]
-e la serie geometrica è \(<2\). Non serve il solo ratio test
+Il codice verifica \(K_r e^{20/21-43Y}<1/2\) per ogni \(r\le8\)
+(il massimo \(K_r\) è \(\approx10^8\), mentre \(43Y\approx7374\)),
+da cui la serie geometrica è \(<2\). Non serve il solo ratio test
 \(n=21..30\).
 
 ## 5. Costanti outward e notazione
@@ -140,8 +148,8 @@ e la serie geometrica è \(<2\). Non serve il solo ratio test
 | `f_shift_all_030.json` | `10419755…` | `40c5dcd` | `971680b` |
 | `f4_compact_001_02.json` | `bc8280f6…` | `40c5dcd` | `971680b` |
 | `f4_vector_02_1.json` | `88df53c6…` | `881823b` | `a0c32ff` |
-| `dominance_constants.json` | `a8d21f54…` | `1a90095` | `fc9c66f` |
-| `dominance_cover.json` | `881fe529…` | `1a90095` | `fc9c66f` |
+| `dominance_constants.json` | `bd8cbcec…` | `a30282e` | `64a7d5d` |
+| `dominance_cover.json` | `d1d92ee6…` | `a30282e` | `64a7d5d` |
 
 Il manifest (`MANIFEST.json`) e il checker `check_dominance.py`
 devono essere aggiornati dal revisore (M1–M3, artifact commit,
