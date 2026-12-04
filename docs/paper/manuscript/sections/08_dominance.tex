@@ -1,6 +1,335 @@
 \section{The dominance region}
 \label{sec:dominance}
 
-% TODO (outline): full derivative operator, C_r/PR_r, product rule, U_S/K, uniform
-% B_max (log y)^8 tail, 109 intervals.
+\subsection{Strategy}
 
+On \(I_{3}=[1,\infty)\), \(x=\sqrt t\ge1\) and
+\(y=\pi e^{4x}\ge Y_{1}=\pi e^{4}\approx171.5251\). Write
+\(\rho=s-s_{1}\) and \(\delta_{0}=\rho/s_{1}\). It is enough to prove
+\begin{equation}
+\label{eq:dominance-goal}
+|f_{4}(s)-f_{4}(s_{1})|<f_{4}(s_{1}),
+\end{equation}
+because then \(f_{4}(s)=f_{4}(s_{1})+(f_{4}(s)-f_{4}(s_{1}))>0\), and
+\(f_{4}(s_{1})=G_{4}>0\) by the shifted numerator of \cref{sec:vector}.
+
+The region is split at \(T_{\mathrm{tail}}=1000\). On
+\([Y_{1},T_{\mathrm{tail}}]\) we use a finite interval computation on
+\(109\) subintervals; on \([T_{\mathrm{tail}},\infty)\) a uniform
+analytic bound. The proof has four ingredients:
+\begin{enumerate}
+\item a pointwise bound for the normalized derivatives of
+  \(\delta_{0}\),
+  \(|\delta_{0}^{(r)}(t)|/r!\le C_{r}e^{-3y}(y/Y_{1})^{r}\);
+\item the product rule, which turns it into a bound for the relative
+  derivatives of the perturbed jet
+  \(|\rho^{(r)}/s_{1}^{(r)}|\le\varepsilon\);
+\item an absolute-monomial majorant \(\mathcal A\) and the perturbation
+  inequality
+  \(|f_{4}(s)-f_{4}(s_{1})|\le16\varepsilon(1+\varepsilon)^{15}\mathcal A\);
+\item interval evaluation of the constants and of a lower bound for
+  \(f_{4}(s_{1})\), together with the uniform tail.
+\end{enumerate}
+On the finite region the maximum of
+\(16\varepsilon(1+\varepsilon)^{15}\mathcal A/f_{4}(s_{1})\) is
+\(2.5239348418\ldots\cdot10^{-67}\); on the tail it is
+\(4.7273098688\ldots\cdot10^{-766}\).
+
+\subsection{A pointwise bound for the relative derivatives}
+
+For \(n\ge1\), let
+\[
+\tau_{n}=\pi n^{2}(2n^{2}y-3)e^{5x-n^{2}y}
+\]
+be the \(n\)-th term of the theta series, so \(s_{1}=\tau_{1}\) and
+\(s=\sum_{n\ge1}\tau_{n}\). For \(n\ge2\),
+\begin{equation}
+\label{eq:tau-ratio}
+\frac{\tau_{n}}{\tau_{1}}
+=R_{n}(y)e^{-(n^{2}-1)y},
+\qquad
+R_{n}(y)=\frac{n^{2}(2n^{2}y-3)}{2y-3}.
+\end{equation}
+In the ratio the factors \(e^{5x}\) cancel. For a function \(R(y)\),
+\begin{equation}
+\label{eq:dominance-L0}
+D_t^{r}\left[R(y)e^{-(n^{2}-1)y}\right]
+=
+e^{-(n^{2}-1)y}\sum_{j=1}^{r}c_{r,j}(x)L_{0}^{j}R(y),
+\qquad
+L_{0}=2y\frac{d}{dy}-2(n^{2}-1)y,
+\end{equation}
+with the coefficients \(c_{r,j}(x)\) of \eqref{eq:Dtr}. Bounding the
+resulting rational functions on \(y\ge Y_{1}\) gives the following.
+
+For \(y\ge Y_{1}\) and \(r=0,\dots,8\),
+\begin{equation}
+\label{eq:dominance-C}
+\frac{|\delta_{0}^{(r)}(t)|}{r!}
+\le
+C_{r}e^{-3y}\left(\frac{y}{Y_{1}}\right)^{r}.
+\end{equation}
+The constants \(C_{r}\) are computed in three ranges of \(n\):
+\begin{itemize}
+\item \(2\le n\le7\): \(L_{0}^{j}R_{n}\) is a rational function with
+  rational coefficients, and numerator and denominator are separated
+  at \(y=Y_{1}\), giving a bound
+  \(B_{n,j}(y/Y_{1})^{j}\) for \(y\ge Y_{1}\);
+\item \(8\le n\le20\): \(L_{0}^{j}\) is expanded in \(y\)-derivatives, and
+  the derivatives of \(R_{n}\) at \(Y_{1}\) are bounded explicitly;
+  each term of the form \(P(y)e^{-(n^{2}-1)y}\) is decreasing on
+  \(y\ge Y_{1}\), which is checked term by term;
+\item \(n\ge21\): every term is a polynomial in \(n\) of degree at most
+  \(20\) times \(e^{-(n^{2}-1)y}\); let \(\Theta_{n}\) be the
+  corresponding term majorant. An explicit geometric majorant gives
+  \(\sum_{n\ge21}\Theta_{n}\le2\Theta_{21}\).
+\end{itemize}
+The derivative factors \(c_{r,j}(x)\) are bounded at \(x=1\), the
+minimum of \(x\) on \(I_{3}\). The largest constant is
+\[
+C_{\max}=\max_{0\le r\le8}C_{r}
+=C_{8}=6.2481228\ldots\cdot10^{20},
+\]
+while \(C_{0}=16.1411\ldots\).
+
+\subsection{The product rule and the relative perturbation}
+
+The Leibniz rule \eqref{eq:product-rule} and \eqref{eq:dominance-C}
+give, for \(r=0,\dots,8\),
+\begin{equation}
+\label{eq:dominance-PR}
+\left|\frac{\rho^{(r)}(t)}{s_{1}^{(r)}(t)}\right|
+\le e^{-3y}PR_{r}(y),
+\end{equation}
+with \(PR_{r}\) as in \eqref{eq:PR}. On the finite region
+\([Y_{1},1000]\), \(PR_{r}\) is evaluated with interval arithmetic on
+\(300\) logarithmic subintervals, using \((b/Y_{1})^{k}\) for
+\((y/Y_{1})^{k}\) on \([a,b]\) and
+\(\sup|\widehat Q_{r-k}|/\inf|\widehat Q_{r}|\) on each subinterval.
+The largest finite value is
+\[
+PR_{\mathrm{finite},\max}=1.3448353\ldots\cdot10^{7}.
+\]
+The tail bound below gives
+\(PR_{r}(1000)\le1.7536694\ldots\cdot10^{7}\), hence
+\[
+PR_{\max}=1.7536694\ldots\cdot10^{7}<C_{\max}.
+\]
+Consequently
+\begin{equation}
+\label{eq:dominance-eps-finite}
+\left|\frac{\rho^{(r)}(t)}{s_{1}^{(r)}(t)}\right|
+\le\varepsilon(y):=C_{\max}e^{-3y},
+\qquad Y_{1}\le y\le1000,\quad r=0,\dots,8.
+\end{equation}
+
+\subsection{The absolute-monomial majorant}
+
+For an interval \([a,b]\subset[Y_{1},1000]\), let
+\(x_{\mathrm{lo}}=x(a)\) and let \(M_{0},\dots,M_{8}\) be interval
+enclosures on \(y\in[a,b]\) of
+\begin{equation}
+\label{eq:Mr}
+M_{0}=e^{5x-y}|P_{0}(y)|,
+\qquad
+M_{r}=e^{5x-y}\sum_{j=1}^{r}|c_{r,j}(x_{\mathrm{lo}})|\,|P_{j}(y)|,
+\quad r\ge1,
+\end{equation}
+with \(P_{j}=T^{j}P_{1}\) as in \eqref{eq:Pj} (so \(P_{0}=P_{1}\) is the
+original polynomial). Since \(|c_{r,j}(x)|\)
+decreases in \(x\) and
+\(s_{1}^{(r)}=e^{5x-y}\sum_{j=1}^{r}c_{r,j}(x)P_{j}(y)\) for \(r\ge1\),
+each \(M_{r}\)
+bounds \(|s_{1}^{(r)}|\) on \([a,b]\). Applying the majorant recurrence
+for \(L\) four times to \((M_{0},\dots,M_{8})\) gives the
+absolute-monomial majorant
+\begin{equation}
+\label{eq:dominance-A-def}
+\mathcal A=\sum_{\alpha}|c_{\alpha}|\prod_{r=0}^{8}M_{r}^{\alpha_{r}}
+\end{equation}
+of \eqref{eq:f4-monomials}. By \eqref{eq:perturbation}, if
+\begin{equation}
+\label{eq:dominance-criterion}
+16\,\varepsilon(1+\varepsilon)^{15}\mathcal A
+<
+f_{4}(s_{1}),
+\end{equation}
+then \(f_{4}(s)>0\) on the interval.
+
+On \(x\ge1\), \(y\ge Y_{1}\), the shifted numerator of
+\cref{sec:vector} gives
+\begin{equation}
+\label{eq:dominance-lower}
+f_{4}(s_{1})
+=
+e^{80x-16y}\frac{N_{4}(x,y)}{2^{25}x^{52}}
+\ge
+e^{80x-16y}\frac{N_{4,00}}{2^{25}x^{52}},
+\end{equation}
+where \(N_{4,00}=N_{4}(X_{0},Y_{0})\) is stored as the lower bound
+\(1.5566019901\ldots\cdot10^{45}\).
+
+\subsection{The finite region}
+
+The interval \([Y_{1},1000]\) is covered by \(109\) intervals: width
+\(1\) on \([Y_{1},200]\) and width \(10\) on \([200,1000]\). For each
+interval \([a,b]\) the certificate
+\begin{enumerate}
+\item computes \(M_{0},\dots,M_{8}\) from \eqref{eq:Mr} on \([a,b]\);
+\item applies the \(L\)-majorant four times to obtain \(\mathcal A\);
+\item bounds \(f_{4}(s_{1})\) from below by \eqref{eq:dominance-lower},
+  evaluated at the upper endpoint \(b\), where the right side is
+  smallest;
+\item sets \(\varepsilon=C_{\max}e^{-3a}\), which dominates
+  \(\varepsilon(y)\) on \([a,b]\);
+\item checks \eqref{eq:dominance-criterion} using the lower bound for
+  \(f_{4}(s_{1})\).
+\end{enumerate}
+All \(109\) intervals pass. The maximum of
+\(16\varepsilon(1+\varepsilon)^{15}\mathcal A/f_{4}(s_{1})\) is
+\(2.5239348418\ldots\cdot10^{-67}\), attained on \([200,210]\). Hence
+\eqref{eq:dominance-goal} holds on \([Y_{1},1000]\), that is, for
+\(t\ge1\) with \(y\le1000\).
+
+\subsection{The tail \texorpdfstring{\(y\ge1000\)}{y >= 1000}}
+
+For \(y\ge1000\) we use polynomial majorants for the
+\(\widehat Q_{m}\). The bounds
+\begin{equation}
+\label{eq:dominance-U-L}
+|\widehat Q_{m}(y)|\le x^{-m}U_{m}y^{m+1},
+\qquad
+|\widehat Q_{r}(y)|\ge x^{-r}L_{r}y^{r+1}
+\end{equation}
+hold with explicit constants \(U_{m},L_{r}\): \(U_{m}\) is obtained
+from \(|P_{j}(y)|\le A_{j}y^{j+1}\), and \(L_{r}\) from the leading
+term \(\pi2^{r+1}y^{r+1}\) (up to sign) of \(P_{r}\) minus the
+lower-order terms.
+They give
+\begin{equation}
+\label{eq:dominance-Q-ratio}
+\left(\frac{y}{Y_{1}}\right)^{k}
+\left|\frac{\widehat Q_{r-k}(y)}{\widehat Q_{r}(y)}\right|
+\le
+\frac{U_{r-k}}{L_{r}}\left(\frac{x}{Y_{1}}\right)^{k}
+\le
+\frac{U_{r-k}}{L_{r}}(\log y)^{k},
+\end{equation}
+because \(x/Y_{1}\le x\le\log y\) for \(y\ge1000\). Thus
+\begin{equation}
+\label{eq:dominance-B}
+\left|\frac{\rho^{(r)}(y)}{s_{1}^{(r)}(y)}\right|
+\le B_{r}e^{-3y}(\log y)^{8},
+\qquad
+B_{r}=\sum_{k=0}^{r}\binom rk k!\,C_{k}\frac{U_{r-k}}{L_{r}},
+\end{equation}
+with
+\[
+B_{\max}=\max_{0\le r\le8}B_{r}
+=1.1494396451\ldots\cdot10^{23}.
+\]
+
+For the absolute-monomial majorant, \(|P_{j}(y)|\le A_{j}y^{j+1}\) with
+\[
+A_{\max}=\max_{0\le j\le8}A_{j}=2102.3307899\ldots
+\]
+gives, for \(y\ge1000\),
+\[
+M_{r}\le e^{5x-y}A_{\max}S_{r}y^{r+1},
+\qquad
+S_{r}=\sum_{j=1}^{r}|c_{r,j}(1)|,
+\]
+and \(S_{0}=1\); here we use \(x\ge1\), so that
+\(|c_{r,j}(x)|\le|c_{r,j}(1)|\). Four applications of the
+\(L\)-majorant give
+\begin{equation}
+\label{eq:dominance-A}
+\mathcal A
+\le
+U_{S}A_{\max}^{16}e^{80x-16y}y^{144}
+=
+K e^{80x-16y}y^{144},
+\end{equation}
+where
+\[
+U_{S}=2.7317936817\ldots\cdot10^{15},
+\qquad
+K=U_{S}A_{\max}^{16}=3.9779993710\ldots\cdot10^{68}.
+\]
+Dividing by \eqref{eq:dominance-lower} and using
+\(x^{52}\le(\log y)^{52}\),
+\begin{equation}
+\label{eq:dominance-A-f4}
+\frac{\mathcal A}{f_{4}(s_{1})}
+\le
+\frac{K2^{25}}{N_{4,00}}\,y^{144}(\log y)^{52}.
+\end{equation}
+Let
+\(\varepsilon_{\max}=B_{\max}e^{-3000}(\log1000)^{8}\). Since
+\(\varepsilon(y)=B_{\max}e^{-3y}(\log y)^{8}\le\varepsilon_{\max}\) and
+\((1+\varepsilon(y))^{15}\le(1+\varepsilon_{\max})^{15}\) on
+\(y\ge1000\),
+\begin{equation}
+\label{eq:dominance-tail}
+\frac{|f_{4}(s)-f_{4}(s_{1})|}{f_{4}(s_{1})}
+\le
+16\varepsilon(y)(1+\varepsilon(y))^{15}
+\frac{\mathcal A}{f_{4}(s_{1})}
+\le
+\frac{16K2^{25}B_{\max}}{N_{4,00}}\,
+y^{144}(\log y)^{60}e^{-3y}\,
+(1+\varepsilon_{\max})^{15}.
+\end{equation}
+The function \(y^{144}(\log y)^{60}e^{-3y}\) is decreasing for
+\(y\ge1000\), because its logarithmic derivative
+\(144/y+60/(y\log y)-3\) is decreasing and is negative at
+\(y=1000\); \(\varepsilon(y)\) is also decreasing there, since
+\(-3+8/(y\log y)<0\). Hence the
+right side is bounded by its value at \(y=1000\):
+\[
+\frac{16K2^{25}}{N_{4,00}}\,
+B_{\max}e^{-3000}(\log1000)^{60}\,1000^{144}\,
+(1+\varepsilon_{\max})^{15}
+=
+4.7273098688\ldots\cdot10^{-766}.
+\]
+Thus \eqref{eq:dominance-goal} holds for \(y\ge1000\) as well. The two
+parts cover \(y\ge Y_{1}\), that is, \(t\ge1\), and therefore
+\(f_{4}(s(t))>0\) for every \(t\ge1\).
+
+\subsection{Certificate and checker}
+
+The region uses two certificates.
+\texttt{dominance\_constants.json} records \(C_{r}\), \(C_{\max}\),
+\(PR_{r}\), \(PR_{\max}\), \(B_{\max}\), \(A_{\max}\), \(U_{S}\),
+\(K\), \(N_{4,00}\), the parameters (\(200\)-digit Arb arithmetic,
+\(300\) PR intervals, tail log power \(60\)), the shift hash and the
+provenance. \texttt{dominance\_cover.json} records the \(109\)
+intervals with their products and product upper bounds, the maximum
+product, the tail and its upper bound, the hash of the constants
+certificate, the shift hash and the provenance. Both certificates cite
+\texttt{f\_shift\_all\_030.json}.
+
+The checker \texttt{check\_dominance.py} recomputes the constants from
+the code and from the shifted polynomial, without trusting the stored
+values; verifies the canonical hashes, the code and log provenance and
+the shift hash; checks that the \(109\) intervals cover
+\([Y_{1},1000]\) without gaps; compares the stored products,
+\(PR_{\max}\), \(C_{\max}\), \(K\), \(N_{4,00}\), \(B_{\max}\) and the
+tail with the recomputed ones with directional margins; and checks the
+monotonicity of the tail. With \texttt{--tamper} it also verifies that
+gaps, altered products, altered hashes and a wrong shift path are
+rejected. The independent v1 audit reimplemented \(C_{r}\), \(PR_{r}\),
+\(B_{r}\), \(K\), the \(109\) products and the tail from scratch, and
+reproduced the reported bounds; this is the strongest external check of
+the region.
+
+One residual condition remains: the \(PR\) grid uses binary floating
+point and is not bit-portable across different \texttt{libm}
+implementations. It is not soundness-critical, because the cover uses
+\(C_{\max}\), which exceeds the stored \(PR_{\max}\) by many orders of
+magnitude, and the independent audit recomputed \(PR_{r}\) on a linear
+Arb grid and on the certificate grid, obtaining values below the stored
+ones. The condition is listed with the other residual conditions in
+\cref{sec:provenance}. The detailed constants, the \(109\)-interval
+table and the code map are in \cref{app:dominance}.
