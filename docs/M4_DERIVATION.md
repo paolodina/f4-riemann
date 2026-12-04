@@ -182,10 +182,18 @@ the shifted Taylor polynomial on each cell, and
 
 | Lemma | Function | Checks in the code |
 |---|---|---|
+| coefficients | `theta_derivative`, `build_s_coefficients` | recurrence \(Q_k\), `CPOLY` tail, \(a_j=\Phi^{(2j)}(0)/(2j)!\); see `COMPUTATIONAL_METHOD.md` §3–4 |
 | 1 | `cauchy_bound_s` | \(A>0\), \(4\rho<\pi/2\), tail ratio \(<1\), sum + tail |
 | 2 | `initial_derivative_bounds` | gap \(=R_{\mathrm{OUT}}-R_{\mathrm{IN}}\), \(r\le8\) |
 | 3 | `laguerre_derivative_bounds` | binomial sum, jet length \(9\to7\to5\to3\to1\) |
 | 4 | remainder block, `certify_local_interval`, `adaptive_certification` | \(T/R_{\mathrm{IN}}<1\), remainder, DFS leaves |
+
+The Taylor coefficients of \(s(t)\) are built by `theta_derivative` and
+`build_s_coefficients`: the former evaluates the \(x\)-derivatives of
+the theta series and the `CPOLY` tail, the latter forms
+\(a_j=\Phi^{(2j)}(0)/(2j)!\). Their derivation (the \(Q_k\) recurrence
+and the theta tail) is documented in `COMPUTATIONAL_METHOD.md` §3–4 and
+is a separate audit item from the \(M_4\) majorant.
 
 The generator also checks, at selected Taylor orders \(k\), that the
 actual coefficient contribution \(|a_k|T^k\) is below
