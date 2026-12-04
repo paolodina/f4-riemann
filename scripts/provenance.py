@@ -24,7 +24,16 @@ def code_sha256(paths):
 def code_sha256_at_commit(commit, paths):
     h = hashlib.sha256()
     for path in sorted(paths):
-        data = subprocess.check_output(["git", "show", f"{commit}:{path}"])
+        try:
+            data = subprocess.check_output(
+                ["git", "show", f"{commit}:{path}"],
+                stderr=subprocess.PIPE,
+            )
+        except subprocess.CalledProcessError as exc:
+            raise SystemExit(
+                f"provenienza: git show {commit}:{path} fallito "
+                "(commit o path mancante)"
+            ) from exc
         h.update(path.encode("utf-8"))
         h.update(b"\0")
         h.update(data)

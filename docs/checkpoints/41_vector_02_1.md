@@ -13,6 +13,12 @@
 - Resta la dominanza \([1,\infty)\), poi documentazione, tag `v0.1.1`
   e nuovo audit. `v0.1.0` resta congelato.
 
+> **Nota (REVIEW_03).** Il commit intermedio corregge la coda \(H_j\),
+> salva `e4_upper`/`M_upper` e porta lo shift a uno schema con
+> provenienza. Gli hash dei certificati in questa pagina saranno
+> aggiornati dopo la rigenerazione; i valori \(M\)/\(e_0\) restano
+> quelli del run `7595f9d`.
+
 ## REVIEW_02: provenienza e checker
 
 I rilievi di REVIEW_02 sono stati applicati anche al certificato
@@ -29,8 +35,12 @@ Certificati rigenerati al commit `7595f9d`:
 
 | certificato | sha256 |
 |---|---|
-| `f4_compact_001_02.json` | `78a6353c…3ff3f58` |
+| `f4_compact_001_02.json` | `78a6353c…8ff3f58` |
 | `f4_vector_02_1.json` | `7f210138…34576c8` |
+
+I valori sono hash canonici del payload, non `sha256sum` del file:
+il digest SHA-256 del file compatto è `626a0695…`, quello del
+vettoriale è `8d799bed…`.
 
 Dettagli punto per punto in `docs/review/REVIEW_02_RESPONSE.md`.
 
@@ -56,7 +66,9 @@ di Cauchy con il punto non sono validi.
    coefficienti in \(u=x-X_0\), \(z=y-Y_0\) positivi.
    Certificato `f_shift_all_030.json` (sha256
    `9e9391191207d17d8c9b1009decb39d7a84146b8a15555d24f836e651206db5c`),
-   verificato in Arb. Per \(x\ge0.3\), \(N_k(x,y)\ge N_k(X_0,Y_0)>0\).
+   verificato in Arb. Per \(x\ge X_0\) e \(y\ge Y_0\),
+   \(N_k(x,y)\ge N_k(X_0,Y_0)>0\); sulla curva \(y=\pi e^{4x}\),
+   \(x\ge X_0\) implica \(y\ge Y_0\).
 
 2. **Disco piccolo \(\rho=0.002\).** Su ogni arco del bordo:
    \(- \) \texttt{Re}\(N_k>0\) con aritmetica polare (modulo e argomento
@@ -74,21 +86,35 @@ di Cauchy con il punto non sono validi.
    \le \frac{\max|N_k|^2}{\min|N_{k+1}|}
    \frac{d_{k+1}x_{\max}^{m_{k+1}}}{d_k^2x_{\min}^{2m_k}}.
    \]
-   A \(c=0.2\): \(M_0\le5.62\cdot10^{-3}\), \(M_1\le3.19\cdot10^{-3}\),
-   \(M_2\le2.03\cdot10^{-3}\), \(M_3\le1.63\cdot10^{-3}\)
-   (puntuali: \(5.25,2.62,1.31,0.654\cdot10^{-3}\)).
+   Il codice chiama `M` il bound di \(1/M_k\); i valori del certificato
+   sulla prima cella \([0.2,0.201]\) (centro \(0.2005\)) sono
+   \[
+   M_0\le5.61974\cdot10^{-3},\quad M_1\le3.60231\cdot10^{-3},\quad
+   M_2\le3.02297\cdot10^{-3},\quad M_3\le4.27711\cdot10^{-3}.
+   \]
+   A \(c=0.2\) i bound rigorosi sono
+   \(5.62383, 3.60702, 3.03042, 4.29775\cdot10^{-3}\).
+   I vecchi valori \(3.19,2.03,1.63\cdot10^{-3}\) erano una variante
+   più stretta (fattori \(x_{\max}^4\)) non usata dal codice.
 
 4. **\(H_j\) uniformi.** \(H_j=(1/M_k)^{(j)}(c)/j!\) fino a \(J=80\),
    resi uniformi sulla cella con
    \[
    H_j^{\sup}=\sum_{m=j}^{J}\binom mj|H_m|h^{m-j}
-   +\frac{M_k}{\rho^j}\frac{(J+1)^j}{j!}\frac{q^{J+1-j}}{1-q},
-   \quad q=h/\rho.
+   +\frac{M_k}{\rho^j}\binom{J+1}{j}
+   \frac{q^{J+1-j}}{1-r_{\max}},
+   \quad q=h/\rho,\quad
+   r_{\max}=q\frac{J+2}{J+2-j}.
    \]
+   La versione precedente con \((J+1)^j/j!\) e \(1/(1-q)\) è falsa
+   per \(j=1\) (vedi REVIEW_03 §3.1); la coda reale è trascurabile,
+   ma il bound va corretto e il certificato rigenerato.
 
 5. **\(e_0\) vettoriale.** Dalla serie theta intervallare \(n=2,\dots,40\)
    di \(\delta_0=\rho/s_1\), più la coda \(n>40\) via \(T_r\) e Leibniz
-   su \(1/s_1\). Su \([0.2,0.201]\): massimo \(e_0(8)\approx4.47\cdot10^{-7}\).
+   su \(1/s_1\). Su \([0.2,0.201]\): massimo
+   \(e_0(8)\approx4.246\cdot10^{-7}\) (il massimo reale di
+   \(|\delta_0^{(8)}|/8!\) è circa \(1.81\cdot10^{-9}\)).
 
 6. **Propagazione vettoriale.** Con
    \(\delta_{k+1}=2\delta_k+\delta_k^2+

@@ -12,16 +12,24 @@ Y0 e pi. Il verificatore usa solo Arb.
 import argparse
 import hashlib
 import json
+import sys
 from fractions import Fraction
 
 import sympy as sp
+
+sys.path.insert(0, "scripts")
+from provenance import Logger, code_dirty, code_sha256, git_head
 
 x, y, u, z = sp.symbols("x y u z", positive=True)
 Y = sp.symbols("Y", positive=True)
 pi = sp.pi
 
 SCHEMA = "f-shift-all"
-VERSION = "1.0"
+VERSION = "1.1"
+CODE_FILES = [
+    "scripts/export_shift_all.py",
+    "scripts/provenance.py",
+]
 
 
 def Dx(P):
@@ -73,7 +81,22 @@ def main():
     parser.add_argument(
         "--output", default="results/certificates/f_shift_all_030.json"
     )
+    parser.add_argument(
+        "--log", default="results/logs/2026-12-04_export_shift_all_030.log"
+    )
     args = parser.parse_args()
+
+    if code_dirty(CODE_FILES):
+        raise SystemExit(
+            "codice non committato o modificato: committa prima di generare"
+        )
+    commit = git_head()
+    code_hash = code_sha256(CODE_FILES)
+    log = Logger(args.log)
+    log(f"# {SCHEMA} v{VERSION}")
+    log(f"# commit={commit}")
+    log(f"# code_sha256={code_hash}")
+    log(f"# x0={args.x0}")
 
     x0 = sp.Rational(args.x0)
     polynomials = {}
@@ -83,7 +106,7 @@ def main():
             "denominator": str(den),
             "coefficients": extract_shifted_terms(sp.expand(num), x0),
         }
-        print(f"N_{k}: {len(polynomials[str(k)]['coefficients'])} coeff")
+        log(f"N_{k}: {len(polynomials[str(k)]['coefficients'])} coeff")
 
     payload = {
         "schema": SCHEMA,
@@ -100,6 +123,10 @@ def main():
             "[numerator, denominator, power_Y0, power_pi]"
         ),
         "generator": f"scripts/export_shift_all.py --x0 {args.x0}",
+        "source": args.log,
+        "commit": commit,
+        "dirty_code": False,
+        "code_sha256": code_hash,
         "polynomials": polynomials,
     }
     payload["sha256"] = canonical_hash(payload)
@@ -107,6 +134,8 @@ def main():
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=1, sort_keys=True)
         f.write("\n")
+    log(f"hash={payload['sha256']}")
+    log.close()
     print(f"hash={payload['sha256']}")
 
 

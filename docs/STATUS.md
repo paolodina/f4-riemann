@@ -106,7 +106,7 @@ obiettivo.
 | `scripts/check_tail_cover.py` | assemblatore d'integrità della copertura `[0.2,1]` | JSON con 31 celle | **[V]** 2026-12-04; copertura senza lacune, massimo `E_4=2.986903e-2` |
 | `scripts/check_p4_shift_local.py` | shift locale di `N` e verifica di coefficienti positivi | `X0=27/100`, Arb `dps=200` | **[V]** 2026-12-04; 736 coefficienti positivi, minimo `1492` |
 | `scripts/export_p4_shift_local.py` | esporta lo shift locale in JSON (`p4-shift-local` v1.0) | `--x0 27/100` | **[V]** 2026-12-04; SHA-256 `5a2bb709…` |
-| `scripts/certify_f4_local.py` | certificato locale diretto `f4(s)>0`: Taylor + Cauchy | `h=5e-4`, `r=1e-3`, `K=20`, `N=40` | **[V]** 2026-12-04; 190 celle su `[0.01,0.2]`, minimo `5.04e-46` |
+| `scripts/certify_f4_local.py` | certificato locale diretto `f4(s)>0`: Taylor + Cauchy | `h=5e-4`, `r=2e-3`, `K=160`, `N=40` | **[V]** 2026-12-04; 190 celle su `[0.01,0.2]`, minimo `5.0427829e-46` |
 | `scripts/check_f4_compact.py` | assemblatore della copertura `[0.01,0.2]` | JSON con 190 celle | **[V]** 2026-12-04; copertura senza lacune |
 | `scripts/certify_dominance_constants.py` | costanti certificate `b_r`, `C_r`, `K` per `t≥1` | SymPy + Arb, `dps=200` | **[V]** 2026-12-04; `C_8<1.6206e6`, `K≤1.313e68` |
 | `scripts/certify_dominance_t.py` | dominanza `|f4(s)-f4(s1)|<f4(s1)` per `t≥1` | 109 intervalli, `y≥1000` crude | **[V]** 2026-12-04; massimo `8.9e-6`, coda `4.4e-748` |
@@ -509,7 +509,7 @@ Taylor di `s`, più resto di Cauchy), valuta il gradiente di `f_4` sulla
 box `S_r(I)±T_r` con l'AD intervallare, e usa direttamente
 \(\sum_r\sup|\partial f_4/\partial s^{(r)}|T_r\), senza fattori
 empirici. Contributo: \(<10^{-3399}\). Le 190 celle passano ancora
-(`fail=0`, minimo lower `5.042761e-46`). Il claim `[0,1]` è quindi
+(`fail=0`, minimo lower `5.0427829e-46`). Il claim `[0,1]` è quindi
 chiuso nel modello di aritmetica intervallare adottato; la coda
 `t\ge1` è certificata separatamente in §4.18.
 

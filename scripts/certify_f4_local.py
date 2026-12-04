@@ -9,8 +9,9 @@ Su una cella [t0-h,t0+h]:
   con M maggiorante di |f4| sul disco. M si ottiene valutando la serie
   a coefficienti acb sul *rettangolo* [t0-r,t0+r] x [-r,r], che contiene
   il disco: acb(arb(t0,r), arb(0,r)) e' un rettangolo, non un punto.
-  Il rettangolo e' grossolano (a t=0.2 vale ~6.5e-4 contro un vero sup
-  ~7e-45), ma con K=160 il fattore (h/r)^(K+1) lo rende innocuo.
+  Il rettangolo e' grossolano (a t=0.2, r=0.002 vale ~1.15; con
+  r=0.001 vale ~6.5e-4, contro un vero sup ~7e-45), ma con K=160 il
+  fattore (h/r)^(K+1) lo rende innocuo.
 
 La coda theta n>N è maggiorata per le derivate 0..8 (T_r) e propagata a
 f4 con il gradiente intervallare della *quarta* iterata di Laguerre
@@ -179,7 +180,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("t0", nargs="?", default="0.1995")
     parser.add_argument("h", nargs="?", default="0.0005")
-    parser.add_argument("--r", default="0.001")
+    parser.add_argument("--r", default="0.002")
     parser.add_argument("--k", type=int, default=160)
     parser.add_argument("--n-theta", type=int, default=40)
     args = parser.parse_args()
@@ -202,7 +203,7 @@ def main():
 
     T = tail_derivative_bounds(args.n_theta)
     for tr in T:
-        if not (tr < arb("1e-1000")):
+        if not (tr > 0 and tr < arb("1e-1000")):
             raise ArithmeticError("coda derivata non trascurabile")
     # gradiente uniforme sulla box che copre la cella, senza fattore
     tail = tail_f4_bound(t0, h, r, args.n_theta, T, args.k)

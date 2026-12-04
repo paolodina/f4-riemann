@@ -39,6 +39,7 @@ CODE_FILES = [
     "scripts/certify_f4_compact.py",
     "scripts/certify_f4_local.py",
     "scripts/certify_local.py",
+    "scripts/certify_tail_e0.py",
     "scripts/check_tail_ratios.py",
     "scripts/perturbation_bound.py",
     "scripts/provenance.py",
@@ -87,7 +88,8 @@ def main():
         "--out", default="results/certificates/f4_compact_001_02.json"
     )
     parser.add_argument(
-        "--log", default="results/logs/2026-12-04_certify_f4_compact_001_02.log"
+        "--log",
+        default="results/logs/2026-12-04_certify_f4_compact_001_02_fix.log",
     )
     args = parser.parse_args()
 

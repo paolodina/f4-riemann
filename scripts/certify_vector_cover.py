@@ -20,25 +20,49 @@ import math
 import sys
 from fractions import Fraction
 from math import comb, factorial
+from pathlib import Path
 
 from flint import acb, arb, arb_series, ctx
 
 sys.path.insert(0, "scripts")
 from certify_f4_local import laguerre_arb, tail_derivative_bounds
-from provenance import Logger, code_dirty, code_sha256, git_head
+from provenance import (
+    Logger,
+    code_dirty,
+    code_sha256,
+    code_sha256_at_commit,
+    git_head,
+)
 
 ctx.dps = 220
 ctx.cap = 220
 
 PI = arb.pi()
 SCHEMA = "f4-vector-cover"
-VERSION = "1.1"
+VERSION = "1.2"
+SHIFT_SCHEMA = "f-shift-all"
+SHIFT_VERSION = "1.1"
 DEN = {1: (4, 3), 2: (32, 10), 3: (4096, 24), 4: (2**25, 52)}
+DEN_STR = {
+    1: "4*x**3",
+    2: "32*x**10",
+    3: "4096*x**24",
+    4: "33554432*x**52",
+}
 AB = [(5, 1), (10, 2), (20, 4), (40, 8), (80, 16)]
 CODE_FILES = [
     "scripts/certify_vector_cover.py",
     "scripts/certify_f4_local.py",
+    "scripts/certify_local.py",
+    "scripts/certify_tail_e0.py",
     "scripts/check_tail_ratios.py",
+    "scripts/perturbation_bound.py",
+    "scripts/export_shift_all.py",
+    "scripts/verify_shift_all.py",
+    "scripts/provenance.py",
+]
+SHIFT_CODE_FILES = [
+    "scripts/export_shift_all.py",
     "scripts/provenance.py",
 ]
 
@@ -64,23 +88,105 @@ def canonical_hash(payload):
 def load_shift(path):
     with open(path, encoding="utf-8") as f:
         payload = json.load(f)
-    if payload.get("schema") != "f-shift-all":
+    if payload.get("schema") != SHIFT_SCHEMA:
         raise SystemExit("schema shift inatteso")
+    if payload.get("version") != SHIFT_VERSION:
+        raise SystemExit("versione shift inattesa")
     if canonical_hash(payload) != payload.get("sha256"):
         raise SystemExit("hash shift mismatch")
+    if payload.get("dirty_code") is not False:
+        raise SystemExit("shift generato con codice dirty")
+    commit = payload.get("commit")
+    code_hash = payload.get("code_sha256")
+    if not commit or not code_hash:
+        raise SystemExit("provenienza shift mancante")
+    if code_sha256(SHIFT_CODE_FILES) != code_hash:
+        raise SystemExit("shift code_sha256 non corrisponde ai file correnti")
+    if code_sha256_at_commit(commit, SHIFT_CODE_FILES) != code_hash:
+        raise SystemExit("shift code_sha256 non corrisponde al commit")
+    source = payload.get("source")
+    if not source:
+        raise SystemExit("source shift mancante")
+    log_path = Path(source)
+    if not log_path.exists():
+        raise SystemExit(f"log shift mancante: {log_path}")
+    log_text = log_path.read_text(encoding="utf-8")
+    if f"code_sha256={code_hash}" not in log_text:
+        raise SystemExit("il log shift non contiene code_sha256")
+    if f"commit={commit}" not in log_text:
+        raise SystemExit("il log shift non contiene il commit")
+
     x0 = arb(payload["x0"]["p"]) / arb(payload["x0"]["q"])
+    if not (x0 > 0):
+        raise SystemExit("x0 shift non positivo")
+    if not (x0 <= arb("0.2").sqrt()):
+        raise SystemExit("x0 shift fuori dal dominio della copertura")
     y0 = PI * (4 * x0).exp()
+
+    polynomials = payload.get("polynomials", {})
+    if set(polynomials) != {"1", "2", "3", "4"}:
+        raise SystemExit("chiavi shift inattese")
     data = {}
-    for key, poly in payload["polynomials"].items():
+    for key in ["1", "2", "3", "4"]:
+        poly = polynomials[key]
+        k = int(key)
+        if poly.get("denominator") != DEN_STR[k]:
+            raise SystemExit(f"denominatore shift inatteso per k={key}")
         coeffs = []
+        support = set()
         for item in poly["coefficients"]:
+            i, j = int(item["i"]), int(item["j"])
             value = arb(0)
             for n, q, ay, ap in item["terms"]:
                 value += (arb(n) / arb(q)) * y0**ay * PI**ap
             if not (value > 0):
                 raise SystemExit(f"coefficiente shift non positivo: k={key}")
-            coeffs.append((item["i"], item["j"], value))
-        data[int(key)] = coeffs
+            coeffs.append((i, j, value))
+            support.add((i, j))
+        if not coeffs:
+            raise SystemExit(f"polinomio shift vuoto: k={key}")
+        imax = max(i for i, _ in support)
+        jmax = max(j for _, j in support)
+        expected = {(i, j) for i in range(imax + 1) for j in range(jmax + 1)}
+        if support != expected:
+            raise SystemExit(f"supporto shift incompleto: k={key}")
+        if (0, 0) not in support:
+            raise SystemExit(f"coefficiente (0,0) mancante: k={key}")
+        data[k] = coeffs
+
+    # Controllo campione dell'identita' N_k = d_k x^m P_k, che e' quella
+    # usata da M_bounds.  Non sostituisce la derivazione simbolica, ma
+    # impedisce che un JSON shiftato con coefficienti arbitrari entri
+    # silenziosamente nei bound.
+    for cstr in ("0.5", "1.0"):
+        c = arb(cstr)
+        xs = c.sqrt()
+        ys = PI * (4 * xs).exp()
+        u = xs - x0
+        z = ys - y0
+        _, xser, G = point_series(c, 20, 1)
+        for k in range(1, 5):
+            dk, mk = DEN[k]
+            E = (
+                arb(AB[k][0]) * xser
+                - arb(AB[k][1]) * (4 * xser).exp() * PI
+            ).exp()
+            Nser = G[k] / E * arb(dk) * xser**mk
+            value = Nser.coeffs()[0]
+            polyval = arb(0)
+            for i, j, co in data[k]:
+                polyval += co * u**i * z**j
+            scale = max(
+                value.abs_upper(),
+                polyval.abs_upper(),
+                arb("1e-300"),
+            )
+            if not (
+                (value - polyval).abs_upper() <= scale * arb("1e-18")
+            ):
+                raise SystemExit(
+                    f"identita' N_{k} non verificata in c={cstr}"
+                )
     return x0, y0, data, payload["sha256"]
 
 
@@ -106,15 +212,12 @@ def point_series(c, length, n_max):
 
 
 def cos_lower(ang):
-    """Lower bound of cos on an argument interval (width < pi)."""
-    lo, hi = ang.lower(), ang.upper()
-    if hi - lo >= arb.pi():
-        return arb(-1)
-    candidates = [lo, hi]
-    for crit in [arb(0), arb.pi(), -arb.pi(), 2 * arb.pi(), -2 * arb.pi()]:
-        if lo <= crit <= hi:
-            candidates.append(crit)
-    return min(c.cos() for c in candidates)
+    """Lower bound of cos on an argument interval.
+
+    Usa l'enclosure di Arb su tutto l'intervallo: e' valida per ogni
+    ampiezza e non dipende dall'elenco finito di punti critici.
+    """
+    return ang.cos().lower()
 
 
 def polar_min(k, c, rho, data, x0, y0, narc):
@@ -252,17 +355,20 @@ def hsup(coeffs, j, h, M, rho, J):
     total = arb(0)
     for m in range(j, min(J, len(coeffs) - 1) + 1):
         total += arb(comb(m, j)) * abs(coeffs[m]) * h ** (m - j)
-    # coda: |H_m| <= M/rho^m, C(m,j) <= m^j/j!, m^j q^m decrescente
+    # Coda: |H_m| <= M/rho^m.  Il rapporto tra i termini
+    # C(m,j) q^(m-j) e' q*(m+1)/(m+1-j), massimo in m=J+1 e
+    # decrescente per m>=J+1 quando q<1.  Il bound con 1/(1-q)
+    # e' quindi insufficiente (fallisce gia' per j=1).
     q = h / rho
-    # sum_{m>J} C(m,j) q^(m-j) <= (J+1)^j/j! * q^(J+1-j)/(1-q)
-    # (m^j q^m decrescente per m>=J+1, J=80, q=0.25)
+    rmax = q * arb(J + 2) / arb(J + 2 - j)
+    if not (rmax < 1):
+        raise ArithmeticError("coda H non convergente")
     tail = (
         M
         / rho**j
-        * arb((J + 1) ** j)
-        / arb(factorial(j))
+        * arb(comb(J + 1, j))
         * q ** (J + 1 - j)
-        / (1 - q)
+        / (1 - rmax)
     )
     return total + tail
 
@@ -359,13 +465,24 @@ def main():
         e4, M = cell_certificate(a_str, b_str, data, x0, y0, args)
         if not (e4 < 1):
             raise SystemExit(f"E_4 >= 1 in [{t},{b}]: {e4}")
+        e4_upper = e4.upper()
+        e4_allow = e4_upper.abs_upper() * arb("1e-50") + e4_upper.rad()
+        m_upper = []
+        m_rad = []
+        for m in M:
+            mu = m.upper()
+            m_upper.append(mu.str(60, radius=False))
+            m_rad.append(
+                (mu.abs_upper() * arb("1e-50") + mu.rad()).str(5, radius=False)
+            )
         cells.append(
             {
                 "a": a_str,
                 "b": b_str,
-                "e4": e4.mid().str(40, radius=False),
-                "e4_rad": e4.rad().str(5, radius=False),
-                "M": [m.mid().str(20, radius=False) for m in M],
+                "e4_upper": e4_upper.str(60, radius=False),
+                "e4_rad": e4_allow.str(5, radius=False),
+                "M_upper": m_upper,
+                "M_rad": m_rad,
             }
         )
         if worst is None or e4 > worst[0]:
