@@ -43,13 +43,20 @@ first-order operator
 \label{eq:T}
 T[P](y)=2yP'(y)+\left(\frac52-2y\right)P(y),
 \end{equation}
-because \(s_{1}=e^{5x-y}P_{1}(y)\) and \(d/dt=(2y/x)\,d/dy\) after
-factoring \(e^{5x-y}\). We write
+because differentiating \(s_{1}=e^{5x-y}P_{1}(y)\) in \(t\), with
+\(dx/dt=1/(2x)\) and \(dy/dt=2y/x\), gives
+\[
+s_{1}'=e^{5x-y}\frac{1}{x}
+\left(2yP_{1}'(y)+\left(\frac52-2y\right)P_{1}(y)\right)
+=e^{5x-y}\frac{1}{x}T[P_{1}](y).
+\]
+The powers of \(x\) are absorbed in the coefficients \(c_{r,j}(x)\)
+below. We write
 \begin{equation}
 \label{eq:Pj}
 P_{j}=T^{j}P_{1},\qquad j\ge0.
 \end{equation}
-The exact derivative operator is
+The exact derivative operator on the polynomial model is
 \begin{equation}
 \label{eq:Dtr}
 D_{t}^{r}=\sum_{j=1}^{r}c_{r,j}(x)\,T^{j},
@@ -58,7 +65,8 @@ c_{r,j}(x)=(-1)^{r-j}
 \frac{(2r-j-1)!}{(r-j)!(j-1)!\,4^{r-j}}\,
 x^{-(2r-j)}.
 \end{equation}
-Thus \(s_{1}^{(r)}=e^{5x-y}\widehat Q_{r}(y)\) with
+Thus \(s_{1}^{(r)}=e^{5x-y}\widehat Q_{r}(y)\), where the coefficients
+of \(\widehat Q_{r}\) depend on \(x\):
 \begin{equation}
 \label{eq:Qhat}
 \widehat Q_{r}(y)=\sum_{j=1}^{r}c_{r,j}(x)\,P_{j}(y).
@@ -90,8 +98,9 @@ recurrence is
 \frac{(\delta_{k}')^{2}-(1+\delta_{k})\delta_{k}''}{\mu_{k}}.
 \end{equation}
 The vector region propagates \eqref{eq:recurrence} in the jet of
-derivatives; the dominance region controls \(\delta_{0}\) and then uses
-the product rule to bound \(\delta_{r}=\rho^{(r)}/s_{1}^{(r)}\).
+derivatives; the dominance region controls \(\delta_{0}=\rho/s_{1}\)
+and then uses the product rule to bound the derivative ratios
+\(\rho^{(r)}/s_{1}^{(r)}\).
 
 \subsection{The four regions}
 
@@ -157,9 +166,11 @@ Symbol & Meaning \\
 
 Each region is supported by an Arb/acb certificate:
 \[
-\mathcal{C}_{0}=\texttt{f4\_near\_zero\_cover.json},\quad
-\mathcal{C}_{1}=\texttt{f4\_compact\_001\_02.json},\quad
-\mathcal{C}_{2}=\texttt{f4\_vector\_02\_1.json},
+\begin{aligned}
+\mathcal{C}_{0}&=\texttt{f4\_near\_zero\_cover.json},\\
+\mathcal{C}_{1}&=\texttt{f4\_compact\_001\_02.json},\\
+\mathcal{C}_{2}&=\texttt{f4\_vector\_02\_1.json},
+\end{aligned}
 \]
 and \(\mathcal{C}_{3}\) is the pair
 \texttt{dominance\_constants.json} and
@@ -179,5 +190,6 @@ The manifest \texttt{MANIFEST.json} v1.1 collects the current
 certificates and the historical intermediate files. The trusted core
 and the checker taxonomy are described in \cref{app:trusted-core} and
 in the archived \texttt{TRUSTED\_CORE.md}; the precise numerical values
-and hashes are frozen at the audit target and listed in
+and hashes are frozen at the v2 audit target
+(\texttt{audit-target-2026-12-04-v2}) and listed in
 \cref{app:certificates}.

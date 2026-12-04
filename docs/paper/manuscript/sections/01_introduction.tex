@@ -26,7 +26,7 @@ The kernel is even, \(\Phi(-x)=\Phi(x)\), and analytic in the strip
 Riemann \(\xi\)-function,
 \begin{equation}
 \label{eq:H}
-H(z)=\int_{0}^{\infty}\Phi(t)\cos(zt)\,dt=\frac{\Xi(z/2)}{8},
+H(z)=\int_{0}^{\infty}\Phi(x)\cos(zx)\,dx=\frac{\Xi(z/2)}{8},
 \qquad \Xi(z)=\xi\!\left(\tfrac12+iz\right),
 \end{equation}
 a classical identity recorded, in the form used here, in
@@ -34,8 +34,9 @@ a classical identity recorded, in the form used here, in
 zeta-function background.
 
 Sign regularity of the kernel \(\Phi(\sqrt{x+y})\) is the property that
-its Wronskians have prescribed signs. \citet{sra2026} proves the sharp
-order-four result
+its Wronskians have prescribed signs. \citet{sra2026} obtains the sharp
+order-four result (computer-assisted, under its interval-arithmetic
+assumption)
 \begin{equation}
 \label{eq:sra}
 W_{1}>0,\qquad W_{2}<0,\qquad W_{3}<0,\qquad W_{4}>0,
@@ -104,9 +105,12 @@ one for each numerical regime:
   \(\delta_{k}=f_{k}(s)/f_{k}(s_{1})-1\).
 \item \textbf{Dominance.} On \([1,\infty)\), the \(n=1\) theta term
   \(s_{1}\) dominates the tail. The proof uses the exact derivative
-  operator \(D_{t}^{r}=\sum_{j}c_{r,j}T^{j}\), the product rule, a
-  pointwise bound \(C_{r}e^{-3y}(y/Y_{1})^{r}\), and a uniform tail
-  bound of the form \(B_{\max}e^{-3y}(\log y)^{8}\).
+  operator \(D_{t}^{r}=\sum_{j}c_{r,j}T^{j}\), the product rule, the
+  pointwise bound
+  \(|\delta_{0}^{(r)}(y)|/r!\le C_{r}e^{-3y}(y/Y_{1})^{r}\), and the
+  uniform tail bound
+  \(|\rho^{(r)}(y)/s_{1}^{(r)}(y)|\le
+  B_{\max}e^{-3y}(\log y)^{8}\).
 \end{enumerate}
 The four regions meet at \(0.01\), \(0.2\) and \(1\), and their union
 covers \([0,\infty)\) without gaps.
@@ -117,9 +121,10 @@ certificate and its provenance, and an assembly step that places the
 region in the global cover. The certificates, checkers and audit report
 are archived with the manuscript; \cref{sec:architecture} describes the
 architecture and \cref{app:trusted-core} states precisely what the
-checkers verify and what is assumed. An independent audit of the
-computational artifacts was performed; its conditions are summarized in
-\cref{sec:outlook}.
+checkers verify and what is assumed. An independent audit of the v1
+computational artifacts was performed; its conditions, the post-audit
+fixes, and the pending v2 delta audit are documented in
+\cref{sec:provenance}.
 
 \subsection{Relation to the Riemann Hypothesis}
 \label{sec:intro-rh}
@@ -144,8 +149,9 @@ analytic tools used in all regions: theta bounds, Cauchy estimates, the
 propagation of \(L\), the logarithmic recurrence, and the product rule.
 \Cref{sec:near-zero,sec:compact,sec:vector,sec:dominance} treat the four
 regions. \Cref{sec:assembly} assembles the cover and proves
-\cref{thm:main}; \Cref{sec:outlook} discusses limitations, the audit
-conditions, and open questions. The appendices contain the theta
+\cref{thm:main}; \Cref{sec:outlook} discusses limitations and open
+questions, and \cref{sec:provenance} documents author contributions, AI
+assistance, and the audit conditions. The appendices contain the theta
 recurrence, the full dominance constants, the vector and compact
 details, the \(\mathcal{M}_{4}\) derivation, the certificate and
 manifest schemas, the trusted-core taxonomy, and reproduction

@@ -26,19 +26,20 @@ Region & Local lemma & Certificate & Assembly role \\
 \midrule
 \(I_{0}=[0,0.01]\) &
 \(\mathcal{M}_{4}\) + Taylor remainder + adaptive bisection &
-\texttt{f4\_near\_zero\_cover.json} &
+\texttt{\seqsplit{f4\_near\_zero\_cover.json}} &
 8 leaves covering \([0,0.01]\) \\
 \(I_{1}=[0.01,0.2]\) &
 compact Taylor--Cauchy + interval AD + theta tail &
-\texttt{f4\_compact\_001\_02.json} &
+\texttt{\seqsplit{f4\_compact\_001\_02.json}} &
 190 cells covering \([0.01,0.2]\) \\
 \(I_{2}=[0.2,1]\) &
 shifted numerator + Taylor model + polar bound + vector propagation &
-\texttt{f4\_vector\_02\_1.json} &
+\texttt{\seqsplit{f4\_vector\_02\_1.json}} &
 800 cells covering \([0.2,1]\) \\
 \(I_{3}=[1,\infty)\) &
 dominance, product rule, uniform tail &
-\texttt{dominance\_constants.json}, \texttt{dominance\_cover.json} &
+\texttt{\seqsplit{dominance\_constants.json}},
+\texttt{\seqsplit{dominance\_cover.json}} &
 109 intervals on \([Y_{1},1000]\), tail \(y\ge1000\) \\
 \bottomrule
 \end{tabular}
@@ -57,9 +58,9 @@ not force a single certifier:
 \item on \([0.01,0.2]\), local expansions on small cells and interval
   automatic differentiation give tight lower bounds without a global
   disk majorant;
-\item on \([0.2,1]\), the shifted numerator \(N_{k}\) is positive on the
-  whole region, so the logarithmic recurrence can be propagated in a
-  vector of derivatives;
+\item on \([0.2,1]\), the shifted numerator \(N_{k}\) is positive for
+  \(x\ge X_{0}=3/10\), hence on the whole region, so the logarithmic
+  recurrence can be propagated in a vector of derivatives;
 \item on \([1,\infty)\), the \(n=1\) theta term dominates; the tail is
   controlled by the product rule and a uniform bound in \(y\).
 \end{itemize}
@@ -72,14 +73,16 @@ proof, not as four unrelated proofs.
 \subsection{What the certificates are, and what they are not}
 
 The certificates are Arb/acb enclosures, not formal proofs. The trusted
-computing base is Arb/acb and the generator formulas; the checkers
-verify data, provenance, coverage, directional margins and, where
-applicable, monotonicity. Most checkers re-execute the generator code;
+computing base is Arb/acb, SymPy for the symbolic identities, the
+generator formulas and the checker logic; the checkers verify data,
+provenance, coverage, directional margins and, where applicable,
+monotonicity. Most checkers re-execute the generator code;
 they do not independently prove the generator's majorants. The
 independent audit of the v1 target reimplemented the dominance
 constants, the \(M_{4}\) majorant and the adaptive leaves, and sampled
-the compact and vector regions; its conditions are stated in
-\cref{sec:outlook}. No proof assistant is used.
+the compact and vector regions. Its conditions, the post-audit fixes,
+and the pending v2 delta audit are documented in
+\cref{sec:provenance}. No proof assistant is used.
 
 \subsection{Assembly}
 
@@ -91,8 +94,8 @@ I_{1}\cap I_{2}=\{0.2\},\qquad
 I_{2}\cap I_{3}=\{1\}.
 \]
 The dominance region starts at \(t=1\), where \(x=1\) and
-\(y=Y_{1}=\pi e^{4}\). The finite cover on \([Y_{1},1000]\) and the tail
-on \([1000,\infty)\) meet at \(T_{\mathrm{tail}}=1000\). The union is
+\(y=Y_{1}=\pi e^{4}\). The finite cover on \([Y_{1},1000]\) and the tail on
+\(y\in[1000,\infty)\) meet at \(T_{\mathrm{tail}}=1000\). The union is
 \([0,\infty)\), with no gaps; the assembly is verified both by the
 individual checkers (coverage of leaves, cells and intervals) and by
 the independent audit (interfaces and global coverage).
