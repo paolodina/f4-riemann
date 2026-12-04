@@ -23,10 +23,11 @@ con il numero successivo (`45_...`, `46_...`, ...).
 
 I checkpoint `26`–`43` coprono la certificazione di `[0.2,1]`
 (vettoriale), il compatto `[0.01,0.2]`, la dominanza `[1,∞)` e le
-review 01–04. Il `44` chiude REVIEW_04: regola del prodotto per
-\(C_r\), coefficiente \(U_S\) \(S\)-pesato, fattore
-\((1+\varepsilon)^{15}\), certificati rigenerati e manifest degli
-artefatti.
+review 01–04. Il `44` chiude REVIEW_05: bound puntuale
+\(C_k e^{-3y}(y/Y_1)^k\), coda uniforme \(B_{\max}(\log y)^8\),
+prova esplicita del rapporto \(n\ge21\), costanti outward,
+certificati rigenerati, checker `check_dominance.py` portato a M1–M3,
+`MANIFEST.json` v1.1 e documentazione aggiornata.
 
 Alcuni checkpoint correggono esplicitamente i precedenti: il `10`
 corregge l'operatore del `09`, il `15` sostituisce il bound di Cauchy del

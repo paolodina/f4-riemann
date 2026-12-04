@@ -151,9 +151,9 @@ da cui la serie geometrica è \(<2\). Non serve il solo ratio test
 | `dominance_constants.json` | `bd8cbcec…` | `a30282e` | `64a7d5d` |
 | `dominance_cover.json` | `8ec8e74d…` | `064011b` | `3c0e48b` |
 
-Il manifest (`MANIFEST.json`) e il checker `check_dominance.py`
-devono essere aggiornati dal revisore (M1–M3, artifact commit,
-documentazione): non sono stati toccati in questa parte.
+Il manifest (`MANIFEST.json`, ora v1.1 con artifact commit e sezione
+`historical`) e il checker `check_dominance.py` (portato a M1–M3)
+sono stati aggiornati dal revisore dopo la parte matematica.
 
 Risultati numerici:
 
@@ -168,9 +168,17 @@ Risultati numerici:
   della coda.
 - Controllo diretto che i valori memorizzati siano outward rispetto
   ai ricalcoli (upper per \(C,A,PR,B,K,U_S\), lower per \(N_4\)).
-- `check_dominance.py` **non** è stato aggiornato: il checker
-  attuale confronta ancora i vecchi campi e va portato a M1–M3 dal
-  revisore.
+- `check_dominance.py` è stato portato dal revisore a M1–M3:
+  contiguità e ricalcolo su `D.partition()`, margini direzionali
+  (`product_upper`, `max_product`, `tail_upper`), `0<product_upper<1`,
+  monotonia della coda, costanti outward e `--tamper` esteso
+  (micro-lacune, midpoint, path, margine direzionale, \(X_0\times10\)).
+  Esito: `ESITO: DOMINANZA CERTIFICATA SU [1,+inf)`, `tamper test: ok`.
+  Il checker usa per la coda il bound leggermente più forte
+  \((1+\varepsilon_{\max})^{15}\) con
+  \(\varepsilon_{\max}=B_{\max}e^{-3000}(\log1000)^8\); il valore
+  memorizzato resta sopra il ricalcolo grazie al margine \(10^{-25}\)
+  (la differenza è \(\sim10^{-1272}\) relativa).
 - `check_f4_vector.py` (default) conferma che il certificato vettoriale
   è ancora valido: `certify_tail_e0.py` è stato ripristinato ai byte
   certificati, quindi `code_sha256` coincide. Il `--full` era già
@@ -179,10 +187,16 @@ Risultati numerici:
 
 ## 8. Cosa resta
 
-1. Checker M1–M3, manifest e documentazione (parte del revisore).
-2. Audit indipendente mirato alla coda, poi audit complessivo.
+1. Checker M1–M3, manifest e documentazione: fatto dal revisore
+   (`check_dominance.py` M1–M3, `MANIFEST.json` v1.1, documentazione
+   aggiornata).
+2. Commit dei fix del revisore e audit indipendente mirato alla coda,
+   poi audit complessivo.
 3. Tag `v0.1.1` solo dopo l'audit; `v0.1.0` resta congelato.
 4. Dopo l'audit: paper dedicato a \(f_4>0\), poi ritorno a RH.
+5. Per l'audit: la griglia \(PR\) usa `math.exp` in float; conviene
+   fissare versione/libm o passare ad Arb. È un rischio di portabilità
+   del checker, non un falso positivo numerico.
 
 ## Domande per GPT
 

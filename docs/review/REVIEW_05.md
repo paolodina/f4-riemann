@@ -330,3 +330,31 @@ noi interveniamo dopo la sua rigenerazione.
 reggono; il certificato \(C_r\)/coda e il layer di verifica non sono
 ancora audit-ready. Il fix \(C_r\) è locale e i numeri finali possono
 restare gli stessi, ma va fatto prima dell’audit.
+
+---
+
+## 10. Aggiornamento post-review (revisore, 2026-12-04)
+
+Dopo la parte matematica dell’LLM originale, il revisore ha completato
+la propria parte:
+
+- `scripts/check_dominance.py` portato a M1–M3: contiguità e ricalcolo
+  su `D.partition()`, margini direzionali, `0<product_upper<1`,
+  monotonia della coda, costanti outward, `--tamper` esteso
+  (micro-lacune, midpoint, path, margine direzionale, \(X_0\times10\));
+- `results/certificates/MANIFEST.json` v1.1, con artifact commit e
+  sezione `historical` per i JSON intermedi;
+- aggiornati `README.md`, `AUDIT_CHALLENGE_F4.md`,
+  `COMPUTATIONAL_METHOD.md`, `ASYMPTOTIC.md`, `STATUS.md`,
+  `OPEN_ISSUES.md` e i checkpoint 42–44.
+
+Verifiche eseguite: `check_dominance.py --tamper` (109 intervalli,
+coda `4.7273098688e-766`, `tamper test: ok`),
+`check_f4_vector.py --full` (800 celle, \(E_4\le1.989201e-13\)),
+`check_f4_compact.py --full` (190 celle, lower
+`5.042783e-46`), `verify_shift_all.py` (identità \(N_k\) ok),
+`build_manifest.py` (manifest riproducibile).
+
+Resta da fare: commit dei fix, audit indipendente mirato alla coda e
+poi complessivo; tag `v0.1.1` solo dopo l’audit. `v0.1.0` resta
+storico.

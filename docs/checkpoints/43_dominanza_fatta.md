@@ -1,12 +1,12 @@
 # 43 — Dominanza [1,∞) fatta: la coda è chiusa
 
-> **Nota (2026-12-04, dopo REVIEW_04).** Questo checkpoint fotografa lo
+> **Nota (2026-12-04, dopo REVIEW_05).** Questo checkpoint fotografa lo
 > stato *prima* della correzione dei gap matematici \(C_r\)/\(K\)/coda.
 > I valori \(K=2.00137\cdot10^{64}\), coda \(2.4937\cdot10^{-779}\) e
 > gli hash `df55688c…`/`f28d95d8…` sono superati: lo stato corrente
-> (regola del prodotto, \(U_S\) \(S\)-pesato, fattore
-> \((1+\varepsilon)^{15}\)) è nel checkpoint 44 e nei certificati
-> rigenerati.
+> (regola del prodotto con \((y/Y_1)^k\), \(U_S\) \(S\)-pesato, bound
+> uniforme \(B_{\max}(\log y)^8\), fattore \((1+\varepsilon)^{15}\)) è
+> nel checkpoint 44 e nei certificati rigenerati.
 
 ## Stato
 
@@ -21,7 +21,7 @@ f_4(s)(t)>0\qquad\forall t\ge0
 in modo **computer-assisted**; l'audit indipendente complessivo resta da
 fare, come da piano.
 
-Certificati correnti:
+Certificati all'epoca (superati; correnti in checkpoint 44):
 
 | certificato | sha256 canonico | esito |
 |---|---|---|

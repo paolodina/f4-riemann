@@ -1,5 +1,10 @@
 # 42 — Stato dopo REVIEW_02/03: [0,1] chiuso, resta la dominanza
 
+> **Nota (2026-12-04, dopo REVIEW_05).** Checkpoint storico: la
+> dominanza \([1,\infty)\) è ora chiusa (checkpoint 43 e 44). Gli hash e
+> i valori di questo file sono quelli del commit `971680b` e non sono
+> più correnti; vedi checkpoint 44 e `MANIFEST.json` v1.1.
+
 GPT è fermo al checkpoint 40. Questo file riassume cosa è cambiato e
 cosa resta. Dettagli del metodo per \([0.2,1]\) in
 `checkpoints/41_vector_02_1.md`; dettagli dell'audit in
@@ -18,7 +23,9 @@ Commit rilevanti:
 - `40c5dcd`: patch REVIEW_03 (coda \(H_j\), layer di verifica);
 - `971680b`: rigenerazione dei certificati.
 
-Certificati correnti, tutti al commit `40c5dcd`:
+Certificati all'epoca, tutti al commit di **codice** `40c5dcd`
+(artifact commit `971680b`; il vettoriale è stato poi rigenerato: hash
+corrente `88df53c6…`, vedi checkpoint 44):
 
 | certificato | sha256 canonico | esito |
 |---|---|---|

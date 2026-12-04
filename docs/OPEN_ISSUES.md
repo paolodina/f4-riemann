@@ -2,6 +2,14 @@
 
 > **Aggiornamento 2026-12-03.** Stato consolidato e verifiche di lettura:
 > [`STATUS.md`](STATUS.md). Questo documento resta la roadmap di lavoro.
+>
+> **Aggiornamento 2026-12-04.** La catena \([0,\infty)\) è ora coperta dai
+> certificati: compatto \([0.01,0.2]\), vettoriale \([0.2,1]\), dominanza
+> \([1,\infty)\); vedi `STATUS.md` e checkpoint 44. Questo documento resta
+> la roadmap storica: le sezioni con "Stato 2026-12-03", comprese le
+> frasi "non è ancora disponibile una dimostrazione" e "\([0.01,0.2]\) è
+> ancora da rifare", vanno lette come stato di quella data. Resta aperto
+> l'audit indipendente.
 
 ## 1. Obiettivo generale
 

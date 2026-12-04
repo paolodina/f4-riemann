@@ -23,8 +23,11 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 > \(f_4(s)(t)>0\) per ogni \(t\ge0\), in due parti — \([0,1]\) con Taylor
 > model e propagazione intervallare, \([1,\infty)\) con la dominanza
 > rispetto al termine theta \(n=1\). Il risultato **non è ancora stato
-> sottoposto ad audit indipendente**: questa versione è congelata per
-> l'audit (vedi `docs/AUDIT_CHALLENGE_F4.md`). **Non** è noto un teorema
+> sottoposto ad audit indipendente**: l'audit target è il commit di
+> `main` che contiene questo README e `MANIFEST.json` v1.1
+> (`git log -1 -- README.md`; vedi `docs/AUDIT_CHALLENGE_F4.md`).
+> Il tag `v0.1.0` è storico e non contiene i certificati attuali;
+> `v0.1.1` sarà creato solo dopo l'audit. **Non** è noto un teorema
 > che deduca RH da \(f_4>0\): il progetto non va presentato come
 > dimostrazione dell'ipotesi di Riemann.
 >
@@ -45,7 +48,7 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 | `[0, 0.01]` | Taylor globale + Cauchy + suddivisione adattiva | 8 foglie certificate, min lower ≈ `9.890567e27` | riprodotto 2026-12-03; derivazioni da auditare |
 | `[0.01, 0.2]` | 190 celle, Taylor + Cauchy, \(M\) sul rettangolo, \(K=160\) | minimo lower `5.042783e-46` | certificato; audit pendente |
 | `[0.2, 1]` | Taylor model shiftato + propagazione vettoriale | massimo `E_4≤1.989e-13` | certificato; audit pendente |
-| `[1, +∞)` | dominanza con `D_t^r` completo, `yi` centrato, `N4` shiftato | massimo prodotto `2.523935e-67`; coda `4.956578e-775` | certificato; audit pendente |
+| `[1, +∞)` | dominanza con `D_t^r` completo, `yi` centrato, `N4` shiftato | massimo prodotto `2.523935e-67`; coda `4.727310e-766` | certificato; audit pendente |
 | `[0, +∞)` | unione dei certificati | \(f_4(s)>0\) | **computer-assisted; audit indipendente da svolgere** |
 
 ## Contesto teorico
@@ -63,11 +66,13 @@ dettagli in `docs/STATUS.md` §4.13.
 
 Il 2026-12-04 il polinomio `P4` per il termine `n=1` è stato certificato
 positivo per `x≥√0.2` (736 coefficienti shiftati, tutti positivi in Arb),
-e in seguito per `x≥0.27` con uno shift locale. La coda `s−s_1` è stata
-poi chiusa: su `[0.2,1]` con la propagazione `E_k`, su `[1,∞)` con la
-dominanza del termine principale. I certificati sono in
-`results/certificates/`; dettagli in `docs/ASYMPTOTIC.md` e nei
-checkpoint 32–38.
+e in seguito per `x≥0.27` con uno shift locale (storico). Lo shift finale
+della catena è a `X0=3/10` (`f_shift_all_030.json`). La coda `s−s_1` è
+stata poi chiusa: su `[0.2,1]` con la propagazione `E_k`, su `[1,∞)` con
+la dominanza del termine principale. I certificati sono in
+`results/certificates/`, con artifact commit e code commit registrati in
+`results/certificates/MANIFEST.json` v1.1; dettagli in
+`docs/ASYMPTOTIC.md` e nei checkpoint 32–44.
 
 Dettaglio, inventario e verifiche: [`docs/STATUS.md`](docs/STATUS.md).
 
@@ -95,7 +100,7 @@ results/    CSV prodotti dagli scan
   `export_shift_all.py`, `verify_shift_all.py`,
   `certify_vector_cover.py`, `check_f4_vector.py`, `provenance.py`,
   `certify_dominance_constants.py`, `certify_dominance_t.py`,
-  `check_dominance.py`.
+  `check_dominance.py`, `build_manifest.py`.
   `certify_local.py`, `certify_m0_s6.py` e `check_tail_cover.py` sono
   storici: \([0.2,1]\) è coperto da `certify_vector_cover.py`.
 - `scripts/archive/`: prototipi storici (`scan_f4_positive.py`, `fa.py`,
@@ -140,7 +145,7 @@ matematica delle derivazioni resta da auditare.
 | `docs/STATUS.md` | stato consolidato al 2026-12-04, inventario, verifiche, priorità |
 | `docs/provenance/2026-12-03_chatgpt_qa.md` | risposte della sessione ChatGPT sulle questioni di provenienza |
 | `docs/MATHEMATICS.md` | definizioni, ricorrenza \(Q_k\), operatore \(L\), formule |
-| `docs/ASYMPTOTIC.md` | bozza del lemma asintotico `f4>0` per `t≥0.2` |
+| `docs/ASYMPTOTIC.md` | derivazione asintotica storica per `t≥0.2`; stato attuale nei certificati |
 | `docs/checkpoints/` | aggiornamenti numerati passati all'LLM esterno, con indice |
 | `docs/COMPUTATIONAL_METHOD.md` | metodo di certificazione, parametri, maggioranti |
 | `docs/HANDOFF.md` | handoff dalla sessione ChatGPT; documento storico |

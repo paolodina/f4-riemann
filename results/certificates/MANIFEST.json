@@ -28,27 +28,56 @@
    "version": "1.2"
   },
   {
-   "artifact_commit": "c04f001d831f292030b60bc7f35a82feb02a566f",
-   "canonical_sha256": "fb3f2cc9a1f8fb7d1de99f3c9a73a4e6f4bdc5d08127d12a0989cc9b015ec9ae",
-   "code_commit": "fc61fc2769a75a91c894651325a895b6c8071e1e",
-   "file_sha256": "1d39db633e342a8ef2cfa8ee8d881407d09021ef45304828cc18e9acb1c87bfb",
+   "artifact_commit": "64a7d5d1b3dfe97001b89eeb0b83dbc7e7796f22",
+   "canonical_sha256": "bd8cbcec63dd141e725cb4b0f1227b2aa765d7101ee684093ca43d10d7766360",
+   "code_commit": "a30282e7f7c92bef244c0b22fb5d61af5cc85e27",
+   "file_sha256": "300901517534081a453a73f69c9f3e82e300ee18f249a9274d110553e72d1a28",
    "path": "results/certificates/dominance_constants.json",
    "schema": "f4-dominance-constants",
    "version": "1.0"
   },
   {
-   "artifact_commit": "97ddbaff86754261f7c5914e3f8c48174ba9b42c",
-   "canonical_sha256": "5ff0f1f08d159079617e6071ad13e285a3d89f4a97bbfc5db4ee6605a6d73869",
-   "code_commit": "fce5b6eab87bc4870e577fc6c0d776462b623ed8",
-   "file_sha256": "2eba1275024e00c30c7b781a517dc905f653afb4bbea2ddd4e1dd88d8064b443",
+   "artifact_commit": "3c0e48b90a966326d8cec1c2ca89c3437e50f18f",
+   "canonical_sha256": "8ec8e74d8ae96d46041f4e60d3bcbe5e62d1fd924f9d881ecb5151325be54fee",
+   "code_commit": "064011ba7e7fe8f8dcd9d6aef691575d2a844cd8",
+   "file_sha256": "9ee3b4339f4ef2c7356fc62721ae5359950cf18953d3144549b1f3700604e6b5",
    "path": "results/certificates/dominance_cover.json",
    "schema": "f4-dominance",
    "version": "1.0"
   }
  ],
  "generated": "2026-12-04",
- "note": "artifact_commit e' il commit che contiene il file; code_commit e' il commit del codice che lo ha generato.",
+ "historical": [
+  {
+   "artifact_commit": "00e85970955eba821e48170ada31cb66467372ba",
+   "canonical_sha256": "be8f64d4a5b5a2e9bd354257fd7e20b2e2561f5d032cc6726f58ebc2181f95d2",
+   "code_commit": null,
+   "file_sha256": "a30de7edbd618f5e6dd266bff7f01c2fe7406d2e01f2974d1b485fab5c32b45d",
+   "path": "results/certificates/p4_shift_coefficients.json",
+   "schema": "p4-shift-coefficients",
+   "version": "1.0"
+  },
+  {
+   "artifact_commit": "d41ea8660fa64ccb8048d54e03456c5e307f8e55",
+   "canonical_sha256": "5a2bb709a615470d9b75863d2c7522a482e1db4c15d5b446e58213438d6beda2",
+   "code_commit": null,
+   "file_sha256": "6d905242526cb7a276b1f1fae53c2a14c56b1a6875ac4a95ba40c2d958fa10a0",
+   "path": "results/certificates/p4_shift_local_027.json",
+   "schema": "p4-shift-local",
+   "version": "1.0"
+  },
+  {
+   "artifact_commit": "e971082e6f4630e5783d17b4bade8bae87b0f44b",
+   "canonical_sha256": "2c9e08b658952b6f9ce255a694d5868487ab4565a541fa7e0de476ab9571a3b4",
+   "code_commit": "8e2d611",
+   "file_sha256": "a030da63ee52df2181db8230a192596aa4d874f2098ef73fd2432d7befbda0cc",
+   "path": "results/certificates/tail_cover_02_1.json",
+   "schema": "tail-cover",
+   "version": "1.0"
+  }
+ ],
+ "note": "artifact_commit e' il commit che contiene il file; code_commit e' il commit del codice dichiarato dal certificato (null per gli intermedi senza provenienza). 'artifacts' copre i cinque artefatti della catena corrente [0,+inf); 'historical' elenca i JSON intermedi/storici, non usati dai checker finali.",
  "schema": "f4-artifact-manifest",
- "sha256": "f638c8d34be8ae3383f4a1563ba2e7fa09270936bcf3d53ea274f9162e64705d",
- "version": "1.0"
+ "sha256": "f0afd487ab76c8854a61d6973beb194d2082067c5d3ff61988103772109e8fea",
+ "version": "1.1"
 }

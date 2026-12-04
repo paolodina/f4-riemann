@@ -4,6 +4,12 @@
 **Target claim:** \(f_4(t)>0\) for every \(t\geq 0\)  
 **Status:** Computer-assisted proof, Arb/acb  
 **Reference checkpoint:** 44 — `docs/checkpoints/44_review_04_risolta.md`  
+**Audit target:** the `main` commit that contains this file and
+`results/certificates/MANIFEST.json` v1.1
+(`git log -1 -- docs/AUDIT_CHALLENGE_F4.md`). Certificates are bound
+to their code commit and artifact commit as recorded in the manifest.
+The tag `v0.1.0` is historical and does not contain these certificates;
+no new tag exists yet.
 **Purpose:** Independent mathematical and computational falsification attempt
 
 ---
@@ -100,7 +106,7 @@ The reported computation uses Arb/acb and reports successful certification of al
 
 ### Part B — Asymptotic interval \([1,\infty)\)
 
-Reference: checkpoints 33–38.
+Reference: checkpoints 33–44.
 
 Let \(s_1\) denote the \(n=1\) theta term and write
 
@@ -119,23 +125,40 @@ which, together with \(f_4(s_1)>0\), implies \(f_4(s)>0\).
 The reported ingredients are:
 
 1. Lower bounds for the absolute values of \(s_1^{(r)}\), for \(0\leq r\leq8\).
-2. A relative tail estimate
+2. A relative tail estimate. With the pointwise bound
 
 \[
-\varepsilon
-=
-\max_{0\leq r\leq8}
-\frac{|\rho^{(r)}|}{|s_1^{(r)}|}
-\leq C e^{-3y},
+\frac{|\delta_0^{(k)}(y)|}{k!}
+\leq C_k\,e^{-3y}\left(\frac{y}{Y_1}\right)^k,
 \qquad
-y=\pi e^{4x},
+Y_1=\pi e^4,\quad \delta_0=\rho/s_1,
 \]
 
-with
+the product rule gives
 
 \[
-C=1.6206331708\cdot10^6.
+\varepsilon_r(y)
+=
+\left|\frac{\rho^{(r)}(y)}{s_1^{(r)}(y)}\right|
+\leq e^{-3y}PR_r(y),
+\qquad
+PR_r(y)=
+\sum_{k=0}^{r}\binom rk k!\,C_k
+\left(\frac{y}{Y_1}\right)^k
+\left|\frac{s_1^{(r-k)}(y)}{s_1^{(r)}(y)}\right|.
 \]
+
+On \([Y_1,1000]\) the certificate proves
+
+\[
+PR_{\max}=1.7536694\cdot10^{7}
+\leq C_{\max}=6.2481228\cdot10^{20},
+\]
+
+so the cover uses \(\varepsilon\leq C_{\max}e^{-3y}\). On
+\([1000,\infty)\) the uniform bound is
+\(|\delta_r(y)|\leq B_{\max}e^{-3y}(\log y)^8\) with
+\(B_{\max}=1.1494396\cdot10^{23}\).
 
 3. A homogeneous-polynomial perturbation bound:
 
@@ -158,7 +181,7 @@ The reported maximum of the more conservative bound is
 \[
 16\varepsilon(1+\varepsilon)^{15}
 \frac{A}{f_4(s_1)}
-\leq 8.901235\cdot10^{-6}<1.
+\leq 2.5239348418\cdot10^{-67}<1.
 \]
 
 5. An asymptotic estimate for \(y\geq1000\), using
@@ -166,23 +189,30 @@ The reported maximum of the more conservative bound is
 \[
 \frac{A}{f_4(s_1)}
 \leq
-\frac{K2^{25}}{c_{00}}
-y^{144}(\log y)^{52},
+\frac{K2^{25}}{N_{4,00}}
+y^{144}(\log y)^{60},
 \]
 
 with reported constants
 
 \[
-K\leq1.313\cdot10^{68},
+K=U_S A_{\max}^{16}\leq3.9779993711\cdot10^{68},
+\qquad
+N_{4,00}\geq1.5566019901\cdot10^{45}.
 \]
 
-and a certified positive lower bound \(c_{00}\) for the shifted polynomial numerator.
-
-The reported asymptotic product at \(y=1000\) is bounded by
+Here \(N_{4,00}=N_4(X_0,Y_0)\) is the certified positive lower bound
+for the shifted polynomial numerator at \(X_0=3/10\), and the
+\((\log y)^{60}\) factor combines the base \((\log y)^{52}\) with the
+uniform relative-tail bound \(B_{\max}(\log y)^8\). The reported
+asymptotic product at \(y=1000\) is bounded by
 
 \[
-4.427\cdot10^{-748}.
+4.7273098688\cdot10^{-766},
 \]
+
+and \(144/y+60/(y\log y)-3<0\) at \(y=1000\), so the bound is
+monotone on \([1000,\infty)\).
 
 ## 4. Required audit areas
 
@@ -313,7 +343,7 @@ The audit requires access to the exact repository commit and, at minimum:
 - `MATHEMATICS.md`
 - `COMPUTATIONAL_METHOD.md`
 - `OPEN_ISSUES.md`
-- checkpoints 32–38
+- checkpoints 32–44
 - all certification scripts
 - all JSON certificates
 - dependency/version information

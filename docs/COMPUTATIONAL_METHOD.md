@@ -618,10 +618,16 @@ Il risultato dipende dal maggiorante calcolato da:
 
 ### Intervallo [0.01, 0.2]
 
-**Aggiornamento 2026-12-03.** Il claim non è supportato: sorgente, metodo,
-parametri e CSV non sono recuperabili. Va rimosso dall'evidenza e rifatto con un
-metodo valido oltre `t≈0.154`, dove il maggiorante `A(ρ)` non è più positivo.
-Vedi `STATUS.md` §3, §4.6 e §4.11.
+**Aggiornamento 2026-12-03.** Il claim originale non è supportato: sorgente,
+metodo, parametri e CSV non sono recuperabili. Va rimosso dall'evidenza e
+rifatto con un metodo valido oltre `t≈0.154`, dove il maggiorante `A(ρ)` non è
+più positivo. Vedi `STATUS.md` §3, §4.6 e §4.11.
+
+**Aggiornamento 2026-12-04.** Il vecchio claim resta non supportato, ma un
+nuovo certificato indipendente copre ora l'intervallo: 190 celle Taylor-Cauchy
+in `results/certificates/f4_compact_001_02.json`, minimo lower
+`5.042783e-46`, verificato da `check_f4_compact.py --full`. Il certificato
+ha provenienza e hash propri; non riabilita il CSV storico.
 
 ---
 
@@ -662,6 +668,7 @@ check_f4_vector.py
 certify_dominance_constants.py
 certify_dominance_t.py
 check_dominance.py
+build_manifest.py
 provenance.py
 ```
 
@@ -708,6 +715,13 @@ I risultati non devono essere considerati riproducibili soltanto perché lo scri
 
 ## 16. Limiti del metodo attuale
 
+> **Nota (2026-12-04).** Questa sezione descrive i limiti al 2026-12-03.
+> La coda \(t\to+\infty\) è ora coperta dal certificato di dominanza
+> `dominance_cover.json` (massimo prodotto `2.5239348418e-67`, coda
+> `4.7273098688e-766`), verificato da `check_dominance.py --tamper`.
+> Restano comunque l'audit indipendente e la validazione delle componenti
+> elencate qui sotto.
+
 Il metodo descritto permette di lavorare su intervalli compatti.
 
 Non fornisce ancora una dimostrazione per:
@@ -737,9 +751,13 @@ Una volta validato:
 
 1. riprodurre la certificazione su `[0, 0.01]` (fatto il 2026-12-03);
 2. rifare lo scan su `[0.01, 0.2]`: il claim precedente non è supportato dai
-   materiali recuperati;
+   materiali recuperati (fatto il 2026-12-04 con il nuovo certificato
+   compatto, vedi §13);
 3. raccordare i risultati;
 4. estendere il dominio compatto;
-5. sviluppare una dimostrazione analitica per la coda \(t\geq T\).
+5. sviluppare una dimostrazione analitica per la coda \(t\geq T\) (fatto il
+   2026-12-04 con il certificato di dominanza, vedi §16).
 
-Solo dopo questi passaggi sarà possibile valutare una dimostrazione globale della positività di \(f_4\).
+Solo dopo questi passaggi sarà possibile valutare una dimostrazione globale
+della positività di \(f_4\). **Aggiornamento 2026-12-04:** i punti 2 e 5
+sono stati completati dai certificati indicati; resta l'audit indipendente.

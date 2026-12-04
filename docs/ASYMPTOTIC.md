@@ -1,27 +1,32 @@
 # ASYMPTOTIC — Positività di `f4` per `t` grande
 
-> **Stato (2026-12-03).** Bozza di lavoro, non ancora una dimostrazione
-> completa. La via principale è ora quella diretta di §0 (polinomio `P4` per il
-> termine `n=1`), che evita il problema tecnico delle derivate di `log(1-ρ)`.
-> L'induzione sui logaritmi delle sezioni 4–5 resta come alternativa.
-> Non presentare questo documento come risultato acquisito.
+> **Stato (2026-12-04).** Documento **storico**: le sezioni 1–7 sono la
+> derivazione asintotica sviluppata fino al 2026-12-03 e non lo stato
+> corrente. La via principale è quella diretta di §0 (polinomio `P4` per il
+> termine `n=1`), che evita il problema tecnico delle derivate di
+> `log(1-ρ)`; l'induzione sui logaritmi delle sezioni 4–5 resta come
+> alternativa. Per lo stato aggiornato vedi il blocco "chiusura" qui sotto,
+> `README.md`, `docs/STATUS.md` e checkpoint 44.
 >
 > **Aggiornamento 2026-12-04.** `P4>0` per `x≥√0.2` è certificato in Arb:
 > 736 coefficienti shiftati, tutti positivi (minimo lower bound `4.135e19`),
 > `scripts/export_p4_shift.py` (generatore) e `scripts/verify_p4_shift.py`
-> (verificatore). Restano la coda `s-s_1` e il compatto
-> `[0.01,0.2]`.
+> (verificatore). All'epoca restavano la coda `s-s_1` e il compatto
+> `[0.01,0.2]`, ora chiusi (vedi blocco successivo).
 >
-> **Aggiornamento 2026-12-04 (chiusura).** La coda è chiusa: `[0.2,1]`
-> con il certificato vettoriale (`f4_vector_02_1.json`, massimo
-> `E4=1.9892e-13`), `[1,∞)` con la dominanza a operatore completo
-> (`dominance_cover.json`, massimo prodotto `2.5239e-67`, coda
-> `4.9566e-775`), `[0.01,0.2]` con il compatto (`f4_compact_001_02.json`,
-> minimo lower `5.0427829e-46`). Dopo REVIEW_04 la dominanza include la
-> regola del prodotto per \(C_r\), il coefficiente \(S\)-pesato
-> \(U_S\) e il fattore \((1+\varepsilon)^{15}\) nella coda. Vedi README,
-> `STATUS.md` §4.18–4.19 e checkpoint 44. Le sezioni 4–5 restano come
-> via alternativa storica.
+> **Aggiornamento 2026-12-04 (chiusura).** La catena `[0,∞)` è completa:
+> `[0,0.01]` con Taylor adattivo, `[0.01,0.2]` con il certificato
+> compatto (`f4_compact_001_02.json`, minimo lower `5.042783e-46`),
+> `[0.2,1]` con il certificato vettoriale (`f4_vector_02_1.json`, massimo
+> `E4=1.989201e-13`), `[1,∞)` con la dominanza a operatore completo
+> (`dominance_cover.json`, massimo prodotto `2.5239348418e-67`, coda
+> `4.7273098688e-766`). Dopo REVIEW_05 la dominanza usa il bound
+> puntuale \(C_k e^{-3y}(y/Y_1)^k\), il coefficiente \(S\)-pesato
+> \(U_S\), il bound uniforme \(B_{\max}(\log y)^8\) e il fattore
+> \((1+\varepsilon)^{15}\) nella coda. Vedi README, `STATUS.md`
+> §4.18–4.19 e checkpoint 44. Le sezioni 1–7 restano come via
+> alternativa storica; le frasi "resta la coda" o "resta il compatto"
+> che vi compaiono sono superate da questo blocco.
 
 ## 0. Aggiornamento 2026-12-03: via diretta con `P4`
 
@@ -520,8 +525,9 @@ segue
 \[
 f_4(s)(t)>0\qquad\forall t\in[0.2,1].
 \]
-La coda asintotica è quindi certificata; resta il compatto
-\([0.01,0.2]\).
+La coda asintotica è quindi certificata; all'epoca restava il compatto
+\([0.01,0.2]\), ora chiuso dal certificato `f4_compact_001_02.json`
+(vedi blocco in testa).
 
 **Stadi successivi.** Con il bound uniforme \(S_6^{(0)}\le4963\), il primo
 passo è certificato. Per \(E_1\to E_2\) servirà \(S_4^{(1)}\), per
@@ -647,6 +653,11 @@ I valori `R''/M` osservati sulla valutazione diretta sono `0.16` a `t=0.2`,
 `t`, come atteso.
 
 ## 6. Conseguenza
+
+> **Nota (2026-12-04).** Sezione storica. La stima della coda
+> `s-s_1` e il compatto `[0.01,0.2]` sono ora chiusi dai certificati
+> citati nel blocco in testa; le frasi al futuro qui sotto vanno lette
+> come piano di lavoro del 2026-12-03.
 
 Il certificato di §0 dà `f4(s_1)(t)>0` per ogni `t≥0.2`. Per ottenere
 `f4(s)(t)>0` serve ancora la stima della coda `s-s_1` (Lemma 3.1 e derivate

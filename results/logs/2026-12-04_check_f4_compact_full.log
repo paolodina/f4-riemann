@@ -1,0 +1,6 @@
+celle: 190
+copertura: [0.0100, 0.2000] senza lacune
+minimo lower garantito: 5.042783e-46
+provenienza: commit 40c5dcd3a397  code 690409c535df
+ricontrollo: tutte le celle
+ESITO: f4(s)>0 CERTIFICATO SU [0.01,0.2]
