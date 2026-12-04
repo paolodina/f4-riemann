@@ -2,8 +2,11 @@
 
 **Target commit:** the commit that contains this file, `README.md` and
 `MANIFEST.json` v1.1. It is frozen by the annotated tag
-`audit-target-2026-12-04`. The tag is **not** a release: `v0.1.1` will
-be created only after the audit, and `v0.1.0` is historical.
+`audit-target-2026-12-04-v2`. This is the delta target after the v1
+audit; the old tag `audit-target-2026-12-04` remains frozen and
+historical. See `docs/AUDIT_DELTA_V2.md` for the changes. The tag is
+**not** a release: `v0.1.1` will be created only after the audit, and
+`v0.1.0` is historical.
 
 ## Claim
 
@@ -22,12 +25,12 @@ Riemann Hypothesis is claimed.
 |---|---|---|---|
 | `f_shift_all_030.json` | `10419755…` | `40c5dcd` | `971680b` |
 | `f4_near_zero_cover.json` | `50d59ddd…` | `0c11ff5` | `6a1b3dc` |
-| `f4_compact_001_02.json` | `bc8280f6…` | `40c5dcd` | `971680b` |
-| `f4_vector_02_1.json` | `88df53c6…` | `881823b` | `a0c32ff` |
-| `dominance_constants.json` | `bd8cbcec…` | `a30282e` | `64a7d5d` |
-| `dominance_cover.json` | `8ec8e74d…` | `064011b` | `3c0e48b` |
+| `f4_compact_001_02.json` | `8ebe9c68…` | `a447ac4` | `9993035` |
+| `f4_vector_02_1.json` | `020d145e…` | `a447ac4` | `9993035` |
+| `dominance_constants.json` | `a15750d0…` | `a447ac4` | `9993035` |
+| `dominance_cover.json` | `ad37654a…` | `a447ac4` | `9993035` |
 
-`MANIFEST.json` v1.1 (canonical sha256 `de60ba43…`) records the same
+`MANIFEST.json` v1.1 (canonical sha256 `852649a3…`) records the same
 six artifacts, plus three historical JSONs, with file hashes, code
 commits and artifact commits. The manifest is reproducible with
 `build_manifest.py`.

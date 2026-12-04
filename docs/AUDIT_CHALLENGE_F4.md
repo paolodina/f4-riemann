@@ -7,11 +7,12 @@
 **Audit target:** the `main` commit that contains this file and
 `results/certificates/MANIFEST.json` v1.1
 (`git log -1 -- docs/AUDIT_CHALLENGE_F4.md`), frozen by the annotated
-tag `audit-target-2026-12-04` (not a release; see
-`docs/AUDIT_TARGET.md`). Certificates are bound to their code commit
-and artifact commit as recorded in the manifest. The tag `v0.1.0` is
-historical and does not contain these certificates; `v0.1.1` will be
-created only after the audit.
+tag `audit-target-2026-12-04-v2` (not a release; see
+`docs/AUDIT_DELTA_V2.md` and `docs/AUDIT_TARGET.md`). The old tag
+`audit-target-2026-12-04` remains frozen and historical. Certificates
+are bound to their code commit and artifact commit as recorded in the
+manifest. The tag `v0.1.0` is historical and does not contain these
+certificates; `v0.1.1` will be created only after the audit.
 **Trusted core:** `docs/TRUSTED_CORE.md` states what the checkers
 verify, what they merely re-execute, and what is assumed; the audit
 should use it to separate re-execution from independent verification.
