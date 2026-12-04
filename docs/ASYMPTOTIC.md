@@ -362,8 +362,13 @@ Poiché \(j/(n^2-1)\le8/3<Y\) (il massimo è \(n=2\), \(j=8\)), la funzione
 \[
 E_0\le1.532129398\ldots\cdot10^{-6}\qquad\text{su }[0.2,1],
 \]
-con intervallo di ampiezza \(2.9\cdot10^{-256}\); la coda \(n>7\) è
-maggiorata da un bound crude \(<10^{-300}\). I tre assert sono verificati
+con intervallo di ampiezza \(2.9\cdot10^{-256}\). La coda \(n>7\) è
+maggiorata via Cauchy su un disco \(|z-y|\le1\) (il polo \(z=3/2\) è
+escluso): con \(M_n=\max_{|z-y|\le1}|R_n(z)|\),
+\(|L_0^jR_n|\le[2(y+1)(1+\lambda)]^jM_n\), e poiché
+\(j/\lambda\le8/3<Y\) il massimo di \((y+1)^je^{-\lambda y}\) è a \(Y\).
+Il risultato è \(<10^{-485}\) per \(n=8,\dots,20\), con coda geometrica
+\(n\ge21\). I tre assert sono verificati
 termine per termine: grado relativo \(j\), \(b_{n,j}>0\), costruzione
 algebrica del maggiorante. La stima precedente
 (`scripts/tail_e0_bound.py`, SymPy + mpmath) dà lo stesso valore; il

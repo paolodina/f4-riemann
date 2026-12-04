@@ -90,15 +90,27 @@ def term_bound(n, r):
 
 
 def n_tail_bound(n, r):
-    """Maggiorante crude di |T_n^r R_n| per y>=Y (n grande).
+    """Maggiorante di |T_n^r R_n| per y>=Y (n grande), via Cauchy.
 
-    Usa R_n <= 2 n^4 e |L_0 R| <= 2(d+lambda) max(|R|,|R'|) y^d.
+    Sul disco |z-y|<=1 il polo z=3/2 e' escluso. Con
+    M_n = max |R_n| sul disco, |L_0^j R_n| <= [2(y+1)(1+lambda)]^j M_n.
+    Poiche' j/lambda <= 8/3 < Y, il massimo di (y+1)^j e^{-lambda y}
+    su y>=Y e' a Y. Il bound e' uniforme in y e in n.
     """
     lam = n**2 - 1
-    C = arb(2) * arb(n) ** 4
-    for i in range(r):
-        C *= arb(2) * arb(i + lam)
-    return C * (Y**r).upper() * (-lam * Y).exp().upper()
+    M = (
+        arb(n) ** 2
+        * (arb(2) * arb(n) ** 2 * (Y + 1) + 3)
+        / (arb(2) * Y - 5)
+    )
+    M = M.upper()
+    base = (arb(2) * (Y + 1) * (1 + lam)).upper()
+    total = arb(0)
+    for j in range(1, r + 1):
+        total += c_abs_upper(r, j) * (base**j) * M
+    total = total / arb(int(sp.factorial(r)))
+    total *= (-lam * Y).exp().upper()
+    return total
 
 
 def main():
