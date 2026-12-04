@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+
+% ----------------------------------------------------------------------
+% Packages (all checked on the author's TeX installation)
+% ----------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{seqsplit}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{cleveref}
+
+% ----------------------------------------------------------------------
+% Theorem environments
+% ----------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ----------------------------------------------------------------------
+% Certificate box
+% ----------------------------------------------------------------------
+\tcbuselibrary{breakable,skins}
+\newtcolorbox{certificate}[1][]{
+  colback=gray!4,
+  colframe=gray!55,
+  fonttitle=\bfseries,
+  title={#1},
+  breakable,
+  left=4pt,
+  right=4pt,
+  top=4pt,
+  bottom=4pt
+}
+
+% ----------------------------------------------------------------------
+% Listings
+% ----------------------------------------------------------------------
+\lstdefinestyle{json}{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  keepspaces=true,
+  showstringspaces=false
+}
+\lstset{style=json}
+
+% ----------------------------------------------------------------------
+% Metadata
+% ----------------------------------------------------------------------
+\title{Positivity of the fourth Laguerre iterate\\
+       of the Riemann theta kernel}
+\author{Paolo Dina}
+\date{Draft --- \today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+Draft skeleton. Let \(\Phi\) be the Riemann theta kernel,
+\(s(t)=\Phi(\sqrt t)\), and
+\(f_{k+1}=(f_k')^2-f_kf_k''\) with \(f_0=s\). We prove
+\(f_4(t)>0\) for every \(t\ge0\). The proof is computer-assisted:
+four local arguments cover \([0,0.01]\), \([0.01,0.2]\), \([0.2,1]\)
+and \([1,\infty)\), each with explicit majorants and interval
+certificates in Arb/acb. The result is standalone; no implication for
+the Riemann Hypothesis is claimed. This abstract and the numerical
+values are provisional until the independent audit is closed.
+\end{abstract}
+
+% \tableofcontents
+
+\input{sections/01_introduction}
+\input{sections/02_definitions}
+\input{sections/03_architecture}
+\input{sections/04_common_tools}
+\input{sections/05_near_zero}
+\input{sections/06_compact}
+\input{sections/07_vector}
+\input{sections/08_dominance}
+\input{sections/09_assembly}
+\input{sections/10_outlook}
+
+\appendix
+\input{appendices/A_theta}
+\input{appendices/B_dominance}
+\input{appendices/C_vector}
+\input{appendices/D_compact}
+\input{appendices/E_m4}
+\input{appendices/F_certificates}
+\input{appendices/G_trusted_core}
+\input{appendices/H_reproduction}
+
+% Placeholder to exercise the bibliography pipeline; remove when the
+% introduction cites references.
+\nocite{sra2026}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
