@@ -89,8 +89,8 @@ of \cref{app:compact}.
 
 \begin{lemma}[Cauchy estimates]
 \label{lem:cauchy}
-Let \(g\) be analytic on the disk \(|t-t_{0}|\le R\), and suppose
-\(|g(t)|\le M\) there. Then
+Let \(g\) be analytic on an open set containing the closed disk
+\(|t-t_{0}|\le R\), and suppose \(|g(t)|\le M\) there. Then
 \begin{equation}
 \label{eq:cauchy}
 |g^{(r)}(t_{0})|\le\frac{r!\,M}{R^{r}},
@@ -113,7 +113,8 @@ Taylor expansion on each cell, with a rectangle majorant
 \(M_{\mathrm{rect}}\); see \cref{sec:compact} and \cref{app:compact}.
 
 The Taylor remainder is controlled by the same majorant. If \(f\) is
-analytic on \(|t|\le R\) with \(|f|\le M\), and \(0\le T<R\), then for
+analytic on an open set containing the closed disk \(|t|\le R\), with
+\(|f|\le M\) there, and \(0\le T<R\), then for
 \(|t|\le T\),
 \begin{equation}
 \label{eq:taylor-remainder}
@@ -196,8 +197,10 @@ the product rule below to bound the higher derivative ratios.
 
 \subsection{The product rule}
 
-Let \(\rho=s-s_{1}\) and \(\delta_{0}=\rho/s_{1}\). The Leibniz rule
-gives
+Let \(\rho=s-s_{1}\) and \(\delta_{0}=\rho/s_{1}\). All derivatives in
+this subsection are with respect to \(t\); a function written as a
+function of \(y\) is evaluated at \(y=\pi e^{4x}\), \(x=\sqrt t\). The
+Leibniz rule gives
 \begin{equation}
 \label{eq:product-rule}
 \frac{\rho^{(r)}}{s_{1}^{(r)}}
@@ -208,13 +211,13 @@ gives
 Suppose that, for \(y=\pi e^{4x}\ge Y_{1}=\pi e^{4}\),
 \begin{equation}
 \label{eq:Ck}
-\frac{|\delta_{0}^{(k)}(y)|}{k!}
+\frac{|\delta_{0}^{(k)}(t)|}{k!}
 \le C_{k}e^{-3y}\left(\frac{y}{Y_{1}}\right)^{k}.
 \end{equation}
 Then
 \begin{equation}
 \label{eq:PR}
-\left|\frac{\rho^{(r)}(y)}{s_{1}^{(r)}(y)}\right|
+\left|\frac{\rho^{(r)}(t)}{s_{1}^{(r)}(t)}\right|
 \le e^{-3y}PR_{r}(y),
 \qquad
 PR_{r}(y)=
@@ -223,7 +226,11 @@ PR_{r}(y)=
 \left|\frac{\widehat Q_{r-k}(y)}{\widehat Q_{r}(y)}\right|.
 \end{equation}
 The exponential factors cancel in the ratios
-\(s_{1}^{(r-k)}/s_{1}^{(r)}=\widehat Q_{r-k}/\widehat Q_{r}\).
+\(s_{1}^{(r-k)}/s_{1}^{(r)}=\widehat Q_{r-k}/\widehat Q_{r}\). The
+ratios are well defined because \(\widehat Q_{r}(y)\neq0\) on the
+region: on \([Y_{1},1000]\) this is checked by the interval evaluation
+of \(PR_{r}\) (the infimum of \(|\widehat Q_{r}|\) is positive), and on
+\([1000,\infty)\) by the lower bound in \eqref{eq:Aj-Bj}.
 
 On the finite region \([Y_{1},1000]\), \(PR_{r}\) is evaluated with
 interval arithmetic on a logarithmic grid; on \([1000,\infty)\), one
@@ -247,7 +254,7 @@ The last inequality uses \((x/Y_{1})^{k}\le(\log y)^{k}\), valid for
 \(B_{r}=\sum_{k}\binom rk k!C_{k}U_{r-k}/L_{r}\). Thus
 \begin{equation}
 \label{eq:delta-tail}
-\left|\frac{\rho^{(r)}(y)}{s_{1}^{(r)}(y)}\right|
+\left|\frac{\rho^{(r)}(t)}{s_{1}^{(r)}(t)}\right|
 \le B_{\max}e^{-3y}(\log y)^{8},
 \qquad B_{\max}=\max_{r}B_{r},
 \end{equation}

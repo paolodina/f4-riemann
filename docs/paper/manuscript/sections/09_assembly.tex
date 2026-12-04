@@ -39,12 +39,13 @@ Region & Cover & Certificate & Interface \\
 \label{tab:assembly}
 \end{table}
 
-The dominance cover is complemented by
-\texttt{dominance\_constants.json}, which supplies \(C_{r}\), \(K\)
-and \(N_{4,00}\); the vector and dominance arguments also use the shared
-shift certificate \texttt{f\_shift\_all\_030.json}. Counting the shared
-shift certificate, the chain has the six artifacts of
-\cref{app:certificates}.
+In addition to the four regional certificates, the chain has two
+supporting artifacts: \texttt{\seqsplit{dominance\_constants.json}},
+which supplies \(C_{r}\), \(K\) and \(N_{4,00}\) to the dominance
+cover, and
+the shared shift certificate \texttt{f\_shift\_all\_030.json}, used by
+the vector and dominance arguments. Counting all of them, the chain has
+the six artifacts of \cref{app:certificates}.
 
 \subsection{No gaps}
 
@@ -106,13 +107,16 @@ The assembly assumes the trusted computing base of
 for the symbolic identities, the generator formulas as mathematical
 claims, and the checker logic. It also assumes the classical theta
 facts listed in \cref{app:m4}: the evenness of \(\Phi\), its
-analyticity in the strip \(|\Im x|<\pi/8\), and the location of the
-nearest singularity at \(t=-\pi^{2}/64\). Under these assumptions, the
+analyticity in the strip \(|\Im x|<\pi/8\), and the resulting
+analyticity of \(s\) in \(|t|<\pi^{2}/64\). Under these assumptions, the
 four local results and the cover of \([0,\infty)\) prove
 \cref{thm:main}.
 
 The assembly does not assume any relation to the Riemann Hypothesis.
 The interfaces and the global coverage were checked in the independent
-v1 audit, and the audit also reimplemented the dominance constants, the
-\(\mathcal{M}_{4}\) majorant and the near-zero leaves. The residual
-conditions are stated in \cref{sec:provenance}.
+v1 audit (target \texttt{3cc32ad}; report Phase~C in
+\texttt{docs/audit/}), and the audit also reimplemented the dominance
+constants, the \(\mathcal{M}_{4}\) majorant and the near-zero leaves.
+The delta audit on the v2 target \texttt{aaaf04c} confirms the
+post-fix artifacts. The residual conditions are those listed in
+\cref{sec:provenance}.

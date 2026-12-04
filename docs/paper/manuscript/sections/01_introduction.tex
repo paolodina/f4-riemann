@@ -21,8 +21,8 @@ s(t)=\Phi(\sqrt t),\qquad t\ge0.
 \end{equation}
 The kernel is even, \(\Phi(-x)=\Phi(x)\), and analytic in the strip
 \(|\Im x|<\pi/8\); as a function of \(t\) it is analytic in
-\(|t|<\pi^{2}/64\), with the nearest singularity at
-\(t=-\pi^{2}/64\). It is the kernel of the cosine transform of the
+\(|t|<\pi^{2}/64\); the boundary value \(t=-\pi^{2}/64\) corresponds
+to \(x=i\pi/8\), at the edge of the strip. It is the kernel of the cosine transform of the
 Riemann \(\xi\)-function,
 \begin{equation}
 \label{eq:H}
@@ -33,8 +33,14 @@ a classical identity recorded, in the form used here, in
 \citet{sra2026}; see also \citet{titchmarsh1986,edwards1974} for the
 zeta-function background.
 
-Sign regularity of the kernel \(\Phi(\sqrt{x+y})\) is the property that
-its Wronskians have prescribed signs. \citet{sra2026} obtains the sharp
+For the Hankel kernel \(K(x,y)=\Phi(\sqrt{x+y})\), the relevant
+quantities are the \(m\times m\) Wronskians of \(s\),
+\begin{equation}
+\label{eq:Wronskian}
+W_{m}(t)=\det\left(s^{(i+j)}(t)\right)_{0\le i,j\le m-1},
+\end{equation}
+and sign regularity of the kernel is read from their signs.
+\citet{sra2026} obtains the sharp
 order-four result (computer-assisted, under its interval-arithmetic
 assumption)
 \begin{equation}
@@ -45,8 +51,9 @@ while the fifth Wronskian changes sign,
 \(W_{5}[s](10^{-2})<0\); the kernel is strictly reverse-regular up to
 order four but not at order five. In the language of total positivity
 \citep{karlin1968}, this is a sharp sign-regularity statement at the
-boundary of the known range. A corollary of \eqref{eq:sra} is that the
-first three Laguerre iterates of \(s\) are positive,
+boundary of the known range. \citet{sra2026} derives as Corollary 4.1 that the
+first three Laguerre iterates of \(s\) are positive (with the
+normalization \eqref{eq:Wronskian}, \(W_{2}=-L[s]\)),
 \begin{equation}
 \label{eq:f123}
 f_{1}(t)>0,\qquad f_{2}(t)>0,\qquad f_{3}(t)>0,

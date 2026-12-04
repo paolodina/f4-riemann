@@ -28,7 +28,11 @@ series truncated at \(N=N_{\theta}\), with \(\rho_{N}=s-s_{N}\). The
 code builds the Taylor coefficients of \(f_{4}(s_{N})\) at \(t_{0}\) by
 formal series arithmetic in \(t\): it forms the series of \(s_{N}\),
 applies \(L[g]=(g')^{2}-gg''\) four times, and retains the coefficients
-up to degree \(N_{\mathrm{Tay}}\). The result is the polynomial
+up to degree \(N_{\mathrm{Tay}}\). Since each application of \(L\)
+involves first and second derivatives, the series of \(s_{N}\) is built
+to order \(N_{\mathrm{Tay}}+8=168\), and the truncation to
+\(N_{\mathrm{Tay}}=160\) is made after the four applications. The
+result is the polynomial
 \[
 P(\delta)=\sum_{k=0}^{N_{\mathrm{Tay}}}b_{k}(t_{0})\delta^{k},
 \qquad \delta=t-t_{0}.
@@ -69,9 +73,12 @@ truncated jet,
 s_{N}^{(r)}(I)\pm T_{r},
 \qquad r=0,\dots,8,
 \]
-and evaluates the interval gradient of \(f_{4}\) on that box by
-applying \(L\) four times with interval automatic differentiation. This
-gives
+The box contains the segment between the truncated and the full jet,
+because each component of the full jet lies within \(T_{r}\) of the
+truncated one. Evaluating the interval gradient of \(f_{4}\) on the
+whole box by applying \(L\) four times with interval automatic
+differentiation certifies the supremum in
+\eqref{eq:app-compact-tail}. This gives
 \begin{equation}
 \label{eq:app-compact-tail}
 \left|f_{4}(s)(t)-f_{4}(s_{N})(t)\right|

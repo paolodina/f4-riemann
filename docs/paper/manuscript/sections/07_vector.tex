@@ -89,10 +89,11 @@ It is bounded without locating the zeros of \(\mu_{k}\). On the disk
 \(|t-c|\le\varrho_{2}\) the functions \(N_{k}\) are analytic, and the
 shifted coefficients give a majorant for them there. A Taylor model of
 \(N_{k}\) at \(c\), of order \(J=80\), with remainder controlled on the
-disk of radius \(\varrho_{2}\), is evaluated on \(30\) arcs that cover
-the boundary circle \(\partial D=\{t:|t-c|=\varrho\}\). This gives
-upper bounds for \(|N_{k}|\) on \(\partial D\), hence, by the maximum
-modulus principle, on \(D\).
+disk of radius \(\varrho_{2}\), is evaluated on \(30\) closed arcs
+whose union is the whole boundary circle
+\(\partial D=\{t:|t-c|=\varrho\}\), each enclosed with outward
+rounding. This gives upper bounds for \(|N_{k}|\) on \(\partial D\),
+hence, by the maximum modulus principle, on \(D\).
 
 For the lower bound, \(\Re N_{k+1}\) is harmonic in \(D\). Evaluating
 the shifted polynomial for \(N_{k+1}\) in polar form on the same
@@ -189,11 +190,12 @@ The checker \texttt{check\_f4\_vector.py} verifies the schema, the
 canonical hash, the provenance, the parameters, the geometry, the shift
 hash and the coverage, and recomputes the cells with the generator. The
 default checks a sample; \texttt{--full} re-executes all \(800\) cells.
-The delta audit re-executed all \(800\) cells with the full checker and
-evaluated \(\delta_{4}\) directly at all \(800\) cell centres; the v1
-audit used the default four-cell checker sample. Neither audit
-reimplemented the full-cell interval bound. This is one of the residual conditions stated in
-\cref{sec:provenance}.
+The delta audit (v2 target \texttt{aaaf04c}) re-executed all \(800\)
+cells with the full checker and evaluated \(\delta_{4}\) directly at
+all \(800\) cell centres; the v1 audit (target \texttt{3cc32ad}) used
+the default four-cell checker sample. Neither audit reimplemented the
+full-cell interval bound. Reports and residual conditions are in
+\texttt{docs/audit/} and \cref{sec:provenance}.
 
 The shift certificate, the Taylor model, the polar bound and the
 propagation are detailed in \cref{app:vector}.

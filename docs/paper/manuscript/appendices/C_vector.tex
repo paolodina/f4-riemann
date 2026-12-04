@@ -66,7 +66,11 @@ Taylor model on \(D_{2}\) is bounded by
 a_{\max}\frac{(\varrho/\varrho_{2})^{J+1}}{1-\varrho/\varrho_{2}},
 \qquad \varrho=0.002.
 \end{equation}
-Evaluating the model on \(30\) arcs that cover the circle
+The arcs are the closed intervals
+\([2\pi j/30,2\pi(j+1)/30]\), \(j=0,\dots,29\), whose union is
+\([0,2\pi]\). Each is enclosed by an acb rectangle built with interval
+cosine and sine, so the enclosures are outward-rounded and cover the
+whole circle. Evaluating the model on these arcs of the circle
 \(|t-c|=\varrho\) gives upper bounds for \(|N_{k}|\). By the maximum
 modulus principle these bounds control \(N_{k}\) on the disk
 \(D=\{t:|t-c|\le\varrho\}\).
@@ -94,10 +98,15 @@ Let \(H_{m}\) be the coefficient of \((1/\mu_{k})(t)\) at \(c\), as in
 \]
 with \(q=h/\varrho=1/4\) and
 \(R_{j}=q(J+2)/(J+2-j)\). The tail uses
-\(|H_{m}|\le M_{k}/\varrho^{m}\), valid because \(1/\mu_{k}\) is
-analytic and bounded by \(M_{k}\) on \(D\). Only \(j\le6\) enter the
-propagation; for these \(R_{j}\le R_{6}=41/152<1\). The resulting
-uniform bounds are \(\overline H_{j}(h)\).
+\(|H_{m}|\le M_{k}/\varrho^{m}\), the Cauchy estimate for the analytic
+function \(1/\mu_{k}\) in a neighborhood of \(D\). Analyticity holds
+because \(D\) does not contain \(t=0\), where \(x=\sqrt t\) is
+singular, and because \(G_{k}\) and \(G_{k+1}\) are nonzero on \(D\):
+\(N_{k+1}\) has positive real part there, and \(N_{k}\) has no zeros
+in \(D\) (by the same polar argument when \(k\ge1\); for \(k=0\),
+\(P_{1}(y)\) has no zero on \(D\)). Only
+\(j\le6\) enter the propagation; for these \(R_{j}\le R_{6}=41/152<1\).
+The resulting uniform bounds are \(\overline H_{j}(h)\).
 
 \subsection{The vector recurrence}
 

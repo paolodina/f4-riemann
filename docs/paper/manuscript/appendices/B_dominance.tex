@@ -78,6 +78,33 @@ The finite-region maximum is
 Since \(PR_{\max}<C_{\max}\), the cover uses the single constant
 \(C_{\max}\) in \(\varepsilon=C_{\max}e^{-3y}\).
 
+All derivatives in \eqref{eq:product-rule} are in \(t\). Since
+\(s_{1}^{(m)}=e^{5x-y}\widehat Q_{m}(y)\), the ratio is
+\[
+\frac{s_{1}^{(r-k)}(t)}{s_{1}^{(r)}(t)}
+=
+\frac{\widehat Q_{r-k}(y)}{\widehat Q_{r}(y)},
+\qquad y=\pi e^{4x},
+\]
+a function of \(y\) only; the exponential factors cancel. On
+\([Y_{1},1000]\), the interval evaluation checks
+\(\inf|\widehat Q_{r}|>0\) and uses
+\(\sup|\widehat Q_{r-k}|/\inf|\widehat Q_{r}|\) on each subinterval.
+On \([1000,\infty)\), for \(r\ge1\), the bounds
+\[
+|\widehat Q_{m}|\le x^{-m}U_{m}y^{m+1},
+\qquad
+|\widehat Q_{r}|\ge x^{-r}L_{r}y^{r+1}
+\]
+give
+\[
+\left(\frac{y}{Y_{1}}\right)^{k}
+\left|\frac{\widehat Q_{r-k}(y)}{\widehat Q_{r}(y)}\right|
+\le
+\frac{U_{r-k}}{L_{r}}\left(\frac{x}{Y_{1}}\right)^{k},
+\]
+as in \eqref{eq:dominance-U-L} and \eqref{eq:dominance-Q-ratio}.
+
 \subsection{The constants \texorpdfstring{\(A_{\max}\)}{Amax},
 \texorpdfstring{\(U_{S}\)}{US} and \texorpdfstring{\(K\)}{K}}
 

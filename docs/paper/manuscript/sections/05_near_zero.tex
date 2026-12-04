@@ -82,10 +82,12 @@ coefficients are retained.
 The numerical value of \(\mathcal{M}_{4}\) is the one used by the
 certificate; the derivation and the code map are in
 \cref{app:m4}. The analytic inputs---the evenness of \(\Phi\), its
-analyticity in the strip \(|\Im x|<\pi/8\), and the location of the
-nearest singularity at \(t=-\pi^{2}/64\)---are classical theta facts
-and are assumed, not formalized; see the audit conditions in
-\cref{sec:provenance}.
+analyticity in the strip \(|\Im x|<\pi/8\), and the resulting
+analyticity of \(s\) in \(|t|<\pi^{2}/64\) (the boundary value
+\(t=-\pi^{2}/64\) corresponds to \(x=i\pi/8\), at the edge of the
+strip)---are classical theta facts and are assumed, not formalized;
+only analyticity on \(|t|\le0.09\) is used here. See the audit
+conditions in \cref{sec:provenance}.
 
 \subsection{Taylor remainder and adaptive leaves}
 \label{sec:near-zero-remainder}
@@ -106,8 +108,11 @@ satisfy \(|b_{k}|\le\mathcal{M}_{4}/R_{\mathrm{in}}^{k}\). Hence, for
 
 The interval \([0,T_{\mathrm{nz}}]\) is covered by an adaptive
 bisection. For a cell \([A,B]\), let \(c=(A+B)/2\) and \(h=(B-A)/2\),
-and let \(b_{k}^{(c)}\) be the coefficients of the Taylor polynomial
-shifted to \(c\). Define
+and let \(b_{k}^{(c)}\) be interval enclosures of the coefficients of
+the Taylor polynomial shifted to \(c\). In \eqref{eq:cell-lower},
+\(b_{0}^{(c)}\) is replaced by the lower endpoint of its interval and
+each \(|b_{k}^{(c)}|\) by an interval upper bound; all operations are
+rounded outward. Define
 \begin{equation}
 \label{eq:cell-lower}
 L(A,B)

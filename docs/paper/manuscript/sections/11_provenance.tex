@@ -47,41 +47,50 @@ documentation.
 The delta audit is specified in \texttt{docs/AUDIT\_DELTA\_V2.md} and
 was completed on 2026-12-04 with the same verdict,
 \emph{``Proof survives with conditions''}; no Critical, Major or Minor
-finding was recorded. The two informational findings are D1 (an inexact
-closed form in the F1 docstring; the degree and the check are correct)
-and D2 (the manifest \texttt{generated} field makes byte-identical
-reproduction date-conditional). The delta report is archived as
+finding was recorded. The two informational findings of the delta audit
+are D1 (an inexact closed form in the F1 docstring; the degree and the
+check are correct) and D2 (the manifest \texttt{generated} field makes
+byte-identical reproduction date-conditional). The delta report is
+archived as
 \texttt{docs/audit/2026-12-04\_delta\_audit\_report.md}. The residual
 conditions are:
 \begin{enumerate}
-\item the delta audit of the F1/F2/F3 fixes is closed (verdict 2); the
-  numerical payloads are unchanged, so the v1 bounds carry over;
-\item the parity and analyticity of \(\Phi\), and the location of the
-  nearest singularity, are classical theta facts assumed but not
-  formalized;
+\item the delta audit of the F1/F2/F3 fixes is complete and returned
+  the verdict ``Proof survives with conditions'', with no Critical,
+  Major or Minor finding; the numerical payloads are unchanged, and
+  the audit verified the checker and provenance changes;
+\item the parity and analyticity of \(\Phi\), and the resulting
+  analyticity of \(s\) in \(|t|<\pi^{2}/64\), are classical theta
+  facts assumed but not formalized;
 \item the correctness of Arb/acb (including \texttt{arb\_series}) is
   assumed as the trusted computing base;
-\item the compact and vectorial cell bounds were re-executed and
-  sampled, but not independently reimplemented cell-by-cell for all
-  \(190\) and \(800\) cells;
+\item the compact and vectorial cell bounds were re-executed (fully in
+  the delta audit; the v1 audit sampled the vector cells) but not
+  independently reimplemented cell-by-cell for all \(190\) and \(800\)
+  cells;
 \item the \(PR\) grid uses binary floating point and is not
-  bit-portable across different \texttt{libm} implementations; this is
-  not soundness-critical because the cover uses \(C_{\max}\), not
-  \(PR_{\max}\).
+  bit-portable across different \texttt{libm} implementations; the
+  independent audit recomputed \(PR_{r}\) on an Arb grid, and the cover
+  uses \(C_{\max}\), so the margin does not depend on the last digits
+  of \(PR\).
 \end{enumerate}
 
 \paragraph{Independence of the audit.}
 The v1 audit was performed by a clean-context AI instance of the same
-model family as the development assistant. This is an independence of
-context, not of model family. A second audit by a human or by a
-different provider would further strengthen the claim; the paper does
-not present the audit as formal verification.
+model family as the development assistant. The delta audit was
+performed by a separate clean-context instance of the same model
+family; it did not write the code or certificates and did not
+participate in the v1 audit. This is an independence of context, not of
+model family. A second audit by a human or by a different provider
+would further strengthen the claim; the paper does not present the
+audit as formal verification.
 
 \paragraph{What is not claimed.}
 The audit is not a formal verification in a proof assistant. No
 implication for the Riemann Hypothesis is claimed. The theorem is a
 standalone positivity result for the fourth Laguerre iterate of the
 Riemann theta kernel, proved computer-assisted on the stated target.
-All numerical statements in this paper refer to the certificates at the
-v2 target; the v1 audit report and the delta note are the references for
-the final values and hashes.
+All numerical statements in this paper refer to the v2 certificates.
+The v2 manifest is the canonical source for the artifact hashes; the
+v1 and delta audit reports document the verification scope and the
+preservation of the numerical payloads.

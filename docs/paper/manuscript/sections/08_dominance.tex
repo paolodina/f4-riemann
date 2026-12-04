@@ -50,7 +50,8 @@ be the \(n\)-th term of the theta series, so \(s_{1}=\tau_{1}\) and
 \qquad
 R_{n}(y)=\frac{n^{2}(2n^{2}y-3)}{2y-3}.
 \end{equation}
-In the ratio the factors \(e^{5x}\) cancel. For a function \(R(y)\),
+In the ratio the factors \(e^{5x}\) cancel. For a function \(R(y)\) and
+\(r\ge1\),
 \begin{equation}
 \label{eq:dominance-L0}
 D_t^{r}\left[R(y)e^{-(n^{2}-1)y}\right]
@@ -59,7 +60,8 @@ e^{-(n^{2}-1)y}\sum_{j=1}^{r}c_{r,j}(x)L_{0}^{j}R(y),
 \qquad
 L_{0}=2y\frac{d}{dy}-2(n^{2}-1)y,
 \end{equation}
-with the coefficients \(c_{r,j}(x)\) of \eqref{eq:Dtr}. Bounding the
+with the coefficients \(c_{r,j}(x)\) of \eqref{eq:Dtr}; for \(r=0\),
+\(D_t^{0}\) is the identity. Bounding the
 resulting rational functions on \(y\ge Y_{1}\) gives the following.
 
 For \(y\ge Y_{1}\) and \(r=0,\dots,8\),
@@ -319,17 +321,19 @@ the shift hash; checks that the \(109\) intervals cover
 tail with the recomputed ones with directional margins; and checks the
 monotonicity of the tail. With \texttt{--tamper} it also verifies that
 gaps, altered products, altered hashes and a wrong shift path are
-rejected. The independent v1 audit reimplemented \(C_{r}\), \(PR_{r}\),
-\(B_{r}\), \(K\), the \(109\) products and the tail from scratch, and
-reproduced the reported bounds; this is the strongest external check of
-the region.
+rejected. The independent v1 audit (target \texttt{3cc32ad}; report in
+\texttt{docs/audit/}) reimplemented \(C_{r}\), \(PR_{r}\), \(B_{r}\),
+\(K\), the \(109\) products and the tail from scratch, and reproduced
+the reported bounds; the delta audit confirms the v2 target
+\texttt{aaaf04c}. This is the strongest external check of the region.
 
 One residual condition remains: the \(PR\) grid uses binary floating
 point and is not bit-portable across different \texttt{libm}
-implementations. It is not soundness-critical, because the cover uses
-\(C_{\max}\), which exceeds the stored \(PR_{\max}\) by many orders of
-magnitude, and the independent audit recomputed \(PR_{r}\) on a linear
-Arb grid and on the certificate grid, obtaining values below the stored
-ones. The condition is listed with the other residual conditions in
+implementations. The portability risk is controlled by the independent
+recomputation of \(PR_{r}\) on a linear Arb grid and on the certificate
+grid, which gives values below the stored ones; the cover itself uses
+\(C_{\max}\), which exceeds \(PR_{\max}\) by many orders of magnitude,
+so the margin does not depend on the last digits of \(PR\). The
+condition is listed with the other residual conditions in
 \cref{sec:provenance}. The detailed constants, the \(109\)-interval
 table and the code map are in \cref{app:dominance}.

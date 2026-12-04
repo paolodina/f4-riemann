@@ -10,27 +10,30 @@ assistant. The trusted computing base is stated in
 \cref{app:trusted-core}: Arb/acb, SymPy for the symbolic identities,
 the generator formulas, and the checker logic. The classical theta
 facts used by the near-zero majorant---evenness, analyticity in the
-strip, and the location of the singularity---are assumed, not
-formalized; they are identified in \cref{app:m4}. The independent audit
-of the v1 artifacts returned the verdict ``proof survives with
-conditions'', and the delta audit of the post-audit fixes closed with
-the same verdict; the post-audit fixes and residual conditions are
-documented in \cref{sec:provenance}. The theorem should be read with
-those conditions in mind.
+strip, and the resulting analyticity of \(s\) in
+\(|t|<\pi^{2}/64\)---are assumed, not formalized; they are identified
+in \cref{app:m4}. The independent audit of the v1 artifacts (target
+\texttt{3cc32ad}; report in \texttt{docs/audit/}) returned the verdict
+``proof survives with conditions'', and the delta audit of the
+post-audit fixes on target \texttt{aaaf04c} closed with the same
+verdict; the post-audit fixes and residual conditions are documented
+in \cref{sec:provenance}. The theorem should be read with those
+conditions in mind.
 
 The result is also quantitative only in a weak sense. The certificates
 give positive lower bounds, but they are far from sharp: the minimum
 near-zero lower bound is of order \(10^{27}\), the minimum compact
-lower bound is of order \(10^{-46}\), and the vector and dominance
-margins are exponentially small in their regions. The proof is designed
-to be checkable, not to locate the zeros or the size of \(f_{4}\).
+lower bound is of order \(10^{-46}\), and the certified vector and
+dominance margins become very small in their regions. The proof is
+designed to be checkable, not to estimate the size of \(f_{4}\) or to
+locate possible zeros in the complex plane.
 
 \subsection{Open mathematical questions}
 
 The immediate mathematical question is whether the positivity persists
 under further Laguerre iterations:
 \[
-f_{k}(t)>0\quad\text{for all }t\ge0,\ k\ge0?
+f_{k}(t)>0\quad\text{for all }t\ge0,\ k\ge5?
 \]
 The present proof is specific to \(k=4\): the dominance argument
 compares \(s\) with \(s_{1}\) through \(\delta_{0}\), and the vector
@@ -51,11 +54,11 @@ inequalities and the Jensen polynomials for the Riemann \(\xi\)-function
 \citep{csordas1986,griffin2019}, but those are statements about
 different sequences and do not imply the positivity of \(f_{4}\).
 
-A third question is sharpness. The proof gives no information about the
-size of \(f_{4}\) or about the location of its possible zeros; it only
-certifies positivity. A structural proof, if it exists, would likely
-also explain the exponential smallness of the margins in the vector and
-dominance regions.
+A third question is sharpness. The proof gives no sharp or asymptotic
+estimate of the size of \(f_{4}\) on \([0,\infty)\); it only certifies
+positivity. A structural proof, if it exists, would likely also explain
+the smallness of the certified margins in the vector and dominance
+regions.
 
 \subsection{Relation to the Riemann Hypothesis}
 
@@ -74,12 +77,14 @@ does neither; it proves a standalone positivity result for \(f_{4}\).
 
 The computational artifacts are archived with the manuscript and can be
 reproduced with the commands of \cref{app:reproduction}. The independent
-audits reimplemented the dominance constants, the \(\mathcal{M}_{4}\)
-majorant and the near-zero leaves; they re-executed the compact checker
-on all \(190\) cells and, in the delta audit, the vector checker on all
-\(800\) cells; and they evaluated \(f_{4}\) directly at representative
-points in the v1 audit and at the centres of all \(190\) and \(800\)
-cells in the delta audit. The residual conditions are the trust in
+audits reimplemented the listed components---the dominance constants,
+the \(\mathcal{M}_{4}\) majorant and the near-zero leaves---and did not
+reimplement the compact and vector cell bounds cell by cell; for those
+regions they re-executed the compact checker on all \(190\) cells and,
+in the delta audit, the vector checker on all \(800\) cells, and they
+evaluated \(f_{4}\) directly at representative points in the v1 audit
+and at the centres of all \(190\) and \(800\) cells in the delta audit.
+The residual conditions are the trust in
 Arb/acb, the unformalized theta facts, the libm-dependent \(PR\) grid,
 and the fact that the compact and vector cell bounds were not
 independently reimplemented cell by cell. A
@@ -95,11 +100,13 @@ provenance improvements.
 
 \subsection{Conclusion}
 
-The paper proves that \(f_{4}(t)>0\) for every \(t\ge0\). The proof is
-computer-assisted and rests on four regional arguments---near-zero
-Taylor expansion, compact Taylor--Cauchy cells, vector propagation of
-the logarithmic recurrence, and dominance of the \(n=1\) theta
-term---each with an explicit certificate and a checker, assembled over
+The paper proves that \(f_{4}(t)>0\) for every \(t\ge0\), under the
+trusted core of \cref{app:trusted-core} and the residual conditions of
+\cref{sec:provenance}. The proof is computer-assisted and rests on four
+regional arguments---near-zero Taylor expansion, compact
+Taylor--Cauchy cells, vector propagation of the logarithmic recurrence,
+and dominance of the \(n=1\) theta term---each supported by
+certificates, shared artifacts, and coverage checks, and assembled over
 a cover of \([0,\infty)\) without gaps. The result is a standalone
 positivity theorem for a Laguerre iterate of the Riemann theta kernel.
 It is offered as a checkable mathematical statement and as a data point

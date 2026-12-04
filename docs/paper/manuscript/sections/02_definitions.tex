@@ -65,6 +65,9 @@ c_{r,j}(x)=(-1)^{r-j}
 \frac{(2r-j-1)!}{(r-j)!(j-1)!\,4^{r-j}}\,
 x^{-(2r-j)}.
 \end{equation}
+The representation \eqref{eq:Dtr} is specific to the model: applied to
+\(e^{5x-y}P(y)\), its right-hand side gives the \(r\)-th derivative in
+\(t\), but the identity is not valid for arbitrary functions of \(t\).
 Thus \(s_{1}^{(r)}=e^{5x-y}\widehat Q_{r}(y)\), where the coefficients
 of \(\widehat Q_{r}\) depend on \(x\):
 \begin{equation}
@@ -87,6 +90,14 @@ G_{k}=f_{k}(s_{1}),\qquad
 \qquad
 \mu_{k}=-(\log G_{k})''.
 \end{equation}
+Since
+\[
+G_{k}^{2}\mu_{k}
+=(G_{k}')^{2}-G_{k}G_{k}''
+=L[G_{k}]
+=G_{k+1},
+\]
+the denominator \(\mu_{k}\) in the recurrence is \(G_{k+1}/G_{k}^{2}\).
 On the regions where \(G_{k}>0\) and \(\mu_{k}>0\), the logarithmic
 recurrence is
 \begin{equation}
@@ -134,8 +145,9 @@ The numerical parameters are:
   \(N_{\mathrm{Tay}}=160\), \(N_{\theta}=40\);
 \item vector: \(\varrho=0.002\), \(\varrho_{2}=0.004\), \(J=80\),
   \(X_{0}=3/10\), \(Y_{0}=\pi e^{4X_{0}}\);
-\item dominance: \(109\) intervals on \([Y_{1},T_{\mathrm{tail}}]\),
-  tail \(y\ge T_{\mathrm{tail}}\).
+\item dominance: \(109\) intervals for \(y\in[Y_{1},T_{\mathrm{tail}}]\)
+  and the analytic tail for \(y\ge T_{\mathrm{tail}}\); since
+  \(y=\pi e^{4x}\), this is the region \(t\ge1\).
 \end{itemize}
 The notation is summarized in \cref{tab:notation}; the mapping to the
 code names is in \cref{app:certificates}.
@@ -191,6 +203,7 @@ certificates and the historical intermediate files, and records the
 artifact commit and the file hash of each certificate. The trusted core
 and the checker taxonomy are described in \cref{app:trusted-core} and
 in the archived \texttt{TRUSTED\_CORE.md}; the precise numerical values
-and hashes are frozen at the v2 audit target
-(\texttt{audit-target-2026-12-04-v2}) and listed in
+and hashes are those of the v2 audit target
+\texttt{audit-target-2026-12-04-v2} (peeled commit
+\texttt{aaaf04c}), audited by the delta audit, and are listed in
 \cref{app:certificates}.

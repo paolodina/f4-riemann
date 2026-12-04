@@ -74,14 +74,24 @@ proof, not as four unrelated proofs.
 
 The certificates are Arb/acb enclosures, not formal proofs. The trusted
 computing base is Arb/acb, SymPy for the symbolic identities, the
-generator formulas and the checker logic; the checkers verify data,
-provenance, coverage, directional margins and, where applicable,
-monotonicity. Most checkers re-execute the generator code;
-they do not independently prove the generator's majorants. The
-independent audit of the v1 target reimplemented the dominance
-constants, the \(M_{4}\) majorant and the adaptive leaves, and sampled
-the compact and vector regions. Its conditions, the post-audit fixes,
-and the completed delta audit are documented in
+generator formulas and the checker logic. SymPy is used to build the
+exact symbolic objects (the shifted numerators \(N_{k}\) and the
+coefficients \(c_{r,j}\)) and to check symbolically, in
+\texttt{verify\_operator\_coefficients.py}, the closed form of
+\(c_{r,j}\) and its recurrence; the theta polynomials \(\mathcal Q_{k}\)
+are built by an integer recurrence. These symbolic results and the
+generator formulas are assumed, not re-derived by the numerical
+checkers. The checkers verify data, provenance, coverage,
+directional margins and, where applicable, monotonicity;
+\texttt{verify\_shift\_all.py} additionally checks the identity
+\(N_{k}=d_{k}x^{m_{k}}P_{k}\) with Arb at sample points. Most checkers
+re-execute the generator code; they do not independently prove the
+generator's majorants. The independent audit of the v1 target (commit
+\texttt{3cc32ad}) reimplemented the dominance constants, the
+\(\mathcal{M}_{4}\) majorant and the adaptive leaves, and sampled the
+compact and vector regions; the post-audit target is
+\texttt{audit-target-2026-12-04-v2} (commit \texttt{aaaf04c}), and the
+delta audit is closed. Its conditions and the fixes are documented in
 \cref{sec:provenance}. No proof assistant is used.
 
 \subsection{Assembly}
@@ -96,6 +106,9 @@ I_{2}\cap I_{3}=\{1\}.
 The dominance region starts at \(t=1\), where \(x=1\) and
 \(y=Y_{1}=\pi e^{4}\). The finite cover on \([Y_{1},1000]\) and the tail on
 \(y\in[1000,\infty)\) meet at \(T_{\mathrm{tail}}=1000\). The union is
-\([0,\infty)\), with no gaps; the assembly is verified both by the
+\([0,\infty)\), with no gaps. The assembly is verified by the
 individual checkers (coverage of leaves, cells and intervals) and by
-the independent audit (interfaces and global coverage).
+the independent audit: Phase~C of the v1 report records the interfaces
+and the global coverage as verified, and the delta audit re-checks the
+coverage of the v2 certificates. The reports are archived in
+\texttt{docs/audit/}.
