@@ -6,9 +6,10 @@
   Per r=0 il rapporto diretto e' n^2(2n^2y-3)/(2y-3)e^{-(n^2-1)y}.
 - Regola del prodotto: per eps_r=|rho^(r)|/|s1^(r)| vale
   eps_r <= sum_{k=0}^r C(r,k) k! C_k |s1^(r-k)/s1^(r)|.
-  Il certificato valuta questa somma sui rapporti veri delle derivate
-  di s1 (operatore completo) su [Y1,1e6] e la maggiora con un fattore
-  di sicurezza; il massimo e' a Y1 ed e' molto sotto C_max.
+  Il certificato maggiora questa somma su [Y1,1000] con 300 intervalli
+  log e valutazione intervallare di Q_m, e su [1000,inf) con un bound
+  polinomiale uniforme (A_j, B_j, U_m, L_r); il massimo e' a Y1 ed e'
+  molto sotto C_max.
 - A_max: massimo dei bound A_r dei coefficienti di L^r P_1.
 - U_S: coefficiente assoluto di f4 sui jet S_r=sum_j|c_{r,j}(1)|,
   maggiorante S-pesato (non U della box [-1,1]).
@@ -130,13 +131,14 @@ def C_values():
     return values
 
 
+_POLYS = None
 _POLY_COEFFS = None
 
 
-def poly_coeffs():
-    global _POLY_COEFFS
-    if _POLY_COEFFS is not None:
-        return _POLY_COEFFS
+def poly_objects():
+    global _POLYS
+    if _POLYS is not None:
+        return _POLYS
     y = sp.symbols("y", positive=True)
     pi = sp.pi
 
@@ -148,13 +150,23 @@ def poly_coeffs():
     P = pi * (2 * y - 3)
     out = []
     for _ in range(9):
-        poly = sp.Poly(sp.expand(P), y)
+        out.append(sp.Poly(sp.expand(P), y))
+        P = T(P)
+    _POLYS = out
+    return out
+
+
+def poly_coeffs():
+    global _POLY_COEFFS
+    if _POLY_COEFFS is not None:
+        return _POLY_COEFFS
+    out = []
+    for poly in poly_objects():
         cs = []
         for c in poly.all_coeffs():
-            q = sp.Rational(sp.simplify(c / pi))
+            q = sp.Rational(sp.simplify(c / sp.pi))
             cs.append((arb(int(q.p)) / arb(int(q.q))) * PI)
         out.append(cs)
-        P = T(P)
     _POLY_COEFFS = out
     return out
 
@@ -191,37 +203,127 @@ def Q_value(m, yv):
     return total
 
 
-def product_rule_values(C):
-    """Maggiora sum_k C(r,k) k! C_k |s1^(r-k)/s1^(r)| su [Y1,1e6].
+def A_bounds_list():
+    """A_j: |L^j P_1(y)| <= A_j y^{j+1} per y >= Y1."""
+    out = []
+    for poly in poly_objects():
+        d = poly.degree()
+        total = arb(0)
+        for (deg,), c in poly.terms():
+            q = sp.Rational(sp.simplify(c / sp.pi))
+            total += (
+                abs((arb(int(q.p)) / arb(int(q.q))) * PI)
+                / Y1 ** (d - deg)
+            )
+        out.append(total)
+    return out
 
-    I rapporti sono valutati con l'operatore completo. Il massimo e' a
-    Y1; si aggiunge un fattore di sicurezza 2 per i punti non campionati.
-    """
-    ys = [Y1]
+
+def B_bounds_list():
+    """B_j: |L^j P_1(y) - lead_j y^{j+1}| <= B_j y^j per y >= Y1."""
+    out = []
+    for poly in poly_objects():
+        d = poly.degree()
+        total = arb(0)
+        for (deg,), c in poly.terms():
+            if deg == d:
+                continue
+            q = sp.Rational(sp.simplify(c / sp.pi))
+            total += (
+                abs((arb(int(q.p)) / arb(int(q.q))) * PI)
+                / Y1 ** (d - 1 - deg)
+            )
+        out.append(total)
+    return out
+
+
+def c_coeff(m, j):
+    q = sp.Rational(
+        sp.factorial(2 * m - j - 1)
+        / (sp.factorial(m - j) * sp.factorial(j - 1) * 4 ** (m - j))
+    )
+    return arb(int(q.p)) / arb(int(q.q))
+
+
+def product_rule_finite(C, intervals=300):
+    """PR_r su [Y1,1000] con suddivisione log e valutazione intervallare."""
     lo = math.log(float(Y1))
-    hi = math.log(1e6)
-    for i in range(1, 201):
-        ys.append(arb(str(math.exp(lo + (hi - lo) * i / 200))))
-    PR = []
-    for r in range(9):
-        best = arb(0)
-        for yv in ys:
-            qr = Q_value(r, yv)
+    hi = math.log(1000.0)
+    ends = [Y1]
+    for i in range(1, intervals):
+        ends.append(arb(str(math.exp(lo + (hi - lo) * i / intervals))))
+    ends.append(arb(1000))
+    PR = [arb(0)] * 9
+    for i in range(intervals):
+        a, b = ends[i], ends[i + 1]
+        yv = arb((a + b) / 2, (b - a) / 2)
+        Q = [Q_value(m, yv) for m in range(9)]
+        for r in range(9):
+            qr = Q[r]
             if qr.contains(0):
-                raise ArithmeticError(f"Q_{r} contiene 0 in y={yv}")
+                raise ArithmeticError(f"Q_{r} contiene 0 in [{a},{b}]")
             total = arb(0)
             for k in range(r + 1):
                 total += (
                     arb(comb(r, k))
                     * arb(factorial(k))
                     * C[k]
-                    * (Q_value(r - k, yv) / qr).abs_upper()
+                    * (Q[r - k].abs_upper() / qr.abs_lower())
                 )
             total = total.upper()
-            if total > best:
-                best = total
-        PR.append(best)
-    return PR, max(PR)
+            if total > PR[r]:
+                PR[r] = total
+    return PR
+
+
+def product_rule_tail(C):
+    """PR_r per y>=1000 con bound polinomiale uniforme.
+
+    Q_m(y) = sum_j c_{m,j}(x) L^j P_1(y), x>=x0. Con
+    |L^j P_1| <= A_j y^{j+1} e
+    |L^r P_1| >= (|lead_r| - B_r/y) y^{r+1},
+    si ottiene |Q_{r-k}/Q_r| <= (U_{r-k}/L_r)(x0/1000)^k.
+    """
+    x0 = (arb(1000) / PI).log() / 4
+    A = A_bounds_list()
+    B = B_bounds_list()
+    U = []
+    for m in range(9):
+        total = A[m]
+        for j in range(1, m):
+            total += c_coeff(m, j) * x0 ** (-(m - j)) * A[j]
+        U.append(total)
+    L = []
+    for r in range(1, 9):
+        lead = arb(2) ** r * arb(2) * PI
+        S = arb(0)
+        for j in range(1, r):
+            S += c_coeff(r, j) * x0 ** (-(r - j)) * A[j]
+        lower = lead - (B[r] + S) / arb(1000)
+        if not (lower > 0):
+            raise ArithmeticError(f"L_{r} non positivo")
+        L.append(lower.upper())
+    PR = [C[0]]
+    for r in range(1, 9):
+        total = arb(0)
+        for k in range(r + 1):
+            total += (
+                arb(comb(r, k))
+                * arb(factorial(k))
+                * C[k]
+                * (U[r - k] / L[r - 1])
+                * (x0 / arb(1000)) ** k
+            )
+        PR.append(total.upper())
+    return PR
+
+
+def product_rule_values(C):
+    """PR_r = max(bound su [Y1,1000], bound su [1000,inf))."""
+    PR_finite = product_rule_finite(C)
+    PR_tail = product_rule_tail(C)
+    PR = [max(a, b) for a, b in zip(PR_finite, PR_tail)]
+    return PR, max(PR), max(PR_finite), max(PR_tail)
 
 
 def S_values():
@@ -282,10 +384,9 @@ def main():
     C = C_values()
     Cmax = max(C)
     A_max = A_r_bounds()
-    PR, PR_max = product_rule_values(C)
-    PR_safe = (arb(2) * PR_max).upper()
-    if PR_safe > Cmax:
-        Cmax = PR_safe
+    PR, PR_max, PR_finite_max, PR_tail_max = product_rule_values(C)
+    if PR_max > Cmax:
+        Cmax = PR_max
     box = [arb(0, 1) for _ in range(9)]
     f = box
     for _ in range(4):
@@ -308,7 +409,8 @@ def main():
     for r, p in enumerate(PR):
         log(f"PR_{r} <= {p}")
     log(f"PR_max <= {PR_max}")
-    log(f"PR_safe (x2) <= {PR_safe}")
+    log(f"PR_finite_max <= {PR_finite_max}")
+    log(f"PR_tail_max <= {PR_tail_max}")
     log(f"A_max <= {A_max}")
     log(f"U_box <= {U_box}")
     log(f"U_S <= {U_S}")
@@ -329,7 +431,16 @@ def main():
         "C_max": Cmax.str(60, radius=False),
         "PR": [p.str(60, radius=False) for p in PR],
         "PR_max": PR_max.str(60, radius=False),
-        "PR_safe": PR_safe.str(60, radius=False),
+        "PR_finite_max": PR_finite_max.str(60, radius=False),
+        "PR_tail_max": PR_tail_max.str(60, radius=False),
+        "parameters": {
+            "dps": 200,
+            "X0": "3/10",
+            "Y1": "pi*e^4",
+            "PR_intervals": 300,
+            "PR_finite_domain": ["Y1", "1000"],
+            "PR_tail_domain": ["1000", "+inf"],
+        },
         "A_max": A_max.str(60, radius=False),
         "U": U_box.str(60, radius=False),
         "U_S": U_S.str(60, radius=False),

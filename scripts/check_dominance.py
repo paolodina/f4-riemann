@@ -90,15 +90,17 @@ def recompute_constants(shift_data, x0, y0):
     U = f[0].abs_upper()
     U_S = DC.U_S_bound().upper()
     K = (U_S * A_max**16).upper()
-    PR, PR_max = DC.product_rule_values(C)
-    PR_safe = (arb(2) * PR_max).upper()
-    if PR_safe > Cmax:
-        Cmax = PR_safe
+    PR, PR_max, PR_finite_max, PR_tail_max = DC.product_rule_values(C)
+    if PR_max > Cmax:
+        Cmax = PR_max
     coeff00 = next(
         co for i, j, co in shift_data[4] if i == 0 and j == 0
     )
     N400 = coeff00
-    return C, Cmax, A_max, U, U_S, K, N400, PR, PR_max, PR_safe
+    return (
+        C, Cmax, A_max, U, U_S, K, N400,
+        PR, PR_max, PR_finite_max, PR_tail_max,
+    )
 
 
 def product_for(a, b, Cmax, N400):
@@ -234,8 +236,9 @@ def main():
     if const.get("shift_sha256") != shift_hash:
         raise SystemExit("shift_sha256 delle costanti errato")
 
-    C, Cmax, A_max, U, U_S, K, N400, PR, PR_max, PR_safe = (
-        recompute_constants(shift_data, x0, y0)
+    (C, Cmax, A_max, U, U_S, K, N400,
+     PR, PR_max, PR_finite_max, PR_tail_max) = recompute_constants(
+        shift_data, x0, y0
     )
     for i, value in enumerate(C):
         if not close(arb(const["C"][i]), value):
@@ -251,7 +254,8 @@ def main():
         ("K", K),
         ("N4_00", N400),
         ("PR_max", PR_max),
-        ("PR_safe", PR_safe),
+        ("PR_finite_max", PR_finite_max),
+        ("PR_tail_max", PR_tail_max),
     ):
         stored = arb(const[key])
         if not (stored > 0):

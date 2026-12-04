@@ -230,6 +230,12 @@ def main():
         "constants": args.constants,
         "constants_sha256": const["sha256"],
         "shift_sha256": const.get("shift_sha256"),
+        "parameters": {
+            "dps": 200,
+            "partition": "1 on [Y1,200], 10 on [200,1000]",
+            "tail_start": "1000",
+            "Y1": "pi*e^4",
+        },
         "Y1": Y1.str(60, radius=False),
         "intervals": intervals,
         "tail": tail.mid().str(30, radius=False),
