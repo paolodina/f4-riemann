@@ -120,43 +120,79 @@ def A_r_bounds():
     return max(out)
 
 
-def tail_polynomial_degree():
-    """D: ogni termine di n_tail_bound e' <= n^D e^{-lambda Y}.
+def poly_coeff_l1(poly):
+    """Somma dei valori assoluti dei coefficienti in lam, per y^i."""
+    p = sp.Poly(sp.expand(poly), E.y)
+    total = sp.Rational(0)
+    for co in p.all_coeffs():
+        co = sp.expand(co)
+        if co.has(E.LAM):
+            q = sp.Poly(co, E.LAM)
+            for c in q.all_coeffs():
+                total += abs(sp.Rational(c))
+        else:
+            total += abs(sp.Rational(co))
+    return total
 
-    I coefficienti di L0_COEFF[j][m] sono polinomi in lam=n^2-1 di
-    grado <= 8; R_deriv_bound ha grado <= 4 in n. Quindi il grado
-    complessivo in n e' al piu' 2*8+4 = 20 (24 con margine).
-    """
-    max_deg = 0
+
+def R_constant():
+    """C_R: R_deriv_bound(n,m) <= C_R n^4 per n>=1."""
+    den = 2 * E.Y - 3
+    value = arb(0)
     for j in range(1, E.R_MAX + 1):
         for m in range(0, j + 1):
-            p = sp.Poly(sp.expand(E.L0_COEFF[j][m]), E.y)
-            for c in p.all_coeffs():
-                c = sp.expand(c)
-                d = sp.Poly(c, E.LAM).degree() if c.has(E.LAM) else 0
-                max_deg = max(max_deg, d)
-    return 2 * max_deg + 4
+            if m == 0:
+                v = 1 + 3 / den
+            else:
+                v = (
+                    3
+                    * arb(2) ** m
+                    * arb(factorial(m))
+                    / den ** (m + 1)
+                )
+            value = max(value, v)
+    return value
 
 
 def verify_global_tail_ratio():
     """Prova sum_{n>=21} T_n <= 2 T_21 per ogni r<=8.
 
-    Ogni termine e' un polinomio in n di grado <= D per
-    e^{-(n^2-1)Y}. Per n>=22 vale
-      (n^2-1)-440 = 43(n-21) + (n-21)(n-22) >= 43(n-21),
-    e (n/21)^D <= exp(D(n-21)/21). Quindi
-      T_n/T_21 <= exp((D/21 - 43Y)(n-21)),
-    e con 43Y-D/21 >= 1 la serie geometrica e' < 2.
+    Ogni termine di n_tail_bound e' un polinomio in n di grado <= 20
+    per e^{-(n^2-1)Y}. Si costruisce C_r con
+    T_n <= C_r n^20 e^{-(n^2-1)Y}; dal rapporto con il termine n=21
+    e dalla disuguaglianza
+      (n^2-1)-440 >= 43(n-21)  (n>=22)
+    segue T_n/T_21 <= K_r e^{(20/21-43Y)(n-21)}, con
+    K_r=C_r/P_21. Si verifica K_r e^{20/21-43Y} < 1/2, quindi la
+    serie geometrica e' < 2.
     """
-    D = tail_polynomial_degree()
-    if D > 24:
-        raise ArithmeticError(f"grado polinomiale troppo alto: {D}")
-    n = sp.symbols("n", positive=True)
-    lhs = sp.expand((n**2 - 1 - 440) - 43 * (n - 21))
-    if sp.factor(lhs) != (n - 21) * (n - 22):
-        raise ArithmeticError("disuguaglianza degli esponenti fallita")
-    if not (43 * E.Y - arb(D) / 21 > 1):
-        raise ArithmeticError("rapporto geometrico non piccolo")
+    C_R = R_constant()
+    for r in range(1, E.R_MAX + 1):
+        C_tot = arb(0)
+        for j in range(1, r + 1):
+            S = arb(0)
+            for m in range(0, j + 1):
+                q = poly_coeff_l1(E.L0_COEFF[j][m])
+                S += arb(q.p) / arb(q.q)
+            C_tot += (
+                E.c_abs_upper(r, j)
+                * C_R
+                * (1 + E.Y) ** 8
+                * S
+                / arb(factorial(r))
+            )
+        P21 = (
+            E.n_tail_bound(21, r)
+            / (-(arb(21) ** 2 - 1) * E.Y).exp()
+        ).lower()
+        if not (P21 > 0):
+            raise ArithmeticError(f"P21 non positivo per r={r}")
+        K = C_tot / P21
+        q = K * (-(43 * E.Y - arb(20) / 21)).exp()
+        if not (q < arb("0.5")):
+            raise ArithmeticError(
+                f"rapporto geometrico non piccolo: r={r}, q={q}"
+            )
     return 2
 
 
