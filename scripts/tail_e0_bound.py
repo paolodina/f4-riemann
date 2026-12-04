@@ -9,8 +9,8 @@ R_n(y)=n^2(2n^2y-3)/(2y-3). Usa l'operatore esatto
 
 e maggiora ogni T_n^j R_n = P/Q con la somma dei coefficienti a Y.
 Per y>=Y vale |P/Q| <= B (y/Y)^d, con d=deg P-deg Q=j; poiche'
-j/(n^2-1) < Y, il massimo di y^d e^{-(n^2-1)y} e' a Y. Il bound e' quindi
-uniforme per y>=Y.
+j/(n^2-1) <= 8/3 < Y, il massimo di y^d e^{-(n^2-1)y} e' a Y. Il bound e'
+quindi uniforme per y>=Y.
 
 È una stima numerica (SymPy esatto + mpmath), non un certificato Arb.
 """

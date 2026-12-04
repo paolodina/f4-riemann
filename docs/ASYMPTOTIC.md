@@ -296,7 +296,14 @@ trascurabili. L'operatore esatto è
 D_t^r=\sum_{j=1}^r c_{r,j}(x)L^j,\qquad
 c_{r+1,j}=\frac1x\bigl(Lc_{r,j}+c_{r,j-1}\bigr),\quad c_{1,1}=\frac1x,
 \]
-dove \(L=(1/2)d/dx\) sui coefficienti \(c_{r,j}\). Dunque
+dove \(L=(1/2)d/dx\) sui coefficienti \(c_{r,j}\). La soluzione è
+\[
+c_{r,j}=(-1)^{r-j}
+\frac{(2r-j-1)!}{(r-j)!(j-1)!}\,
+4^{-(r-j)}x^{-(2r-j)},
+\]
+verificata simbolicamente per \(r\le8\) da
+`scripts/verify_operator_coefficients.py`. Dunque
 \[
 s_1^{(r)}=\sum_j c_{r,j}(x)(T_1^jP_0)(y)e^{5x-y},
 \qquad
@@ -323,14 +330,25 @@ dell'operatore contribuiscono meno dell'\(1\%\). Segue
 \[
 \frac{|\delta_0^{(8)}(Y)|}{8!}\le1.53\cdot10^{-6}.
 \]
-Lo stesso bound vale per ogni \(y\ge Y\): per ogni \(n,j\) si ha
+Lo stesso bound vale per ogni \(y\ge Y\). Per ogni \(n,j\) si ha
 \(T_n^jR_n=P_{n,j}/Q_{n,j}\) con
-\(\deg P_{n,j}-\deg Q_{n,j}=j\), e il maggiorante a \(Y\) dà
+\(\deg P_{n,j}-\deg Q_{n,j}=j\): infatti, se \(R=P/Q\) e
+\(L_0[R]=2yR'-2\lambda yR\), allora
+\[
+L_0[R]=\frac{2y(P'Q-PQ')-2\lambda yPQ}{Q^2},
+\]
+e il termine \(-2\lambda yPQ\) ha grado \(d_P+d_Q+1\), strettamente
+maggiore del termine derivativo \(d_P+d_Q\); quindi il nuovo numeratore ha
+grado \(d_P+d_Q+1\), il denominatore \(2d_Q\), e la differenza di grado
+aumenta di \(1\). Partendo da \(d=0\) per \(R_n\), dopo \(j\) applicazioni
+\(d=j\). Il denominatore è separato da zero:
+\(Q_{n,j}(y)\ge b_{n,j}y^{d_Q}\) per \(y\ge Y\), con \(b_{n,j}>0\)
+verificato dalla somma dei coefficienti a \(Y\). Il maggiorante a \(Y\) dà
 \[
 \left|\frac{P_{n,j}}{Q_{n,j}}(y)\right|
 \le B_{n,j}\Bigl(\frac{y}{Y}\Bigr)^j.
 \]
-Poiché \(j/(n^2-1)\le8/8<Y\), la funzione
+Poiché \(j/(n^2-1)\le8/3<Y\) (il massimo è \(n=2\), \(j=8\)), la funzione
 \(y^je^{-(n^2-1)y}\) è decrescente su \(y\ge Y\), quindi il massimo è a
 \(Y\). Il bound è quindi uniforme: `scripts/tail_e0_bound.py` dà
 \[

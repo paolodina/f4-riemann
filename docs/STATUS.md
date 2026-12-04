@@ -89,6 +89,7 @@ obiettivo.
 | `scripts/tail_propagation.py` | diagnostica di `δ_k=f_k(s)/f_k(s1)−1` e norme `E_k` | `dps=300`, `N_THETA=40`, `PREC=16` | **[V]** 2026-12-04; `E_0=1.81e-9`, `E_4=7.93e-16` a `t=0.2` |
 | `scripts/verify_tail_recurrence.py` | verifica coefficiente-per-coefficiente della ricorrenza per `δ_k`, con `M_k` come serie | `dps=300`, `N_THETA=40`, `PREC=20` | **[V]** 2026-12-04; discrepanza relativa `<1e-295` a `t=0.2` |
 | `scripts/tail_e0_bound.py` | bound uniforme di `E_0` su `[0.2,1]` con operatore esatto e coda theta | SymPy + mpmath, `dps=80` | **[V]** 2026-12-04; `E_0≤1.53e-6`; controllo operatore/serie `1.3e-18` |
+| `scripts/verify_operator_coefficients.py` | verifica simbolica esatta della forma chiusa di `c_{r,j}` | SymPy, `r≤8` | **[V]** 2026-12-04; forma chiusa e ricorrenza verificate |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
 | `scripts/archive/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** archiviato |
@@ -513,6 +514,11 @@ per concludere `f4(s)>0`.
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
+- **2026-12-04** — forma chiusa dei coefficienti dell'operatore
+  \(c_{r,j}=(-1)^{r-j}\frac{(2r-j-1)!}{(r-j)!(j-1)!}4^{-(r-j)}
+  x^{-(2r-j)}\), verificata simbolicamente per `r≤8`; dimostrazione
+  algebrica di `deg P−deg Q=j` per i maggioranti `T_n^j R_n`; corretto
+  il massimo `j/(n²−1)=8/3` (non `8/8`).
 - **2026-12-04** — bound uniforme di `E_0` su `[0.2,1]`:
   `E_0≤1.53e-6`, coda `n≥3` inclusa; il maggiorante razionale a `Y` si
   propaga come `(y/Y)^j`, e `j/(n²−1)<Y` dà la monotonia. Controllo

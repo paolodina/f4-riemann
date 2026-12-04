@@ -643,6 +643,7 @@ perturbation_bound.py
 tail_propagation.py
 verify_tail_recurrence.py
 tail_e0_bound.py
+verify_operator_coefficients.py
 ```
 
 Lo scan storico e i prototipi sono in `scripts/archive/` (vedi il README della
