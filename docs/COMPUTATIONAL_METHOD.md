@@ -647,6 +647,7 @@ certify_tail_e0.py
 verify_operator_coefficients.py
 check_m0_s6.py
 certify_m0_s6.py
+certify_local.py
 ```
 
 Lo scan storico e i prototipi sono in `scripts/archive/` (vedi il README della

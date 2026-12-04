@@ -221,14 +221,22 @@ def verify_tail_ratio():
                 )
 
 
-def main():
+def e0_bound(t_min, verbose=False):
+    """Bound uniforme di E_0 su [t_min,1]."""
+    global X, Y
+    X = arb(t_min).sqrt()
+    Y = arb.pi() * (4 * X).exp()
+
     verify_expansion()
     verify_monotonicity()
     verify_tail_ratio()
-    print(f"X = {X}")
-    print(f"Y = {Y}")
-    report_worst()
-    print("r  bound Arb uniforme")
+
+    if verbose:
+        print(f"X = {X}")
+        print(f"Y = {Y}")
+        report_worst()
+        print("r  bound Arb uniforme")
+
     worst = arb(0)
     for r in range(1, R_MAX + 1):
         u = sum(term_bound(n, r) for n in range(2, N_MAX + 1))
@@ -239,7 +247,13 @@ def main():
         u += tail
         if u > worst:
             worst = u
-        print(f"{r}  {u}")
+        if verbose:
+            print(f"{r}  {u}")
+    return worst
+
+
+def main():
+    worst = e0_bound("0.2", verbose=True)
     print(f"E_0 <= {worst}")
     print("ESITO: CERTIFICATO (n=2..%d; coda n>%d < 1e-300)" % (N_MAX, N_MAX))
 

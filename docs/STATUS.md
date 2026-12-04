@@ -93,6 +93,7 @@ obiettivo.
 | `scripts/certify_tail_e0.py` | certificato Arb del bound uniforme `E_0` su `[0.2,1]`, con assert di grado e `b>0` | `dps=250`, `N_MAX=7`, coda esatta | **[V]** 2026-12-04; `E_0≤1.532e-6`, coda `n>7 <1e-485` |
 | `scripts/check_m0_s6.py` | diagnostica di `M_0` e delle costanti `S_r^(0)` | `dps=300`, `PREC=14` | **[V]** 2026-12-04; `S_6` da `8.70` (`t=0.2`) a `0.27` (`t=1`) |
 | `scripts/certify_m0_s6.py` | certificato uniforme di `S_r^(0)` su `[0.2,1]` via Cauchy complesso `acb` | `dps=100`, 14 dischi, `r_eff=0.12` | **[V]** 2026-12-04; `S_6≤4963`, `E_1≤7.61e-3<1` |
+| `scripts/certify_local.py` | catena locale `E_0→…→E_4` su una cella, con serie complessa e dischi `acb` | `dps=120`, ordine 8, 11 dischi su `[0.5,1]` | **[V]** 2026-12-04; `E_4≤1.74e-45` su `[0.5,1]` |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
 | `scripts/archive/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** archiviato |
@@ -420,10 +421,13 @@ per concludere `f4(s)>0`.
   `0.12`; `S_6^(0)≤4963`, `S_4^(0)≤71.4`, `S_2^(0)≤1.02`. Quindi
   `E_1(r)` calcolato per ogni `r≤6`, massimo a `r=6`:
   `E_1≤(2+S_6)E_0+1.35e-8≈7.61e-3<1`: **primo passo certificato**.
-- Restano: stadi `E_1→E_2→E_3→E_4` con bound uniformi per `M_1,M_2,M_3`.
-  I valori puntuali a `t=0.2` (`S_4≈0.19`, `S_2≈0.026`, `S_0≈0.0013`)
-  darebbero `E_4≈0.07`, ma non sono ancora uniformi. La via AD non è un
-  certificato (resto di ordine ≥3, copertura uniforme in `x`).
+- `scripts/certify_local.py` (2026-12-04): catena locale completa su
+  `[0.5,1]` con serie complessa di ordine 8 e 11 dischi `acb`:
+  `E_1≤7.93e-48`, `E_2≤3.89e-46`, `E_3≤8.70e-46`, `E_4≤1.74e-45`.
+  Quindi `f_4(s)>0` su `[0.5,1]` (cella facile).
+- Restano: la cella decisiva `[0.2,0.3]` e la copertura completa di
+  `[0.2,1]`. La via AD non è un certificato (resto di ordine ≥3,
+  copertura uniforme in `x`).
 
 ---
 
@@ -488,7 +492,9 @@ per concludere `f4(s)>0`.
       certificato Arb).
 - [x] versione intervallare Arb del bound `E_0` (`certify_tail_e0.py`).
 - [x] costanti uniformi `S_r^(0)` per il passo `E_0→E_1` (Cauchy `acb`).
-- [ ] costanti uniformi `S_r^(k)` per `k=1,2,3` e propagazione a `E_4`.
+- [x] catena locale `E_0→…→E_4` su `[0.5,1]` (`E_4≤1.74e-45`).
+- [ ] catena locale sulla cella decisiva `[0.2,0.3]`.
+- [ ] copertura completa di `[0.2,1]` senza lacune.
 - [x] bound rigoroso della coda `n>40` per `E_0` (`n>7 <1e-485`).
 - [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.
@@ -534,6 +540,9 @@ per concludere `f4(s)>0`.
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
+- **2026-12-04** — catena locale completa su `[0.5,1]`: `E_1≤7.93e-48`,
+  `E_2≤3.89e-46`, `E_3≤8.70e-46`, `E_4≤1.74e-45`; `f_4(s)>0` sulla cella
+  facile (`certify_local.py`).
 - **2026-12-04** — `E_0→E_1` certificato per ogni `r≤6` (massimo a `r=6`):
   `S_6^(0)≤4963` via Cauchy
   complesso su 14 dischi (`certify_m0_s6.py`), `E_1≤7.61e-3<1`.

@@ -82,7 +82,7 @@ results/    CSV prodotti dagli scan
   `perturbation_bound.py`, `tail_propagation.py`,
   `verify_tail_recurrence.py`, `tail_e0_bound.py`,
   `certify_tail_e0.py`, `verify_operator_coefficients.py`,
-  `check_m0_s6.py`, `certify_m0_s6.py`.
+  `check_m0_s6.py`, `certify_m0_s6.py`, `certify_local.py`.
 - `scripts/archive/`: prototipi storici (`scan_f4_positive.py`, `fa.py`,
   `f4_foo.py`, `f4_0.py`, `check_asymptotic_constants.py`), con README di
   provenienza; non fanno parte della catena attuale.

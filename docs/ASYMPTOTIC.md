@@ -447,6 +447,26 @@ calcola \(E_1(r)\) per ogni \(r=0,\dots,6\) e prende il massimo: il caso
 peggiore è \(r=6\), quindi il quadratico valutato a \(r=6\) maggiora tutti
 gli ordini.
 
+**Certificato locale su \([0.5,1]\) (2026-12-04).** Parametrizzando il bound
+\(E_0\) con \(t_{\min}=0.5\) si ottiene \(E_0\le8.41\cdot10^{-52}\). Con
+una serie di Taylor complessa di ordine 8 per \(G_k=f_k(s_1)\) e
+\(M_k=-(\log G_k)''\), e Cauchy su 11 dischi `acb` che coprono
+\([0.5,1]\), si certifica la catena completa:
+\[
+E_1\le7.93\cdot10^{-48},\quad
+E_2\le3.89\cdot10^{-46},\quad
+E_3\le8.70\cdot10^{-46},\quad
+E_4\le1.74\cdot10^{-45}.
+\]
+I bound usati sono
+\(\sup|1/M_0|\le3.44\cdot10^{-3}\),
+\(\sup|1/M_1|\le1.72\cdot10^{-3}\),
+\(\sup|1/M_2|\le8.58\cdot10^{-4}\),
+\(\sup|1/M_3|\le4.29\cdot10^{-4}\).
+Quindi \(f_4(s)>0\) su \([0.5,1]\), non solo \(f_4(s_1)>0\). Questa è la
+cella facile, che valida l'implementazione; la cella decisiva resta
+\([0.2,0.3]\).
+
 **Stadi successivi.** Con il bound uniforme \(S_6^{(0)}\le4963\), il primo
 passo è certificato. Per \(E_1\to E_2\) servirà \(S_4^{(1)}\), per
 \(E_2\to E_3\) \(S_2^{(2)}\), per \(E_3\to E_4\) \(S_0^{(3)}\), tutti
