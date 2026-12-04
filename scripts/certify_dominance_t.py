@@ -205,6 +205,7 @@ def main():
     deriv = arb(144) / y0 + arb(52) / (y0 * logy) - 3
     if not (deriv < 0):
         raise SystemExit("il prodotto non decresce da y=1000")
+    eps0 = Cmax * (-3 * y0).exp()
     tail = (
         K
         * arb(2) ** 25
@@ -212,8 +213,8 @@ def main():
         * y0**144
         * logy**52
         * arb(16)
-        * Cmax
-        * (-3 * y0).exp()
+        * eps0
+        * (1 + eps0) ** 15
     )
     if not (tail < 1):
         raise SystemExit(f"coda y>=1000 non dominata: {tail}")

@@ -9,8 +9,8 @@ Controlla:
 - ricalcolo di TUTTI i 109 prodotti e della coda, con positività,
   product_upper coerente e <1;
 - coerenza di max_product e tail_upper con il ricalcolo;
-- ricalcolo delle costanti C_r, A_max, U, K, N4_00 dal codice e dallo
-  shift.
+- ricalcolo delle costanti C_r, PR_r, A_max, U, U_S, K, N4_00 dal
+  codice e dallo shift.
 
 Con `--tamper` esegue test negativi aggiuntivi in memoria.
 """
@@ -88,12 +88,17 @@ def recompute_constants(shift_data, x0, y0):
     for _ in range(4):
         f = DC.laguerre_val(f)
     U = f[0].abs_upper()
-    K = (U * A_max**16).upper()
+    U_S = DC.U_S_bound().upper()
+    K = (U_S * A_max**16).upper()
+    PR, PR_max = DC.product_rule_values(C)
+    PR_safe = (arb(2) * PR_max).upper()
+    if PR_safe > Cmax:
+        Cmax = PR_safe
     coeff00 = next(
         co for i, j, co in shift_data[4] if i == 0 and j == 0
     )
     N400 = coeff00
-    return C, Cmax, A_max, U, K, N400
+    return C, Cmax, A_max, U, U_S, K, N400, PR, PR_max, PR_safe
 
 
 def product_for(a, b, Cmax, N400):
@@ -229,24 +234,32 @@ def main():
     if const.get("shift_sha256") != shift_hash:
         raise SystemExit("shift_sha256 delle costanti errato")
 
-    C, Cmax, A_max, U, K, N400 = recompute_constants(
-        shift_data, x0, y0
+    C, Cmax, A_max, U, U_S, K, N400, PR, PR_max, PR_safe = (
+        recompute_constants(shift_data, x0, y0)
     )
     for i, value in enumerate(C):
         if not close(arb(const["C"][i]), value):
             raise SystemExit(f"C_{i} non riproduce il certificato")
+    for i, value in enumerate(PR):
+        if not close(arb(const["PR"][i]), value):
+            raise SystemExit(f"PR_{i} non riproduce il certificato")
     for key, value in (
         ("C_max", Cmax),
         ("A_max", A_max),
         ("U", U),
+        ("U_S", U_S),
         ("K", K),
         ("N4_00", N400),
+        ("PR_max", PR_max),
+        ("PR_safe", PR_safe),
     ):
         stored = arb(const[key])
         if not (stored > 0):
             raise SystemExit(f"{key} non positivo")
         if not close(stored, value):
             raise SystemExit(f"{key} non riproduce il certificato")
+    if not close(arb(const["K"]), (arb(const["U_S"]) * A_max**16).upper()):
+        raise SystemExit("K non e' U_S A_max^16")
 
     max_prod, tail = validate_dominance(
         dom, const, shift_hash, Cmax, N400
