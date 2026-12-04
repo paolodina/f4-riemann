@@ -1,9 +1,9 @@
 {
  "Y1": "171.525147043719267699184110657879217347346173862920641575955",
- "code_sha256": "9f999ef7ed45f1f8823f7ab88884d0e438501470b893b13cd51ed98c603e698c",
- "commit": "fce5b6eab87bc4870e577fc6c0d776462b623ed8",
+ "code_sha256": "7ca8e2a26f7c17d8ada4be84f977a9a9fd0f1f80e026aee51374f34ba5843240",
+ "commit": "753a5dcc2454065a1d893253e6926354af6c6df2",
  "constants": "results/certificates/dominance_constants.json",
- "constants_sha256": "fb3f2cc9a1f8fb7d1de99f3c9a73a4e6f4bdc5d08127d12a0989cc9b015ec9ae",
+ "constants_sha256": "7dc9d416ed5a36c66cb1aa7da26be8885f1796d23b569ad41263b3145591d14f",
  "dirty_code": false,
  "intervals": [
   {
@@ -663,17 +663,19 @@
  ],
  "max_product": "2.52393484183431153582687028050e-67",
  "parameters": {
+  "PR_tail_uniform": "114943964512199431521292.299636083925654689139439561543925686",
   "Y1": "pi*e^4",
   "dps": 200,
   "partition": "1 on [Y1,200], 10 on [200,1000]",
+  "tail_log_power": 60,
   "tail_start": "1000"
  },
  "schema": "f4-dominance",
- "sha256": "5ff0f1f08d159079617e6071ad13e285a3d89f4a97bbfc5db4ee6605a6d73869",
+ "sha256": "00e11ebdc1cd644a3fd2e6035f7af48c4e9c47c90f615dc28dafb01a35265290",
  "shift": "results/certificates/f_shift_all_030.json",
  "shift_sha256": "104197550be2165375a768e146640ac0f5d6d4f8e2018d6327431a3e2702e40b",
  "source": "results/logs/2026-12-04_certify_dominance_t.log",
- "tail": "4.95657759685343856182993664895e-775",
- "tail_upper": "4.95657759685343856182993714461e-775",
+ "tail": "4.72730986875545114176695360369e-766",
+ "tail_upper": "4.72730986875545114176695407642e-766",
  "version": "1.0"
 }
