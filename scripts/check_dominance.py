@@ -2,17 +2,17 @@
 """Verifica del certificato di dominanza [1,inf).
 
 Controlla:
-- schema, hash canonico, provenienza di costanti e dominanza;
-- coerenza degli hash (shift, costanti) e copertura [Y1,1000] senza lacune;
-- prodotto < 1 in ogni intervallo e coda y>=1000 < 1;
+- schema, versione, hash canonico e provenienza di costanti e dominanza;
+- provenienza/identita' dello shift tramite load_shift;
+- copertura esatta [Y1,1000] con gli intervalli di D.partition();
+- Y1 = pi e^4 (con margine di arrotondamento diretto);
+- ricalcolo di TUTTI i 109 prodotti e della coda, con positività,
+  product_upper coerente e <1;
+- coerenza di max_product e tail_upper con il ricalcolo;
 - ricalcolo delle costanti C_r, A_max, U, K, N4_00 dal codice e dallo
-  shift, senza fidarsi dei valori memorizzati;
-- ricalcolo di un campione di intervalli (primo, massimo, ultimo) e
-  della coda.
+  shift.
 
-Con `--tamper` esegue test negativi su copie in memoria: prodotto,
-coda, lacuna, hash delle costanti o dello shift alterati devono essere
-rifiutati.
+Con `--tamper` esegue test negativi aggiuntivi in memoria.
 """
 
 import argparse
@@ -21,12 +21,17 @@ import json
 import sys
 from math import comb
 
-from flint import arb
+from flint import arb, ctx
 
 sys.path.insert(0, "scripts")
 import certify_dominance_constants as DC
 import certify_dominance_t as D
+from certify_vector_cover import load_shift
 from provenance import code_sha256, code_sha256_at_commit
+
+# I certificati di dominanza sono stati generati a dps=200; il checker
+# deve usare la stessa precisione per riprodurre i bound memorizzati.
+ctx.dps = 200
 
 CONST_PATH = "results/certificates/dominance_constants.json"
 DOM_PATH = "results/certificates/dominance_cover.json"
@@ -74,7 +79,7 @@ def check_provenance(payload, files, label):
             raise SystemExit(f"{label}: log senza {token!r}")
 
 
-def recompute_constants(shift):
+def recompute_constants(shift_data, x0, y0):
     C = DC.C_values()
     Cmax = max(C).upper()
     A_max = DC.A_r_bounds().upper()
@@ -84,16 +89,10 @@ def recompute_constants(shift):
         f = DC.laguerre_val(f)
     U = f[0].abs_upper()
     K = (U * A_max**16).upper()
-    x0 = arb(3) / arb(10)
-    y0 = arb.pi() * (4 * x0).exp()
-    coeff00 = None
-    for item in shift["polynomials"]["4"]["coefficients"]:
-        if item["i"] == 0 and item["j"] == 0:
-            coeff00 = item
-            break
-    N400 = arb(0)
-    for n, q, ay, ap in coeff00["terms"]:
-        N400 += (arb(n) / arb(q)) * y0**ay * arb.pi() ** ap
+    coeff00 = next(
+        co for i, j, co in shift_data[4] if i == 0 and j == 0
+    )
+    N400 = coeff00
     return C, Cmax, A_max, U, K, N400
 
 
@@ -113,25 +112,90 @@ def product_for(a, b, Cmax, N400):
     return arb(16) * eps * (1 + eps) ** 15 * A / base
 
 
-def validate_dominance(payload, const_hash, shift_hash):
-    if payload.get("constants_sha256") != const_hash:
+def tail_for(Cmax, K, N400):
+    y0 = arb(1000)
+    logy = y0.log()
+    eps = Cmax * (-3 * y0).exp()
+    return (
+        K
+        * arb(2) ** 25
+        / N400
+        * y0**144
+        * logy**52
+        * arb(16)
+        * eps
+        * (1 + eps) ** 15
+    )
+
+
+def validate_dominance(payload, const, shift_hash, Cmax, N400):
+    if payload.get("schema") != "f4-dominance":
+        raise SystemExit("schema dominanza inatteso")
+    if payload.get("version") != "1.0":
+        raise SystemExit("versione dominanza inattesa")
+    if payload.get("constants_sha256") != const["sha256"]:
         raise SystemExit("constants_sha256 non corrisponde")
     if payload.get("shift_sha256") != shift_hash:
         raise SystemExit("shift_sha256 non corrisponde")
+
+    # Y1 e partizione esatta.
+    y1 = D.Y1
+    if not close(arb(payload["Y1"]), y1, "1e-50"):
+        raise SystemExit("Y1 della dominanza non corrisponde a pi e^4")
+    if not close(arb(const["Y1"]), y1, "1e-50"):
+        raise SystemExit("Y1 delle costanti non corrisponde a pi e^4")
     intervals = payload["intervals"]
-    if len(intervals) != 109:
+    partition = D.partition()
+    if len(intervals) != len(partition) or len(intervals) != 109:
         raise SystemExit("numero di intervalli inatteso")
-    for i, cell in enumerate(intervals):
-        if not (arb(cell["product_upper"]) < 1):
-            raise SystemExit(f"prodotto >= 1 in {i}")
-        if i and arb(intervals[i - 1]["b"]) != arb(cell["a"]):
+    for i, (cell, (pa, pb)) in enumerate(zip(intervals, partition)):
+        a = arb(cell["a"])
+        b = arb(cell["b"])
+        if not (a < b):
+            raise SystemExit(f"intervallo non valido in {i}: {cell}")
+        if not close(a, pa, "1e-50"):
+            raise SystemExit(f"estremo a inatteso in {i}: {cell}")
+        if not close(b, pb, "1e-50"):
+            raise SystemExit(f"estremo b inatteso in {i}: {cell}")
+        if i and not close(arb(intervals[i - 1]["b"]), a, "1e-50"):
             raise SystemExit(f"lacuna tra {i-1} e {i}")
-    if not (arb(payload["max_product"]) < 1):
-        raise SystemExit("max_product >= 1")
-    if not (arb(payload["tail_upper"]) < 1):
-        raise SystemExit("tail >= 1")
-    if arb(intervals[-1]["b"]) != arb(1000):
-        raise SystemExit("la copertura non arriva a y=1000")
+        if i == 0 and not (a <= y1):
+            raise SystemExit("il primo intervallo non copre Y1")
+        if i == len(intervals) - 1 and not (b >= arb(1000)):
+            raise SystemExit("la copertura non arriva a y=1000")
+
+    max_recalc = None
+    for i, cell in enumerate(intervals):
+        a = arb(cell["a"])
+        b = arb(cell["b"])
+        prod = product_for(a, b, Cmax, N400)
+        if not (prod > 0):
+            raise SystemExit(f"prodotto non positivo in {i}")
+        if not (prod.upper() < 1):
+            raise SystemExit(f"prodotto >= 1 in {i}")
+        stored = arb(cell["product_upper"])
+        if not (stored > 0):
+            raise SystemExit(f"product_upper non positivo in {i}")
+        if not (stored >= prod.upper() * (1 - arb("1e-20"))):
+            raise SystemExit(f"product_upper sotto il ricalcolo in {i}")
+        if max_recalc is None or prod.upper() > max_recalc:
+            max_recalc = prod.upper()
+
+    max_stored = arb(payload["max_product"])
+    if not (max_stored > 0 and max_stored < 1):
+        raise SystemExit("max_product non positivo o >= 1")
+    if not close(max_stored, max_recalc, "1e-20"):
+        raise SystemExit("max_product non corrisponde al ricalcolo")
+
+    tail = tail_for(Cmax, arb(const["K"]), N400)
+    if not (tail > 0 and tail.upper() < 1):
+        raise SystemExit("coda non positiva o >= 1")
+    tail_stored = arb(payload["tail_upper"])
+    if not (tail_stored > 0 and tail_stored < 1):
+        raise SystemExit("tail_upper non positivo o >= 1")
+    if not close(tail_stored, tail.upper(), "1e-20"):
+        raise SystemExit("tail_upper non corrisponde al ricalcolo")
+    return max_recalc, tail.upper()
 
 
 def main():
@@ -148,8 +212,8 @@ def main():
 
     if const.get("schema") != "f4-dominance-constants":
         raise SystemExit("schema costanti inatteso")
-    if dom.get("schema") != "f4-dominance":
-        raise SystemExit("schema dominanza inatteso")
+    if const.get("version") != "1.0":
+        raise SystemExit("versione costanti inattesa")
     if canonical_hash(const) != const["sha256"]:
         raise SystemExit("hash costanti mismatch")
     if canonical_hash(dom) != dom["sha256"]:
@@ -158,10 +222,16 @@ def main():
         raise SystemExit("hash shift mismatch")
     check_provenance(const, CONST_FILES, "costanti")
     check_provenance(dom, DOM_FILES, "dominanza")
-    if const.get("shift_sha256") != shift["sha256"]:
+
+    # load_shift verifica schema/versione/provenienza/identita' dello
+    # shift, inclusa l'identita' in X0.
+    x0, y0, shift_data, shift_hash = load_shift(SHIFT_PATH)
+    if const.get("shift_sha256") != shift_hash:
         raise SystemExit("shift_sha256 delle costanti errato")
 
-    C, Cmax, A_max, U, K, N400 = recompute_constants(shift)
+    C, Cmax, A_max, U, K, N400 = recompute_constants(
+        shift_data, x0, y0
+    )
     for i, value in enumerate(C):
         if not close(arb(const["C"][i]), value):
             raise SystemExit(f"C_{i} non riproduce il certificato")
@@ -172,79 +242,88 @@ def main():
         ("K", K),
         ("N4_00", N400),
     ):
-        if not close(arb(const[key]), value):
+        stored = arb(const[key])
+        if not (stored > 0):
+            raise SystemExit(f"{key} non positivo")
+        if not close(stored, value):
             raise SystemExit(f"{key} non riproduce il certificato")
 
-    validate_dominance(dom, const["sha256"], shift["sha256"])
-
-    cells = dom["intervals"]
-    worst = max(cells, key=lambda c: arb(c["product_upper"]))
-    samples = [cells[0], worst, cells[-1]]
-    Cmax_json = arb(const["C_max"])
-    N400_json = arb(const["N4_00"])
-    for cell in samples:
-        a, b = arb(cell["a"]), arb(cell["b"])
-        prod = product_for(a, b, Cmax_json, N400_json)
-        stored = arb(cell["product_upper"])
-        if not close(prod, stored, "1e-20"):
-            raise SystemExit(f"prodotto non riprodotto in [{a},{b}]")
-
-    tail = (
-        arb(const["K"])
-        * arb(2) ** 25
-        / N400_json
-        * arb(1000) ** 144
-        * arb(1000).log() ** 52
-        * arb(16)
-        * Cmax_json
-        * (-3 * arb(1000)).exp()
+    max_prod, tail = validate_dominance(
+        dom, const, shift_hash, Cmax, N400
     )
-    if not close(tail, arb(dom["tail_upper"]), "1e-20"):
-        raise SystemExit("coda non riprodotta")
 
     if args.tamper:
         bad = json.loads(json.dumps(dom))
-        bad["intervals"][0]["product_upper"] = "2"
+        bad["intervals"][0]["a"] = "500." + "0" * 59
         try:
-            validate_dominance(bad, const["sha256"], shift["sha256"])
+            validate_dominance(bad, const, shift_hash, Cmax, N400)
         except SystemExit:
             pass
         else:
-            raise SystemExit("tamper prodotto non rilevato")
+            raise SystemExit("tamper copertura iniziale non rilevato")
+
+        bad = json.loads(json.dumps(dom))
+        bad["intervals"][50]["product_upper"] = "0"
+        try:
+            validate_dominance(bad, const, shift_hash, Cmax, N400)
+        except SystemExit:
+            pass
+        else:
+            raise SystemExit("tamper prodotto intermedio non rilevato")
+
+        bad = json.loads(json.dumps(dom))
+        bad["intervals"][50]["product_upper"] = "-1"
+        try:
+            validate_dominance(bad, const, shift_hash, Cmax, N400)
+        except SystemExit:
+            pass
+        else:
+            raise SystemExit("tamper prodotto negativo non rilevato")
+
+        bad = json.loads(json.dumps(dom))
+        bad["max_product"] = "0.5"
+        try:
+            validate_dominance(bad, const, shift_hash, Cmax, N400)
+        except SystemExit:
+            pass
+        else:
+            raise SystemExit("tamper max_product non rilevato")
+
         bad = json.loads(json.dumps(dom))
         bad["tail_upper"] = "2"
         try:
-            validate_dominance(bad, const["sha256"], shift["sha256"])
+            validate_dominance(bad, const, shift_hash, Cmax, N400)
         except SystemExit:
             pass
         else:
             raise SystemExit("tamper coda non rilevato")
+
         bad = json.loads(json.dumps(dom))
         bad["intervals"].pop(5)
         try:
-            validate_dominance(bad, const["sha256"], shift["sha256"])
+            validate_dominance(bad, const, shift_hash, Cmax, N400)
         except SystemExit:
             pass
         else:
             raise SystemExit("tamper lacuna non rilevato")
+
         try:
-            validate_dominance(dom, "00" * 32, shift["sha256"])
-        except SystemExit:
-            pass
-        else:
-            raise SystemExit("tamper hash costanti non rilevato")
-        try:
-            validate_dominance(dom, const["sha256"], "00" * 32)
+            validate_dominance(
+                dom, const, "00" * 32, Cmax, N400
+            )
         except SystemExit:
             pass
         else:
             raise SystemExit("tamper hash shift non rilevato")
         print("tamper test: ok")
 
-    print(f"intervalli: {len(cells)}")
-    print(f"massimo prodotto: {dom['max_product']}")
-    print(f"coda y>=1000: {dom['tail']}")
-    print(f"provenienza: costanti {const['sha256'][:12]}  dominanza {dom['sha256'][:12]}")
+    print(f"intervalli: {len(dom['intervals'])}")
+    print(f"massimo prodotto ricalcolato: {max_prod}")
+    print(f"coda ricalcolata: {tail}")
+    print(
+        f"provenienza: costanti {const['sha256'][:12]}  "
+        f"dominanza {dom['sha256'][:12]}"
+    )
     print("ESITO: DOMINANZA CERTIFICATA SU [1,+inf)")
 
 

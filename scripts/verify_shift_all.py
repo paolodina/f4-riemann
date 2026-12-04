@@ -163,6 +163,37 @@ def main():
                     f"identità N_{k} non verificata in c={cstr}"
                 )
 
+    # Controllo nel punto di shift X0: qui il coefficiente (0,0)
+    # contribuisce direttamente a N_k(X0,Y0); i campioni a c=0.5/1.0
+    # non bastano a rilevare una scala errata di quel coefficiente.
+    # c e' t: x0 e' un valore di x, quindi c = x0^2.
+    c = x0**2
+    _, xser, G = point_series(c, 20, 1)
+    for k in range(1, 5):
+        poly = polynomials[str(k)]
+        dk, mk = DEN[k]
+        E = (
+            arb(5 * 2**k) * xser
+            - arb(2**k) * (4 * xser).exp() * PI
+        ).exp()
+        Nser = G[k] / E * arb(dk) * xser**mk
+        value = Nser.coeffs()[0]
+        item00 = next(
+            item
+            for item in poly["coefficients"]
+            if item["i"] == 0 and item["j"] == 0
+        )
+        polyval = arb(0)
+        for n, q, ay, ap in item00["terms"]:
+            polyval += (arb(n) / arb(q)) * y0**ay * arb.pi() ** ap
+        scale = max(
+            value.abs_upper(), polyval.abs_upper(), arb("1e-300")
+        )
+        if not ((value - polyval).abs_upper() <= scale * arb("1e-18")):
+            raise SystemExit(
+                f"identità N_{k} non verificata in X0"
+            )
+
     print("ESITO: N_k(X0,Y0)>0 e identità N_k verificata per k=1..4")
 
 

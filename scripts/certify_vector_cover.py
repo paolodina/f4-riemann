@@ -187,6 +187,30 @@ def load_shift(path):
                 raise SystemExit(
                     f"identita' N_{k} non verificata in c={cstr}"
                 )
+
+    # Controllo nel punto di shift X0: il coefficiente (0,0) e' quello
+    # usato per N_k(X0,Y0); un campione a c=0.5/1.0 non lo vede.
+    # c e' t: x0 e' un valore di x, quindi c = x0^2.
+    c = x0**2
+    _, xser, G = point_series(c, 20, 1)
+    for k in range(1, 5):
+        dk, mk = DEN[k]
+        E = (
+            arb(AB[k][0]) * xser
+            - arb(AB[k][1]) * (4 * xser).exp() * PI
+        ).exp()
+        Nser = G[k] / E * arb(dk) * xser**mk
+        value = Nser.coeffs()[0]
+        polyval = next(
+            co for i, j, co in data[k] if i == 0 and j == 0
+        )
+        scale = max(
+            value.abs_upper(), polyval.abs_upper(), arb("1e-300")
+        )
+        if not ((value - polyval).abs_upper() <= scale * arb("1e-18")):
+            raise SystemExit(
+                f"identita' N_{k} non verificata in X0"
+            )
     return x0, y0, data, payload["sha256"]
 
 
