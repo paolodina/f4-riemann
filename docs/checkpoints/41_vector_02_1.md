@@ -25,6 +25,15 @@ controllata in Arb, non con `float`. Per il compatto i numeri della
 documentazione sono stati corretti a \(r=0.002\): \(M=1.1473\),
 resto \(1.79\cdot10^{-97}\), lower \(5.0427829\cdot10^{-46}\).
 
+Certificati rigenerati al commit `7595f9d`:
+
+| certificato | sha256 |
+|---|---|
+| `f4_compact_001_02.json` | `78a6353c…3ff3f58` |
+| `f4_vector_02_1.json` | `7f210138…34576c8` |
+
+Dettagli punto per punto in `docs/review/REVIEW_02_RESPONSE.md`.
+
 ## Perché la propagazione scalare non era riparabile
 
 Il punto \(c+iR_{\rm big}\) non è il sup. La norma certificata
