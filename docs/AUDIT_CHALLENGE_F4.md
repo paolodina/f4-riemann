@@ -1,0 +1,322 @@
+# Audit Challenge — Independent Verification of Global Positivity of \(f_4\)
+
+**Project:** Riemann / Jacobi theta kernel  
+**Target claim:** \(f_4(t)>0\) for every \(t\geq 0\)  
+**Status:** Computer-assisted proof, Arb/acb  
+**Reference checkpoint:** 38 — `docs/checkpoints/38_dominanza_fatta.md`  
+**Purpose:** Independent mathematical and computational falsification attempt
+
+---
+
+## 1. Mission
+
+Your task is to critically audit the claimed proof of
+
+\[
+\boxed{f_4(t)>0\qquad \forall t\geq0.}
+\]
+
+Do not assume that the implementation, mathematical derivations, numerical certificates, or previous reviews are correct.
+
+Your primary objective is to find a counterexample, an unjustified inference, an incorrect bound, an implementation error, or any other gap that prevents the conclusion from following rigorously.
+
+**Do not optimize, simplify, or extend the proof before attempting to break it.**
+
+A conclusion of "looks correct" is insufficient. Every critical step must be independently justified.
+
+## 2. Mathematical definitions
+
+The kernel is
+
+\[
+\Phi(x)=
+\sum_{n=1}^{\infty}
+\pi n^2
+\left(2\pi n^2e^{4x}-3\right)
+e^{5x-\pi n^2e^{4x}}.
+\]
+
+Define
+
+\[
+s(t)=\Phi(\sqrt t).
+\]
+
+The Laguerre operator is
+
+\[
+L[g]=(g')^2-gg''.
+\]
+
+Define recursively
+
+\[
+f_0=s,\qquad f_{k+1}=L[f_k].
+\]
+
+The target function is \(f_4\).
+
+The fourth iterate is a homogeneous polynomial of degree 16 in
+
+\[
+s,s',s'',\ldots,s^{(8)}.
+\]
+
+The claimed result concerns strict positivity on the entire nonnegative real axis.
+
+## 3. Current proof architecture
+
+The proof is divided into two domains.
+
+### Part A — Compact interval \([0,1]\)
+
+Reference: checkpoint 32.
+
+The interval is covered by several certified regions:
+
+- \([0,0.01]\): adaptive interval/Taylor certification.
+- \([0.01,0.2]\): 190 cells, Taylor expansion and interval automatic differentiation.
+- \([0.2,1]\): shifted-polynomial positivity certificate and logarithmic interval propagation.
+
+For the local theta truncation, the omitted tail is bounded uniformly through derivatives of order 0 through 8:
+
+\[
+T_r\geq \sup_I |\rho^{(r)}(t)|.
+\]
+
+The perturbation of \(f_4\) is bounded by the interval gradient:
+
+\[
+|f_4(s+\rho)-f_4(s)|
+\leq
+\sum_{r=0}^{8}
+\sup_{B_I}
+\left|\frac{\partial f_4}{\partial s^{(r)}}\right|T_r.
+\]
+
+The gradient is evaluated on the full interval box containing the truncated jet and its theta-tail perturbation.
+
+The reported computation uses Arb/acb and reports successful certification of all cells.
+
+### Part B — Asymptotic interval \([1,\infty)\)
+
+Reference: checkpoints 33–38.
+
+Let \(s_1\) denote the \(n=1\) theta term and write
+
+\[
+s=s_1+\rho.
+\]
+
+The strategy is to establish
+
+\[
+|f_4(s)-f_4(s_1)|<f_4(s_1),
+\]
+
+which, together with \(f_4(s_1)>0\), implies \(f_4(s)>0\).
+
+The reported ingredients are:
+
+1. Lower bounds for the absolute values of \(s_1^{(r)}\), for \(0\leq r\leq8\).
+2. A relative tail estimate
+
+\[
+\varepsilon
+=
+\max_{0\leq r\leq8}
+\frac{|\rho^{(r)}|}{|s_1^{(r)}|}
+\leq C e^{-3y},
+\qquad
+y=\pi e^{4x},
+\]
+
+with
+
+\[
+C=1.6206331708\cdot10^6.
+\]
+
+3. A homogeneous-polynomial perturbation bound:
+
+\[
+|f_4(s)-f_4(s_1)|
+\leq
+\left((1+\varepsilon)^{16}-1\right)A,
+\]
+
+where \(A\) is the sum of absolute monomials of \(f_4\), evaluated on the jet of \(s_1\).
+
+4. A compact interval computation over 109 subintervals in
+
+\[
+y\in[\pi e^4,1000].
+\]
+
+The reported maximum of the more conservative bound is
+
+\[
+16\varepsilon(1+\varepsilon)^{15}
+\frac{A}{f_4(s_1)}
+\leq 8.901235\cdot10^{-6}<1.
+\]
+
+5. An asymptotic estimate for \(y\geq1000\), using
+
+\[
+\frac{A}{f_4(s_1)}
+\leq
+\frac{K2^{25}}{c_{00}}
+y^{144}(\log y)^{52},
+\]
+
+with reported constants
+
+\[
+K\leq1.313\cdot10^{68},
+\]
+
+and a certified positive lower bound \(c_{00}\) for the shifted polynomial numerator.
+
+The reported asymptotic product at \(y=1000\) is bounded by
+
+\[
+4.427\cdot10^{-748}.
+\]
+
+## 4. Required audit areas
+
+Investigate each of the following independently.
+
+### A. Mathematical derivation
+
+- Verify the definition and normalization of \(\Phi\).
+- Verify the relation between derivatives in \(x\) and derivatives in \(t\).
+- Reconstruct the recurrence for \(f_0,\ldots,f_4\).
+- Verify that \(f_4\) is homogeneous of degree 16 in the jet variables.
+- Check every polynomial identity and every shift used in the proof.
+- Check that all sign conventions are consistent.
+
+### B. Theta-series derivatives and tails
+
+- Independently derive the polynomial recurrence for derivatives of each theta summand.
+- Verify all derivative orders through 8.
+- Check convergence and uniformity of termwise differentiation.
+- Verify the geometric tail bounds, including their starting indices.
+- Check that all changes of variables preserve the stated bounds.
+- Check that the conversion between \(x\)-derivatives and \(t\)-derivatives is correct.
+
+### C. Compact interval certification
+
+- Verify that the interval partition covers the complete interval without gaps.
+- Check endpoints and overlapping boundaries.
+- Verify the Taylor polynomial construction and the Cauchy remainder.
+- Check that all interval boxes contain the true derivative ranges.
+- Verify that the interval gradient encloses the full gradient on the enlarged jet box.
+- Check that the propagated theta-tail error is subtracted in the correct direction.
+- Verify that strict positivity follows from the reported lower bounds.
+
+### D. Asymptotic dominance
+
+This is a particularly important part of the audit.
+
+- Verify that every \(s_1^{(r)}\) is nonzero on the claimed domain.
+- Independently derive the constants \(b_r\) and \(C_r\).
+- Check the relative tail estimate for every derivative order.
+- Verify the use of the maximum relative error \(\varepsilon\).
+- Independently prove the homogeneous-polynomial perturbation inequality.
+- Check that \(A\) is genuinely an absolute-monomial majorant, not a signed evaluation of \(f_4\).
+- Verify the lower bound for \(f_4(s_1)\).
+- Check that the shifted-polynomial positivity certificate applies on the entire claimed domain.
+- Verify the compact \(y\)-partition and all 109 interval calculations.
+- Re-derive the asymptotic constant \(K\).
+- Check the logarithmic inequality and the monotonicity argument for \(y\geq1000\).
+- Verify that the compact and asymptotic regions meet without a gap.
+
+### E. Numerical rigor and software
+
+- Identify every use of floating-point arithmetic.
+- Determine whether each rounding operation is outward.
+- Verify that Arb/acb precision is sufficient.
+- Check whether any conversion from interval values to ordinary floats loses rigor.
+- Verify the JSON certificates against their schemas and hashes.
+- Check that the certificates correspond to the exact source-code commit.
+- Identify any dependency on unrecorded environment settings.
+- Check that no certificate relies on a non-rigorous intermediate computation.
+
+## 5. Independent implementation
+
+Where feasible, independently reconstruct the most critical components rather than merely reading the original scripts.
+
+Priority order:
+
+1. Recurrence for \(f_4\).
+2. Derivative polynomials for the theta summands.
+3. Tail bounds.
+4. Asymptotic relative-error constants.
+5. The perturbation inequality.
+6. The compact interval dominance calculation.
+7. At least one independent reproduction of the compact-interval certificate.
+
+Do not reuse the original implementation's intermediate numerical results as unquestioned inputs.
+
+If an independent implementation is impractical, state precisely which parts were independently derived and which were only inspected.
+
+## 6. Required reporting format
+
+For every issue found, report:
+
+- **Severity:** Critical / Major / Minor / Informational.
+- **Location:** formula, lemma, script, function, or certificate.
+- **Problem:** precise description of the suspected defect.
+- **Consequence:** whether it invalidates a local bound or the global conclusion.
+- **Reproduction:** minimal calculation, counterexample, or code needed to demonstrate it.
+- **Correction:** if known, a mathematically justified repair.
+
+Classify every audited component as one of:
+
+- VERIFIED — independently derived or reproduced.
+- VERIFIED WITH CONDITIONS — valid under explicitly stated assumptions.
+- NOT VERIFIED — insufficient evidence.
+- INCORRECT — a concrete defect has been identified.
+
+## 7. Final verdict
+
+Choose exactly one:
+
+1. **Proof survives the audit:** no unresolved mathematical or computational defect was found within the stated audit scope.
+2. **Proof survives with conditions:** the conclusion follows after explicitly listed assumptions or repairs.
+3. **Proof has a gap:** at least one essential step remains unjustified.
+4. **Proof is incorrect:** a concrete mathematical or computational error invalidates the conclusion.
+5. **Audit inconclusive:** insufficient access, time, or independent verification.
+
+A surviving audit does not automatically constitute formal verification in a proof assistant.
+
+## 8. Important restrictions
+
+- Do not infer or claim any consequence for the Riemann Hypothesis.
+- Do not confuse numerical evidence with rigorous interval certification.
+- Do not accept a reported certificate merely because it was generated by Arb.
+- Do not treat agreement between two implementations as sufficient if they share the same derivation or assumptions.
+- Do not silently repair errors: document them.
+- Do not weaken the target claim to numerical positivity at sampled points.
+
+## 9. Materials to request
+
+The audit requires access to the exact repository commit and, at minimum:
+
+- `HANDOFF.md`
+- `MATHEMATICS.md`
+- `COMPUTATIONAL_METHOD.md`
+- `OPEN_ISSUES.md`
+- checkpoints 32–38
+- all certification scripts
+- all JSON certificates
+- dependency/version information
+- commit hashes and reproducibility instructions
+
+If any required material is missing, identify it before issuing a verdict.
+
+---
+
+**The burden of proof is on the claimed argument. The goal is not to help it pass, but to discover whether it actually deserves to pass.**

@@ -3,7 +3,7 @@
 Dossier di ricerca sulla congettura
 
 \[
-f_4(t) > 0 \qquad \forall t>0,
+f_4(t) > 0 \qquad \forall t\ge0,
 \]
 
 dove
@@ -19,11 +19,14 @@ e
 f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 \]
 
-> **Stato.** Congettura supportata da certificazioni intervallari locali ancora da
-> sottoporre ad audit indipendente. Non esiste nel dossier una dimostrazione
-> globale per \(t\to+\infty\). **Non** è noto un teorema che deduca RH da
-> \(f_4>0\): il progetto non va presentato come dimostrazione dell'ipotesi di
-> Riemann.
+> **Stato (2026-12-04).** Risultato **computer-assisted** in Arb/acb:
+> \(f_4(s)(t)>0\) per ogni \(t\ge0\), in due parti — \([0,1]\) con Taylor
+> model e propagazione intervallare, \([1,\infty)\) con la dominanza
+> rispetto al termine theta \(n=1\). Il risultato **non è ancora stato
+> sottoposto ad audit indipendente**: questa versione è congelata per
+> l'audit (vedi `docs/AUDIT_CHALLENGE_F4.md`). **Non** è noto un teorema
+> che deduca RH da \(f_4>0\): il progetto non va presentato come
+> dimostrazione dell'ipotesi di Riemann.
 >
 > **Nota (2026-12-04).** Una dimostrazione di RH è stata annunciata e
 > formalizzata in Lean (Alpöge/Claude, 20 novembre 2026); la comunità ne sta
@@ -40,8 +43,10 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 | `[0, 0.0005]` | Taylor + Cauchy, `certify_f4_near_zero.py` | lower ≈ `3.901919e30` | riprodotto 2026-12-03; derivazioni da auditare |
 | `[0.0005, 0.01]` | scan Taylor–Cauchy, 9500 intervalli | tutti condizionatamente certificati, min lower ≈ `1.250493e28` | CSV verificato strutturalmente; dipende da `M4_BOUND`; non rieseguito |
 | `[0, 0.01]` | Taylor globale + Cauchy + suddivisione adattiva | 8 foglie certificate, min lower ≈ `9.890567e27` | riprodotto 2026-12-03; derivazioni da auditare |
-| `[0.01, 0.2]` | scan Arb (dichiarato) | non recuperabile | **non supportato: metodo, parametri e dati mancanti; da rifare** |
-| `[0.2, +∞)` | via diretta `P4` + Arb, `docs/ASYMPTOTIC.md` | `P4>0` certificato; rapporti coda `≤3.49e-18` su `[0.2,1]` | **coda quasi chiusa** |
+| `[0.01, 0.2]` | 190 celle dirette, Taylor + Cauchy + gradiente uniforme | minimo lower `5.042761e-46` | certificato; audit pendente |
+| `[0.2, 1]` | `P4` shiftato + propagazione logaritmica `E_k` | massimo `E_4≤2.99e-2` | certificato; audit pendente |
+| `[1, +∞)` | dominanza `|f4(s)-f4(s1)| < f4(s1)` | massimo `8.901235e-6`; coda `4.427e-748` | certificato; audit pendente |
+| `[0, +∞)` | unione dei certificati | \(f_4(s)>0\) | **computer-assisted; audit indipendente da svolgere** |
 
 ## Contesto teorico
 
@@ -57,11 +62,12 @@ punti campionati tra `0.0005` e `10`, con decadimento super-esponenziale;
 dettagli in `docs/STATUS.md` §4.13.
 
 Il 2026-12-04 il polinomio `P4` per il termine `n=1` è stato certificato
-positivo per `x≥√0.2` (736 coefficienti shiftati, tutti positivi in Arb);
-resta la coda `s−s_1`. I 736 coefficienti shiftati esatti sono in
-`results/certificates/p4_shift_coefficients.json` (schema
-`p4-shift-coefficients` v1.0, SHA-256 `be8f64d4…`).
-Dettagli in `docs/ASYMPTOTIC.md`.
+positivo per `x≥√0.2` (736 coefficienti shiftati, tutti positivi in Arb),
+e in seguito per `x≥0.27` con uno shift locale. La coda `s−s_1` è stata
+poi chiusa: su `[0.2,1]` con la propagazione `E_k`, su `[1,∞)` con la
+dominanza del termine principale. I certificati sono in
+`results/certificates/`; dettagli in `docs/ASYMPTOTIC.md` e nei
+checkpoint 32–38.
 
 Dettaglio, inventario e verifiche: [`docs/STATUS.md`](docs/STATUS.md).
 
