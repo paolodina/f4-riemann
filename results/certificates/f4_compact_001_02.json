@@ -1331,8 +1331,8 @@
       "t0": "0.19950"
     }
   ],
-  "code_sha256": "690409c535df509f7b1fcd7fbefc0e7a264e97e5b5eee2e66228be84dd4231ec",
-  "commit": "40c5dcd3a3975277fab77a976088bc0064c463bc",
+  "code_sha256": "53888ae221b6413ce8a57f52a7525f1159051c499468bda7a5daf11a68cbfe3c",
+  "commit": "a447ac4fd3fc21599868c74ec66341743bda369f",
   "dirty_code": false,
   "lower_semantics": "lower is the lower endpoint of the rigorous interval; the guaranteed bound is lower - rad",
   "parameters": {
@@ -1347,7 +1347,7 @@
     "0.2000"
   ],
   "schema": "f4-compact-cover",
-  "sha256": "bc8280f6684a2f2fede1632a20a3001723122a4f14122df8707311f06e8200aa",
+  "sha256": "8ebe9c680695de24d9f93d8962c2572864304f8dbd62f2a18c0e43917aa900ab",
   "source": "results/logs/2026-12-04_certify_f4_compact_001_02_fix.log",
   "version": "1.1"
 }
