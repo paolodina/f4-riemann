@@ -25,7 +25,8 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 > rispetto al termine theta \(n=1\). Il risultato **non è ancora stato
 > sottoposto ad audit indipendente**: l'audit target è il commit di
 > `main` che contiene questo README e `MANIFEST.json` v1.1
-> (`git log -1 -- README.md`; vedi `docs/AUDIT_CHALLENGE_F4.md`).
+> (`git log -1 -- README.md`), congelato dal tag annotato
+> `audit-target-2026-12-04` e descritto in `docs/AUDIT_TARGET.md`.
 > Il tag `v0.1.0` è storico e non contiene i certificati attuali;
 > `v0.1.1` sarà creato solo dopo l'audit. **Non** è noto un teorema
 > che deduca RH da \(f_4>0\): il progetto non va presentato come
