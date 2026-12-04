@@ -42,8 +42,30 @@ usano `.abs_upper()` di quel punto come se fosse il supremo sul disco
 La review riporta che un'enclosure rettangolare grossolana del compatto
 non basta: il resto di Cauchy diventerebbe \(10^{-14}\)–\(10^{-12}\),
 molto sopra il lower \(5\cdot10^{-46}\). Serve un bound stretto entro
-circa \(7\cdot10^4\) dal vero supremo, oppure un metodo reale diverso
-(Taylor model con resto certificato, senza disco complesso).
+circa \(7\cdot10^4\) dal vero supremo, oppure un metodo reale diverso.
+
+### Sonda sul caso peggiore \([0.199,0.2]\)
+
+Misure eseguite con la serie theta (\(t_0=0.1995\), \(r=0.001\)):
+
+| quantità | valore |
+|---|---:|
+| \(f_4(t_0)\) puntuale | \(2.335937\cdot10^{-45}\) |
+| massimo campionato sul bordo del disco | \(7.429787\cdot10^{-45}\) (3.18×) |
+| enclosure del rettangolo `acb(arb(t0,r),arb(0,r))` | \(6.495\cdot10^{-4}\) (inutilizzabile) |
+| somma assoluta di Taylor sul disco, \(K=12\) | \(7.429786887\cdot10^{-45}\) |
+| somma assoluta di Taylor sul disco, \(K=20\) | \(7.429786889\cdot10^{-45}\) |
+| somma assoluta di Taylor sul disco, \(K=24\) | \(7.429786889\cdot10^{-45}\) |
+
+La somma assoluta di Taylor converge al vero supremo già a \(K=12\).
+Con \(K=20\), \(h/r=0.5\), il resto di Cauchy è
+\[
+M(h/r)^{21}/(1-h/r)\approx7\cdot10^{-51},
+\]
+sotto il lower \(5.04\cdot10^{-46}\): il certificato compatto è
+riparabile sostituendo l'enclosure puntuale con un **Taylor model
+complesso** (coefficienti al centro, somma assoluta sul disco, coda
+geometrica). Lo stesso schema si applica a \(M_s\) e a \(M_k\).
 
 ## Ordine di correzione
 
