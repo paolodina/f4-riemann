@@ -4,8 +4,10 @@
 `MANIFEST.json` v1.1. It is frozen by the annotated tag
 `audit-target-2026-12-04-v2`. This is the delta target after the v1
 audit; the old tag `audit-target-2026-12-04` remains frozen and
-historical. See `docs/AUDIT_DELTA_V2.md` for the changes. The tag is
-**not** a release: `v0.1.1` will be created only after the audit, and
+historical. See `docs/AUDIT_DELTA_V2.md` for the changes. The delta
+audit was completed on 2026-12-04 with verdict 2 (report:
+`docs/audit/2026-12-04_delta_audit_report.md`). The tag is **not** a
+release: `v0.1.1` will be created only after the release decision, and
 `v0.1.0` is historical.
 
 ## Claim

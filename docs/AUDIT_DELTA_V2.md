@@ -88,5 +88,13 @@ for the Riemann Hypothesis.
 
 ## Status
 
-The v1 tag remains frozen and historical. `v0.1.1` is not tagged and
-will be created only after this delta audit is closed.
+The delta audit was completed on 2026-12-04. Verdict: **2 — Proof
+survives with conditions**; no Critical, Major or Minor finding. The two
+informational findings are D1 (an inexact closed form in the F1
+docstring; the degree and the check are correct) and D2 (the manifest
+`generated` field makes byte-identical reproduction date-conditional).
+The report is
+`docs/audit/2026-12-04_delta_audit_report.md`. The residual conditions
+are unchanged. The v1 tag remains frozen and historical; the v2 tag is
+the audited target. `v0.1.1` is not tagged yet and awaits the release
+decision.

@@ -41,12 +41,18 @@ the post-audit target is
 \texttt{audit-target-2026-12-04-v2}
 \qquad(\text{peeled commit }\texttt{aaaf04c}).
 \]
-The delta audit is specified in \texttt{docs/AUDIT\_DELTA\_V2.md} and is
-pending at the time of this draft. The residual conditions are:
+The delta audit is specified in \texttt{docs/AUDIT\_DELTA\_V2.md} and
+was completed on 2026-12-04 with the same verdict,
+\emph{``Proof survives with conditions''}; no Critical, Major or Minor
+finding was recorded. The two informational findings are D1 (an inexact
+closed form in the F1 docstring; the degree and the check are correct)
+and D2 (the manifest \texttt{generated} field makes byte-identical
+reproduction date-conditional). The delta report is archived as
+\texttt{docs/audit/2026-12-04\_delta\_audit\_report.md}. The residual
+conditions are:
 \begin{enumerate}
-\item the delta audit of the F1/F2/F3 fixes and of the regenerated
-  certificates must be closed; the numerical payloads are unchanged, so
-  the v1 bounds carry over;
+\item the delta audit of the F1/F2/F3 fixes is closed (verdict 2); the
+  numerical payloads are unchanged, so the v1 bounds carry over;
 \item the parity and analyticity of \(\Phi\), and the location of the
   nearest singularity, are classical theta facts assumed but not
   formalized;
