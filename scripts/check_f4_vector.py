@@ -164,8 +164,9 @@ def main():
     print(f"celle: {len(cells)}")
     print(f"copertura: [{cells[0]['a']}, {cells[-1]['b']}] senza lacune")
     print(
-        "massimo E4: "
-        f"{float(worst[0]):.3e} in [{worst[1]['a']},{worst[1]['b']}]"
+        "massimo E4 (upper): "
+        f"{float(worst[0].upper()):.3e} "
+        f"in [{worst[1]['a']},{worst[1]['b']}]"
     )
     print(f"provenienza: commit {commit[:12]}  code {code_hash[:12]}")
     print(f"shift: {shift_hash[:12]}")

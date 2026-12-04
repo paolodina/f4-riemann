@@ -96,7 +96,7 @@ le 190 celle e scrive il JSON con semantica esplicita
 troppo pessimista e il punto \(M\) non era il sup: il disco grande
 quasi tocca la diramazione \(t=0\). La correzione usa i numeratori
 shiftati \(N_1,\dots,N_4\) a \(X_0=3/10\), tutti a coefficienti
-positivi (`f_shift_all_030.json`, sha256 `9e9391…`), un Taylor model
+positivi (`f_shift_all_030.json`, sha256 `10419755…`), un Taylor model
 di \(N_k\) e il bound polare armonico per \(M_k=\sup|1/M_k|\) sul
 disco \(\rho=0.002\) (niente zeri), i coefficienti
 \(H_j=(1/M_k)^{(j)}/j!\) fino a \(J=80\) uniformati sulla cella con la
@@ -104,7 +104,7 @@ correzione binomiale e la coda di Cauchy, \(e_0\) vettoriale dalla
 serie theta intervallare, e la propagazione vettoriale per-derivata.
 Sono 800 celle su \([0.2,1]\); il massimo \(E_4\) è
 \(1.989201\cdot10^{-13}\) nella prima cella. Certificato
-`f4_vector_02_1.json` (sha256 `7f210138…76c8`); dettagli in
+`f4_vector_02_1.json` (sha256 `73eb5d7d…b27b0c0`); dettagli in
 `checkpoints/41_vector_02_1.md`.
 
 I vecchi certificati `tail_cover_02_1.json` e gli script

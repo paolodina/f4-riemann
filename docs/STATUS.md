@@ -558,7 +558,7 @@ ampiezza \(0.001\). Per ogni cella:
 
 Massimo \(E_4=1.9892\cdot10^{-13}\) (cella \([0.2,0.201]\)); ultima
 cella \(1.36\cdot10^{-207}\). Certificato
-`results/certificates/f4_vector_02_1.json` (sha256 `7f210138…`),
+`results/certificates/f4_vector_02_1.json` (sha256 `73eb5d7d…`),
 checker `check_f4_vector.py`. I vecchi `tail_cover_02_1.json`,
 `certify_local.py` e `certify_m0_s6.py` sono superati.
 

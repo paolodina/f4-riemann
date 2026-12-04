@@ -5,19 +5,20 @@
 - \([0.2,1]\) chiuso con un certificato vettoriale su 800 celle;
   massimo \(E_4=1.989201\cdot10^{-13}\) (cella \([0.2,0.201]\)).
 - Certificato `results/certificates/f4_vector_02_1.json`
-  (sha256 `7f210138975dbc6bcdd440c3a15d7eb9e07ab8e074d2bf2b98622983834576c8`),
-  checker `scripts/check_f4_vector.py`.
+  (sha256 `73eb5d7d474b6be0b25fc939068aae3d59d019ff55ac2b65b668c87f9b27b0c0`),
+  checker `scripts/check_f4_vector.py`; `--full` ricontrolla tutte
+  le 800 celle.
 - \([0.01,0.2]\) compatto riparato (commit `0039832`) e rigenerato con
   provenienza (`commit`, `code_sha256`, log dello stesso run); i numeri
   corretti a \(r=0.002\) sono nel §REVIEW_02.
 - Resta la dominanza \([1,\infty)\), poi documentazione, tag `v0.1.1`
   e nuovo audit. `v0.1.0` resta congelato.
 
-> **Nota (REVIEW_03).** Il commit intermedio corregge la coda \(H_j\),
+> **Nota (REVIEW_03).** Il commit `40c5dcd` corregge la coda \(H_j\),
 > salva `e4_upper`/`M_upper` e porta lo shift a uno schema con
-> provenienza. Gli hash dei certificati in questa pagina saranno
-> aggiornati dopo la rigenerazione; i valori \(M\)/\(e_0\) restano
-> quelli del run `7595f9d`.
+> provenienza. I certificati sono stati rigenerati a quel commit; gli
+> hash in questa pagina sono quelli nuovi. I checker `--full` passano
+> su tutte le 190 e 800 celle.
 
 ## REVIEW_02: provenienza e checker
 
@@ -31,16 +32,17 @@ controllata in Arb, non con `float`. Per il compatto i numeri della
 documentazione sono stati corretti a \(r=0.002\): \(M=1.1473\),
 resto \(1.79\cdot10^{-97}\), lower \(5.0427829\cdot10^{-46}\).
 
-Certificati rigenerati al commit `7595f9d`:
+Certificati correnti (dopo REVIEW_03, commit `40c5dcd`):
 
-| certificato | sha256 |
-|---|---|
-| `f4_compact_001_02.json` | `78a6353c…8ff3f58` |
-| `f4_vector_02_1.json` | `7f210138…34576c8` |
+| certificato | sha256 canonico | sha256 del file |
+|---|---|---|
+| `f4_compact_001_02.json` | `bc8280f6…e8200aa` | `5b9b6f66…e13cef64` |
+| `f4_vector_02_1.json` | `73eb5d7d…b27b0c0` | `802275f9…8c515da` |
+| `f_shift_all_030.json` | `10419755…2702e40b` | `1bca1e1c…3c6c7ca1` |
 
-I valori sono hash canonici del payload, non `sha256sum` del file:
-il digest SHA-256 del file compatto è `626a0695…`, quello del
-vettoriale è `8d799bed…`.
+I valori `sha256` dei JSON sono hash canonici del payload (escluso il
+campo `sha256` stesso), non `sha256sum` del file; la tabella riporta
+entrambi.
 
 Dettagli punto per punto in `docs/review/REVIEW_02_RESPONSE.md`.
 
@@ -65,7 +67,7 @@ di Cauchy con il punto non sono validi.
    \(f_k(s_1)=e^{a_kx-b_ky}N_k/(d_kx^{m_k})\) hanno tutti i
    coefficienti in \(u=x-X_0\), \(z=y-Y_0\) positivi.
    Certificato `f_shift_all_030.json` (sha256
-   `9e9391191207d17d8c9b1009decb39d7a84146b8a15555d24f836e651206db5c`),
+   `104197550be2165375a768e146640ac0f5d6d4f8e2018d6327431a3e2702e40b`),
    verificato in Arb. Per \(x\ge X_0\) e \(y\ge Y_0\),
    \(N_k(x,y)\ge N_k(X_0,Y_0)>0\); sulla curva \(y=\pi e^{4x}\),
    \(x\ge X_0\) implica \(y\ge Y_0\).

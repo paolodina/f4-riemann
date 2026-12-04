@@ -23,6 +23,11 @@ Certificati rigenerati al commit `7595f9d`:
 | `f4_compact_001_02.json` | `78a6353c355e23c36cc26d968acdf4f4ff82e15c01b14a3a01322b3558ff3f58` |
 | `f4_vector_02_1.json` | `7f210138975dbc6bcdd440c3a15d7eb9e07ab8e074d2bf2b98622983834576c8` |
 
+> **Nota (REVIEW_03).** Dopo REVIEW_03 i certificati sono stati
+> rigenerati al commit `40c5dcd`, con provenienza e `e4_upper`/
+> `M_upper`: compatto `bc8280f6…`, vettoriale `73eb5d7d…`, shift
+> `10419755…`. La tabella sopra è lo stato al commit `7595f9d`.
+
 ## 2. Numeri del checkpoint 40 (§2.2) — corretti
 
 Con i parametri del certificato, \(r=0.002\) e \(h=0.0005\):

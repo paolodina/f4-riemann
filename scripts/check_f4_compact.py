@@ -153,7 +153,7 @@ def main():
     min_lower = worst[0]
     print(f"celle: {len(cells)}")
     print(f"copertura: [{cells[0]['a']}, {cells[-1]['b']}] senza lacune")
-    print(f"minimo lower garantito: {float(min_lower):.6e}")
+    print(f"minimo lower garantito: {float(min_lower.lower()):.6e}")
     print(f"provenienza: commit {commit[:12]}  code {code_hash[:12]}")
     print(
         f"ricontrollo: {'tutte le celle' if args.full else 'prima/centrale/peggiore/ultima'}"

@@ -510,3 +510,29 @@ Verifiche già eseguite sul working tree:
 La review originale non modifica i certificati; le prove di tampering
 sono state fatte su copie temporanee. I fix qui sopra sono nel working
 tree e attendono il commit intermedio.
+
+---
+
+## 8. Stato dopo la rigenerazione (2026-12-04)
+
+Il patch è stato verificato e committato in `40c5dcd`. I certificati
+sono stati rigenerati nell'ordine indicato, al medesimo commit e con
+provenienza completa:
+
+| certificato | sha256 canonico | sha256 del file |
+|---|---|---|
+| `f_shift_all_030.json` | `10419755…2702e40b` | `1bca1e1c…3c6c7ca1` |
+| `f4_compact_001_02.json` | `bc8280f6…e8200aa` | `5b9b6f66…e13cef64` |
+| `f4_vector_02_1.json` | `73eb5d7d…b27b0c0` | `802275f9…8c515da` |
+
+Verifiche eseguite:
+
+- `verify_shift_all.py`: provenienza, struttura, supporto, \((0,0)\),
+  positività e identità \(N_k\) verificate.
+- `check_f4_compact.py --full`: 190 celle, tutte ricalcolate; minimo
+  lower garantito \(5.0427829\cdot10^{-46}\).
+- `check_f4_vector.py --full`: 800 celle, tutte ricalcolate; massimo
+  \(E_4=1.989201\cdot10^{-13}\).
+
+I rilievi §3.1–§3.4 e C1–C6 sono chiusi. Resta la dominanza
+\([1,\infty)\), con l'operatore completo \(D_t^r\) e `yi` centrato.
