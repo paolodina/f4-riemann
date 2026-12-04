@@ -11,7 +11,7 @@ The proof is a chain of four local arguments:
 
 | Region | Local method | Certificate |
 |---|---|---|
-| \([0,0.01]\) | Taylor at \(0\) + Cauchy + adaptive bisection | adaptive leaves (log; export pending) |
+| \([0,0.01]\) | Taylor at \(0\) + Cauchy + adaptive bisection | `f4_near_zero_cover.json` (8 leaves; \(M_4\) derivation in `docs/M4_DERIVATION.md`) |
 | \([0.01,0.2]\) | Taylor + Cauchy on 190 cells, interval automatic differentiation | `f4_compact_001_02.json` |
 | \([0.2,1]\) | shifted numerator \(N_k>0\), Taylor model, polar bound, vector propagation | `f4_vector_02_1.json` |
 | \([1,\infty)\) | dominance with the full derivative operator, product rule, uniform tail | `dominance_cover.json`, `dominance_constants.json` |

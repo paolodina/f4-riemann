@@ -45,7 +45,7 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 |---|---|---|---|
 | `[0, 0.0005]` | Taylor + Cauchy, `certify_f4_near_zero.py` | lower ≈ `3.901919e30` | riprodotto 2026-12-03; derivazioni da auditare |
 | `[0.0005, 0.01]` | scan Taylor–Cauchy, 9500 intervalli | tutti condizionatamente certificati, min lower ≈ `1.250493e28` | CSV verificato strutturalmente; dipende da `M4_BOUND`; non rieseguito |
-| `[0, 0.01]` | Taylor globale + Cauchy + suddivisione adattiva | 8 foglie certificate, min lower ≈ `9.890567e27` | riprodotto 2026-12-03; derivazioni da auditare |
+| `[0, 0.01]` | Taylor globale + Cauchy + suddivisione adattiva | 8 foglie certificate, min lower ≈ `9.890567e27`; certificato `f4_near_zero_cover.json` | esportato; \(M_4\) derivato in `docs/M4_DERIVATION.md`, da auditare |
 | `[0.01, 0.2]` | 190 celle, Taylor + Cauchy, \(M\) sul rettangolo, \(K=160\) | minimo lower `5.042783e-46` | certificato; audit pendente |
 | `[0.2, 1]` | Taylor model shiftato + propagazione vettoriale | massimo `E_4≤1.989e-13` | certificato; audit pendente |
 | `[1, +∞)` | dominanza con `D_t^r` completo, `yi` centrato, `N4` shiftato | massimo prodotto `2.523935e-67`; coda `4.727310e-766` | certificato; audit pendente |
@@ -87,7 +87,9 @@ results/    CSV prodotti dagli scan
 - `docs/`: `STATUS.md`, `HANDOFF.md`, `MATHEMATICS.md`, `COMPUTATIONAL_METHOD.md`,
   `OPEN_ISSUES.md`, `PROOF_STRUCTURE.md`.
 - `scripts/`: `certify_f4_full_interval.py`, `certify_f4_near_zero.py`,
-  `certify_m0_complex_bound.py`, `audit_direct_eval.py`,
+  `certify_f4_near_zero_cover.py`, `check_f4_near_zero_cover.py`,
+  `scan_f4_positive_fixed.py`, `certify_m0_complex_bound.py`,
+  `audit_direct_eval.py`,
   `export_p4_shift.py`, `verify_p4_shift.py`, `asymptotic_p4.py`,
   `check_tail_ratios.py`, `verify_tail_ratios.py`,
   `perturbation_bound.py`, `tail_propagation.py`,
@@ -130,8 +132,9 @@ Avvertenze:
 - `scripts/archive/scan_f4_positive.py` apre `f4_scan_verified_0005_001.csv`
   in **scrittura** nella directory corrente: non eseguirlo da `results/` senza
   backup.
-- `certify_f4_full_interval.py` non salva le foglie certificate su file; per ora
-  stampa solo il riepilogo.
+- `certify_f4_full_interval.py` non salva le foglie certificate su file; la
+  copia strumentata `certify_f4_near_zero_cover.py` le esporta in
+  `results/certificates/f4_near_zero_cover.json`.
 
 `certify_m0_complex_bound.py`, `certify_f4_near_zero.py` e
 `certify_f4_full_interval.py` sono stati rieseguiti il 2026-12-03: i valori

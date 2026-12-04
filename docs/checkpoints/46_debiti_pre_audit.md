@@ -3,7 +3,8 @@
 ## Stato
 
 I debiti tecnici elencati nel checkpoint 45 sono stati chiusi o
-portati a uno stato auditabile. HEAD è `bd1bd39`; l'audit indipendente
+portati a uno stato auditabile. HEAD era `bd1bd39` al momento della
+stesura (il checkpoint è pubblicato in `ff0fdf1`); l'audit indipendente
 complessivo non è ancora stato fatto e `v0.1.1` non è taggato.
 
 ## Cosa è stato chiuso
@@ -96,3 +97,19 @@ portabilità in `docs/TRUSTED_CORE.md`: non è un falso positivo.
    e rimandare?
 4. Dopo l'audit: paper su \(f_4\) come risultato autonomo, poi
    programma teorico verso RH. Confermi questo ordine?
+
+## Nota del revisore (REVIEW_06)
+
+- **R1.** Il lower esportato per le foglie è calcolato su `[A,B]` ma
+  memorizzato su `[down(A), up(B)]`; il ricalcolo sugli estremi
+  esportati è sotto di \(7\cdot10^{-51}\)…\(1.5\cdot10^{-49}\)
+  relativi. Impatto nullo sulla conclusione (lower \(\sim10^{27}\)
+  contro un deficit assoluto \(\sim10^{-21}\)), ma va corretto o
+  dichiarato prima dell'audit M4/foglie.
+- **R2.** `M4_DERIVATION.md` dovrebbe mappare anche
+  `theta_derivative`/`build_s_coefficients` (coefficienti di Taylor di
+  \(s\)), con rimando a `COMPUTATIONAL_METHOD.md` §3–4.
+- **Griglia PR.** Consiglio di documentare ora e non rigenerare prima
+  dell'audit mirato: la cover usa `C_max` (dominato da \(C_8\)), non
+  `PR_max`; la conversione ad Arb cambierebbe code/artifact commit e
+  sposterebbe il target. Eventualmente dopo l'audit.

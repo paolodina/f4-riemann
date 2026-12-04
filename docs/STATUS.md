@@ -16,8 +16,11 @@ Legenda:
 - **[M]** mancante.
 
 > **Aggiornamento 2026-12-04 (dopo REVIEW_05).** Lo stato operativo è
-> nei certificati: \([0.01,0.2]\) in `f4_compact_001_02.json` (190 celle,
-> minimo lower \(5.042783\cdot10^{-46}\), \(K=160\), \(r=0.002\));
+> nei certificati: \([0,0.01]\) in `f4_near_zero_cover.json` (8 foglie
+> adattive, \(M_4=1.5171716740070136\cdot10^{112}\), derivazione in
+> `docs/M4_DERIVATION.md`); \([0.01,0.2]\) in `f4_compact_001_02.json`
+> (190 celle, minimo lower \(5.042783\cdot10^{-46}\), \(K=160\),
+> \(r=0.002\));
 > \([0.2,1]\) in `f4_vector_02_1.json` (800 celle, massimo
 > \(E_4=1.989201\cdot10^{-13}\)); \([1,\infty)\) in `dominance_cover.json`
 > (109 intervalli, massimo prodotto \(2.5239348418\cdot10^{-67}\), coda
@@ -25,7 +28,8 @@ Legenda:
 > nella forma \(C_k e^{-3y}(y/Y_1)^k\), bound uniforme
 > \(B_{\max}(\log y)^8\), coefficiente \(U_S\) \(S\)-pesato e fattore
 > \((1+\varepsilon)^{15}\). Il manifest `MANIFEST.json` v1.1 registra
-> artifact commit e scope; `check_dominance.py` è stato portato a M1–M3.
+> sei artefatti correnti, artifact commit e scope;
+> `check_dominance.py` è stato portato a M1–M3.
 > Le sezioni §4.15 e §4.17 descrivono la versione `v0.1.0` (congelata) e
 > sono in parte superate. Dettagli in
 > `checkpoints/44_review_04_risolta.md`.
@@ -119,7 +123,7 @@ obiettivo.
 | `scripts/certify_dominance_constants.py` | costanti certificate `C_r`, `PR_r`, `B_max`, `U_S`, `K` per `t≥1` | SymPy + Arb, `dps=200` | **[V]** 2026-12-04; `C_8≤6.2481e20`, `PR_max≤1.7537e7`, `B_max≤1.1494e23`, `U_S=2.7318e15`, `K≤3.977999e68` |
 | `scripts/certify_dominance_t.py` | dominanza `|f4(s)-f4(s1)|<f4(s1)` per `t≥1` | 109 intervalli, `y≥1000` | **[V]** 2026-12-04; massimo prodotto `2.5239348418e-67`, coda `4.7273098688e-766` |
 | `scripts/check_dominance.py` | verifica M1–M3 del certificato di dominanza | JSON, `dps=200`, `--tamper` | **[V]** 2026-12-04; 109 intervalli, monotonia, margini direzionali, tamper |
-| `scripts/build_manifest.py` | manifest degli artefatti con artifact commit e scope | `MANIFEST.json` v1.1 | **[V]** 2026-12-04; 5 artefatti correnti + 3 storici |
+| `scripts/build_manifest.py` | manifest degli artefatti con artifact commit e scope | `MANIFEST.json` v1.1 | **[V]** 2026-12-04; 6 artefatti correnti + 3 storici |
 | `scripts/verify_p4_shift_local.py` | verifica da JSON lo shift locale con soli Arb | `dps=200` | **[V]** 2026-12-04; 0 non positivi in 0,08 s |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` (copia corretta sotto) |
 | `scripts/scan_f4_positive_fixed.py` | copia corretta dello scan (`rhi`/`rlo`), output parametrico | stessi parametri, `--limit` per test | **[V]** 2026-12-04; 9500/9500 certificati; CSV identico all'originale alla precisione stampata |
@@ -172,7 +176,7 @@ la verifica da file (0,41 s) è in
 |---|---|---|---|---|
 | `[0, 0.0005]` | Taylor + Cauchy | `K=50`, `N_THETA=20`, `dps=300` | lower `≈ 3.901919e30` | **[V]** riprodotto 2026-12-03 |
 | `[0.0005, 0.01]` | scan Taylor–Cauchy, 9500 intervalli | `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02` | tutte condizionatamente certificate; min lower `≈ 1.250493e28` | **[A]** `M4_BOUND`; CSV non rieseguiti |
-| `[0, 0.01]` | Taylor globale + Cauchy + bisezione | `K=160`, `N_THETA=50`, `dps=800` | 15 elaborati, 8 foglie, 0 fallimenti; resto `≈ 2.3676e15`; min lower `≈ 9.890567e27` | **[V]** riprodotto 2026-12-03 |
+| `[0, 0.01]` | Taylor globale + Cauchy + bisezione, foglie esportate | `K=160`, `N_THETA=50`, `dps=800` | 15 elaborati, 8 foglie, 0 fallimenti; resto `≈ 2.3676e15`; min lower `≈ 9.890567e27`; certificato `f4_near_zero_cover.json` | **[V]** certificato esportato; \(M_4\) da auditare (`M4_DERIVATION.md`) |
 | `[0.01, 0.2]` | 190 celle, Taylor + Cauchy, \(M\) sul rettangolo, `K=160` | `h=5e-4`, `r=2e-3`, `N=40` | min lower `5.0427829e-46` | **[V]** certificato; audit pendente |
 | `[0.2, +∞)` | vettoriale su `[0.2,1]`; dominanza su `[1,∞)` | 800 celle; 109 intervalli | max `E4=1.989201e-13`; prodotto max `2.5239348418e-67`, coda `4.7273098688e-766` | **[V]** certificato; audit pendente |
 

@@ -86,7 +86,9 @@ Reference: checkpoint 32.
 
 The interval is covered by several certified regions:
 
-- \([0,0.01]\): adaptive interval/Taylor certification.
+- \([0,0.01]\): adaptive interval/Taylor certification; leaves exported
+  in `f4_near_zero_cover.json`, \(M_4\) derivation in
+  `docs/M4_DERIVATION.md`.
 - \([0.01,0.2]\): 190 cells, Taylor expansion and interval automatic differentiation.
 - \([0.2,1]\): shifted-numerator positivity, Taylor model of \(N_k\), polar bound on \(\operatorname{Re}N_k\), vector propagation of the logarithmic recurrence.
 
@@ -349,6 +351,8 @@ The audit requires access to the exact repository commit and, at minimum:
 - `MATHEMATICS.md`
 - `COMPUTATIONAL_METHOD.md`
 - `OPEN_ISSUES.md`
+- `TRUSTED_CORE.md`
+- `M4_DERIVATION.md`
 - checkpoints 32–44
 - all certification scripts
 - all JSON certificates
