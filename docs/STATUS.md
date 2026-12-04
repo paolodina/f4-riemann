@@ -405,8 +405,9 @@ per concludere `f4(s)>0`.
   `y`. Controllo operatore vs serie diretta: differenza relativa `1.3e-18`.
 - `scripts/certify_tail_e0.py` (Arb, `dps=250`): certifica
   `E_0≤1.532129398e-6` su `[0.2,1]`, intervallo di ampiezza `2.9e-256`,
-  coda `n>7 <1e-485` (derivate esplicite di `R_n` ed espansione di
-  `L_0^j`). Verifica grado relativo `j`, `b_{n,j}>0` e
+  coda `n>7 <1e-485` (derivate esplicite di `R_n`, espansione di `L_0^j`
+  e assert di monotonia per ogni `(j,m,n)`). Verifica grado relativo `j`,
+  `b_{n,j}>0` e
   costruzione algebrica del maggiorante.
 - Restano: costanti **uniformi** della ricorrenza logaritmica (`S_r`) e
   propagazione intervallare fino a `E_4<1`. La stima dà `E_4≲1.5e-4`
@@ -523,7 +524,8 @@ per concludere `f4(s)>0`.
   inventari, fonti RH; overlap nella copertura del bound della coda.
 - **2026-12-04** — certificato Arb del bound uniforme `E_0`:
   `E_0≤1.532129398e-6` su `[0.2,1]`, coda `n>7 <1e-485` (derivate
-  esplicite); assert di grado,
+  esplicite, espansione `L_0^j` verificata su `y^k`, assert di monotonia
+  per ogni `(j,m,n)`); assert di grado,
   `b>0` e costruzione algebrica del maggiorante (`certify_tail_e0.py`).
 - **2026-12-04** — forma chiusa dei coefficienti dell'operatore
   \(c_{r,j}=(-1)^{r-j}\frac{(2r-j-1)!}{(r-j)!(j-1)!}4^{-(r-j)}

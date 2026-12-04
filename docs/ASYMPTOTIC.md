@@ -374,9 +374,16 @@ L'operatore \(L_0=2y\,d/dy-2\lambda y\) si espande in derivate ordinarie,
 \(L_0^j=\sum_m a_{j,m}(y)d^m/dy^m\), con
 \(a_{j+1,m}=2ya'_{j,m}-2\lambda ya_{j,m}+2ya_{j,m-1}\). Ogni termine
 \(|a_{j,m}||R_n^{(m)}|e^{-\lambda y}\) è decrescente su \(y\ge Y\)
-(\(\lambda\ge63\) per \(n\ge8\)), quindi il massimo è a \(Y\). Il risultato
-è \(<10^{-485}\) per \(n=8,\dots,20\), con coda geometrica \(n\ge21\).
-I tre assert sono verificati
+(\(\lambda\ge63\) per \(n\ge8\)), quindi il massimo è a \(Y\). La monotonia
+è certificata da assert per ogni \((j,m,n)\):
+\(d/Y-2q/(2Y-3)-\lambda<0\) e \(d/Y-\lambda<0\), dove \(d=\deg a_{j,m}\),
+\(q=m+1\) (per \(m=0\), \(d=0\), \(q=1\)); la seconda disuguaglianza implica
+la negatività della derivata logaritmica per ogni \(y\ge Y\), perché
+\(d/y\le d/Y\). L'identità \(L_0^j=\sum_m a_{j,m}D^m\) è verificata
+simbolicamente su \(y^k\) per \(j\le8\). Il risultato è \(<10^{-485}\) per
+\(n=8,\dots,20\), con coda geometrica \(n\ge21\). Il log riporta anche i
+contributi per ogni \((j,m)\) a \(n=8\), \(r=8\). I tre assert sono
+verificati
 termine per termine: grado relativo \(j\), \(b_{n,j}>0\), costruzione
 algebrica del maggiorante. La stima precedente
 (`scripts/tail_e0_bound.py`, SymPy + mpmath) dà lo stesso valore; il

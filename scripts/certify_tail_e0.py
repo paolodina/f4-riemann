@@ -107,6 +107,43 @@ def term_bound(n, r):
     return total
 
 
+def verify_expansion():
+    """Audit indipendente: L_0^j = sum_m a_{j,m} D^m su y^k."""
+    for j in range(1, R_MAX + 1):
+        for k in range(0, j + 4):
+            f = y**k
+            direct = f
+            for _ in range(j):
+                direct = 2 * y * sp.diff(direct, y) - 2 * LAM * y * direct
+            expanded = sum(
+                L0_COEFF[j][m] * sp.diff(f, y, m)
+                for m in range(0, j + 1)
+            )
+            if sp.expand(direct - expanded) != 0:
+                raise ArithmeticError(
+                    f"espansione L_0 fallita per j={j}, k={k}"
+                )
+
+
+def verify_monotonicity():
+    """d/Y - 2q/(2Y-3) - lambda < 0 e d/Y - lambda < 0 per n>=8."""
+    for n in range(N_MAX + 1, 21):
+        lam = n**2 - 1
+        for j in range(1, R_MAX + 1):
+            for m in range(0, j + 1):
+                if m == 0:
+                    d, q = 0, 1
+                else:
+                    d = sp.Poly(sp.expand(L0_COEFF[j][m]), y).degree()
+                    q = m + 1
+                lhs = arb(d) / Y - arb(2 * q) / (2 * Y - 3) - arb(lam)
+                lhs2 = arb(d) / Y - arb(lam)
+                if not (lhs.upper() < 0 and lhs2.upper() < 0):
+                    raise ArithmeticError(
+                        f"monotonia fallita: n={n}, j={j}, m={m}"
+                    )
+
+
 def poly_abs_sum(poly, lam):
     """Somma dei valori assoluti dei coefficienti di poly(y) a y=Y."""
     p = sp.Poly(sp.expand(poly), y)
@@ -155,9 +192,29 @@ def n_tail_bound(n, r):
     return total
 
 
+def report_worst():
+    """Log dei contributi per j,m a n=8, r=8 (il caso peggiore)."""
+    print("# n=8, r=8: contributi per j,m")
+    lam = 63
+    r = 8
+    for j in range(1, r + 1):
+        for m in range(0, j + 1):
+            A = poly_abs_sum(L0_COEFF[j][m], lam)
+            R = R_deriv_bound(8, m)
+            c = c_abs_upper(r, j)
+            print(
+                f"  j={j} m={m}  A={float(A): .3e}  "
+                f"R={float(R): .3e}  c={float(c): .3e}  "
+                f"term={float(A * R * c): .3e}"
+            )
+
+
 def main():
+    verify_expansion()
+    verify_monotonicity()
     print(f"X = {X}")
     print(f"Y = {Y}")
+    report_worst()
     print("r  bound Arb uniforme")
     worst = arb(0)
     for r in range(1, R_MAX + 1):
