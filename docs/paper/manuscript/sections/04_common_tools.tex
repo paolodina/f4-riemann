@@ -104,8 +104,10 @@ circle of radius \(R\) centered at \(t_{0}\).
 \end{proof}
 
 The near-zero region applies \cref{lem:cauchy} to \(s\), with
-\(M=\mathcal{M}_{\Phi}\), \(R=R_{\mathrm{out}}-R_{\mathrm{in}}\), and
-then propagates the jet through \(L\); see \cref{sec:near-zero} and
+\(M=\mathcal{M}_{\Phi}\) (a bound for \(s\) on the larger disk
+\(|t|\le R_{\mathrm{out}}\)) and
+\(R=R_{\mathrm{out}}-R_{\mathrm{in}}\), and then propagates the jet
+through \(L\); see \cref{sec:near-zero} and
 \cref{app:m4}. The compact region applies the same estimate to a local
 Taylor expansion on each cell, with a rectangle majorant
 \(M_{\mathrm{rect}}\); see \cref{sec:compact} and \cref{app:compact}.
@@ -151,11 +153,11 @@ and \(L[g]=(g')^{2}-gg''\). The triangle inequality and
 \(|a-b|\le|a|+|b|\) give \eqref{eq:L-propagation}.
 \end{proof}
 
-The new jet has length \(m-1\). Four iterations take
+The jet length drops from \(m+1\) to \(m-1\). Four iterations take
 \(9\to7\to5\to3\to1\), and the final \(G_{0}\) bounds \(|f_{4}|\) on the
 chosen disk. This is the mechanism behind the near-zero majorant
 \(\mathcal{M}_{4}\); the same binomial majorant is used, with different
-jets, in the vector region.
+jets, in the dominance region.
 
 \subsection{The logarithmic recurrence}
 
@@ -240,7 +242,9 @@ PR_{r}(y)\le
 \frac{U_{r-k}}{L_{r}}\left(\frac{x}{Y_{1}}\right)^{k}
 \le B_{r}(\log y)^{8},
 \end{equation}
-with \(B_{r}=\sum_{k}\binom rk k!C_{k}U_{r-k}/L_{r}\). Thus
+The last inequality uses \((x/Y_{1})^{k}\le(\log y)^{k}\), valid for
+\(y\ge1000\) and \(k\le8\); here
+\(B_{r}=\sum_{k}\binom rk k!C_{k}U_{r-k}/L_{r}\). Thus
 \begin{equation}
 \label{eq:delta-tail}
 \left|\frac{\rho^{(r)}(y)}{s_{1}^{(r)}(y)}\right|
@@ -279,9 +283,9 @@ then
 16\,\varepsilon(1+\varepsilon)^{15}\,\mathcal{A}.
 \end{equation}
 Indeed, each of the \(16\) factors contributes a factor
-\((1+\delta_{r})\) with \(|\delta_{r}|\le\varepsilon\), and
+\((1+\eta_{r})\) with \(|\eta_{r}|\le\varepsilon\), and
 \[
-\prod_{r}(1+\delta_{r})^{\alpha_{r}}-1
+\prod_{r}(1+\eta_{r})^{\alpha_{r}}-1
 \le (1+\varepsilon)^{16}-1
 \le 16\varepsilon(1+\varepsilon)^{15}.
 \]
@@ -299,7 +303,10 @@ a lower bound for \(f_{4}(s_{1})\), from the shifted numerator
 \(N_{4}>0\), and an upper bound for the perturbation, from the local
 bounds on \(\varepsilon\) and \(\mathcal{A}\). The near-zero region uses
 the Taylor remainder instead of \eqref{eq:perturbation}; the compact
-region uses interval automatic differentiation; the vector and
-dominance regions use \eqref{eq:positivity-criterion} with different
-bounds on \(\varepsilon\). The details are in
+region uses interval Horner and a propagated theta tail; the vector
+region bounds \(E_{4}\ge|\delta_{4}|\), where
+\(\delta_{4}=f_{4}(s)/f_{4}(s_{1})-1\), by the logarithmic recurrence
+and uses \(E_{4}<1\); the dominance region uses
+\eqref{eq:positivity-criterion} with the absolute-monomial majorant.
+The details are in
 \cref{sec:near-zero,sec:compact,sec:vector,sec:dominance}.
