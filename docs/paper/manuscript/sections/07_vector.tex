@@ -1,6 +1,199 @@
 \section{The vector region}
 \label{sec:vector}
 
-% TODO (outline): shifted numerator N_k>0, Taylor model, polar bound, harmonic minimum
-% principle, vector propagation, 800 cells.
+\subsection{Strategy}
 
+On \(I_{2}=[0.2,1]\) we use the shifted numerators \(N_{k}\) and the
+logarithmic recurrence for
+\(\delta_{k}=f_{k}(s)/f_{k}(s_{1})-1\). The interval is divided into
+\(800\) cells of width \(0.001\). On each cell:
+\begin{enumerate}
+\item the positivity of the shifted numerators gives a positive lower
+  bound for \(f_{k}(s_{1})\) and for \(\mu_{k}=-(\log f_{k}(s_{1}))''\);
+\item a Taylor model of \(N_{k}\) and a polar bound for \(\Re N_{k}\) on
+  the boundary circle of a complex disk give
+  \(M_{k}=\sup|1/\mu_{k}|\) on the disk, with no zeros;
+\item the normalized derivatives of \(1/\mu_{k}\) are bounded
+  uniformly on the cell by a binomial correction and a Cauchy tail;
+\item the initial error \(e_{0}\) is computed from the theta series,
+  and the recurrence is propagated per derivative to an upper bound
+  \(E_{k}\) for \(|\delta_{k}|\).
+\end{enumerate}
+The final bound \(E_{4}\) is below \(1\) on every cell; the maximum is
+\(1.989201\ldots\cdot10^{-13}\), attained in \([0.2,0.201]\). The last
+cell has \(E_{4}=1.362087\ldots\cdot10^{-207}\).
+
+\subsection{Shifted numerators and the recurrence}
+
+For \(k=0,\dots,4\), the \(n=1\) iterate has the form
+\begin{equation}
+\label{eq:Nk}
+f_{k}(s_{1})=G_{k}
+=e^{a_{k}x-b_{k}y}\frac{N_{k}(x,y)}{d_{k}x^{m_{k}}},
+\end{equation}
+with \(a_{k}=5\cdot2^{k}\), \(b_{k}=2^{k}\), \(d_{0}=1\), \(m_{0}=0\),
+and
+\[
+(d_{1},m_{1})=(4,3),\quad
+(d_{2},m_{2})=(32,10),\quad
+(d_{3},m_{3})=(4096,24),\quad
+(d_{4},m_{4})=(2^{25},52).
+\]
+The polynomials
+\(N_{k}\) are written in the shifted variables
+\(u=x-X_{0}\), \(z=y-Y_{0}\), with \(X_{0}=3/10\) and
+\(Y_{0}=\pi e^{4X_{0}}\). For \(k=1,\dots,4\), the certificate
+\texttt{f\_shift\_all\_030.json} stores every coefficient of
+\(N_{k}(X_{0}+u,Y_{0}+z)\) as an exact rational combination of powers
+of \(Y_{0}\) and \(\pi\); the verifier
+\texttt{verify\_shift\_all.py} checks with interval arithmetic that all
+these coefficients are positive. Hence
+\begin{equation}
+\label{eq:Nk-positive}
+N_{k}(x,y)\ge N_{k}(X_{0},Y_{0})>0
+\qquad(x\ge X_{0},\ y\ge Y_{0}),
+\end{equation}
+because every term \(c_{ij}u^{i}z^{j}\) has \(c_{ij}>0\), \(u\ge0\),
+\(z\ge0\). For \(k=0\), \(N_{0}=P_{1}(y)=\pi(2y-3)\) is positive for
+\(y\ge Y_{0}>3/2\).
+On \([0.2,1]\), \(x=\sqrt t\ge\sqrt{0.2}\approx0.447>X_{0}\) and
+\(y=\pi e^{4x}\ge Y_{0}\), so \(N_{k}>0\), hence \(G_{k}>0\), for
+\(k=0,\dots,4\) on the whole region. Since
+\(G_{k+1}=L[G_{k}]=G_{k}^{2}\mu_{k}\), the positivity of \(G_{k}\) and
+\(G_{k+1}\) gives \(\mu_{k}>0\) for \(k=0,\dots,3\).
+
+The recurrence of \cref{eq:log-recurrence} is
+\begin{equation}
+\label{eq:vector-recurrence}
+\delta_{k+1}
+=
+2\delta_{k}+\delta_{k}^{2}
++
+\frac{(\delta_{k}')^{2}-(1+\delta_{k})\delta_{k}''}{\mu_{k}}.
+\end{equation}
+Since \(f_{4}(s)=G_{4}(1+\delta_{4})\) and \(G_{4}>0\), it is enough to
+prove \(|\delta_{4}|<1\). The vector propagation bounds the derivatives
+of \(\delta_{k}\) on the cell; the final component \(E_{4}\) is an
+upper bound for \(|\delta_{4}|\).
+
+\subsection{The bound for \texorpdfstring{\(1/\mu_{k}\)}{1/mu\_k} on a disk}
+
+For a cell center \(c\), let \(\varrho=0.002\) and
+\(\varrho_{2}=0.004\) (the same for all cells), and set
+\(D=\{t:|t-c|\le\varrho\}\). The quantity needed is
+\begin{equation}
+\label{eq:Mk}
+M_{k}=\sup_{t\in D}\left|\frac{1}{\mu_{k}(t)}\right|.
+\end{equation}
+It is bounded without locating the zeros of \(\mu_{k}\). On the disk
+\(|t-c|\le\varrho_{2}\) the functions \(N_{k}\) are analytic, and the
+shifted coefficients give a majorant for them there. A Taylor model of
+\(N_{k}\) at \(c\), of order \(J=80\), with remainder controlled on the
+disk of radius \(\varrho_{2}\), is evaluated on \(30\) arcs that cover
+the boundary circle \(\partial D=\{t:|t-c|=\varrho\}\). This gives
+upper bounds for \(|N_{k}|\) on \(\partial D\), hence, by the maximum
+modulus principle, on \(D\).
+
+For the lower bound, \(\Re N_{k+1}\) is harmonic in \(D\). Evaluating
+the shifted polynomial for \(N_{k+1}\) in polar form on the same
+\(30\) arcs gives a positive lower bound for \(\Re N_{k+1}\) on
+\(\partial D\); by the minimum principle, \(\Re N_{k+1}>0\) in \(D\),
+and \(|N_{k+1}|\ge\Re N_{k+1}\ge\) that lower bound. In particular
+\(N_{k+1}\) has no zeros in \(D\).
+
+Since \(a_{k}=5\cdot2^{k}\) and \(b_{k}=2^{k}\), the exponential
+factors in \(1/\mu_{k}=G_{k}^{2}/G_{k+1}\) cancel. Using \eqref{eq:Nk},
+\begin{equation}
+\label{eq:Mk-formula}
+M_{k}\le
+\frac{d_{k+1}x_{\max}^{m_{k+1}}}
+{d_{k}^{2}x_{\min}^{2m_{k}}}
+\cdot
+\frac{\sup_{\partial D}|N_{k}|^{2}}
+{\inf_{\partial D}\Re N_{k+1}},
+\qquad
+x_{\max}=\sqrt{c+\varrho_{2}},\quad
+x_{\min}=\sqrt{c-\varrho_{2}}.
+\end{equation}
+The powers of \(x\) are bounded by \(x_{\max}\) and \(x_{\min}\), which
+control \(|x|=|\sqrt t|\) on \(D\). The formulas for the Taylor model
+and the polar bound are in \cref{app:vector}.
+
+For \(m\ge0\), let
+\begin{equation}
+\label{eq:Hj}
+H_{m}=\frac{1}{m!}\left(\frac{1}{\mu_{k}}\right)^{(m)}(c).
+\end{equation}
+The propagation needs a uniform bound on the cell for the normalized
+derivative \(\frac{1}{j!}(1/\mu_{k})^{(j)}(t)\), not only at \(c\).
+Expanding at \(c\) and using the binomial theorem,
+\begin{equation}
+\label{eq:H-tail}
+\left|\frac{1}{j!}\left(\frac{1}{\mu_{k}}\right)^{(j)}(t)\right|
+\le
+\sum_{m=j}^{J}\binom{m}{j}|H_{m}|h^{m-j}
++
+\binom{J+1}{j}\frac{M_{k}}{\varrho^{j}}q^{J+1-j}
+\frac{1}{1-R_{j}},
+\qquad
+R_{j}=\frac{q(J+2)}{J+2-j},
+\end{equation}
+for \(|t-c|\le h\), where \(h=5\cdot10^{-4}\) is the cell half-width
+and \(q=h/\varrho=1/4\). The second term bounds the Cauchy tail
+\(m>J\), using \(|H_{m}|\le M_{k}/\varrho^{m}\) and the ratio \(R_{j}\)
+of successive tail terms. Only the orders \(j\le6\) enter the
+propagation, and for these \(R_{j}\le R_{6}=41/152<1\), so the tail is
+majorized by a geometric series. The resulting uniform bounds are
+denoted \(\overline H_{j}(h)\) and are used in the recurrence
+propagation.
+
+\subsection{Initial error and vector propagation}
+
+For a cell \(I=[a,b]\), the initial error is
+\begin{equation}
+\label{eq:e0}
+e_{0}(r)=\sup_{t\in I}\frac{|\delta_{0}^{(r)}(t)|}{r!},
+\qquad r=0,\dots,8,
+\end{equation}
+computed from the interval theta series and the theta tail at
+\(N_{\theta}=40\) terms; the initial vector has components
+\(r=0,\dots,8\). The recurrence \eqref{eq:vector-recurrence} is then
+differentiated and propagated: at step \(k=0,\dots,3\) the resulting
+vector \(e_{k+1}\) bounds the normalized derivatives
+\(\delta_{k+1}^{(r)}/r!\) for \(r=0,\dots,6-2k\). Thus
+\(e_{1},\dots,e_{4}\) have components up to \(6,4,2,0\),
+respectively. The propagation uses the uniform bounds
+\(\overline H_{j}(h)\) for \(1/\mu_{k}\) and the binomial identities
+for the derivatives of \(\delta_{k}^{2}\) and \((\delta_{k}')^{2}\). The component \(e_{4}(0)\) is the desired
+\(E_{4}\). The full recurrence for the components is in
+\cref{app:vector}.
+
+The code checks \(E_{4}<1\) on every cell. Since \(E_{4}\) bounds
+\(|\delta_{4}|\), this gives \(f_{4}(s)>0\) on the cell. The \(800\)
+cells cover \([0.2,1]\) without gaps.
+
+\subsection{Certificate and checker}
+
+The certificate is \texttt{f4\_vector\_02\_1.json}. It records:
+\begin{itemize}
+\item the parameters \(\varrho\), \(\varrho_{2}\), \(J\),
+  \(N_{\theta}\), the region \([0.2,1]\), and the cell grid;
+\item for each of the \(800\) cells, the upper endpoint and radius of
+  \(E_{4}\) and the \(M_{k}\) bounds; the shift reference and hash are
+  recorded at the certificate level;
+\item the code commit and code hash, the canonical hash, and the
+  generating log; the artifact commit and the file hash are recorded in
+  the manifest.
+\end{itemize}
+The checker \texttt{check\_f4\_vector.py} verifies the schema, the
+canonical hash, the provenance, the parameters, the geometry, the shift
+hash and the coverage, and recomputes the cells with the generator. The
+default checks a sample; \texttt{--full} re-executes all \(800\) cells.
+The delta audit re-executed all \(800\) cells with the full checker and
+evaluated \(\delta_{4}\) directly at all \(800\) cell centres; the v1
+audit used the default four-cell checker sample. Neither audit
+reimplemented the full-cell interval bound. This is one of the residual conditions stated in
+\cref{sec:provenance}.
+
+The shift certificate, the Taylor model, the polar bound and the
+propagation are detailed in \cref{app:vector}.
