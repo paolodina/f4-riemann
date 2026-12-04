@@ -18,7 +18,8 @@ lavoro e passati all'LLM esterno (GPT) per la revisione. Sono uno
 - `25`: export JSON dello shift e scan `0.22`–`0.26`.
 
 La numerazione `21` è assente: il risultato della cella `[0.2,0.21]` è
-confluito direttamente nel `22`.
+confluito direttamente nel `22`. I nuovi aggiornamenti vanno scritti qui
+con il numero successivo (`26_...`, `27_...`, ...).
 
 Alcuni checkpoint correggono esplicitamente i precedenti: il `10`
 corregge l'operatore del `09`, il `15` sostituisce il bound di Cauchy del
