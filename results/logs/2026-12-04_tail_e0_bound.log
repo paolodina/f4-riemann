@@ -1,0 +1,19 @@
+warning: `VIRTUAL_ENV=/tmp/fa/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+X=0.4472135955  Y=18.7948757811
+r  bound uniforme di |delta_0^(r)|/r! su [0.2,1]
+1  n=2: 1.7355446e-21   n>=3: 3.5664764e-61   tot: 1.7355446e-21
+2  n=2: 2.7308909e-19   n>=3: 1.4721807e-58   tot: 2.7308909e-19
+3  n=2:  3.01554e-17   n>=3: 4.2026818e-56   tot:  3.01554e-17
+4  n=2: 2.6565276e-15   n>=3: 9.4460251e-54   tot: 2.6565276e-15
+5  n=2: 2.0323934e-13   n>=3: 1.8231892e-51   tot: 2.0323934e-13
+6  n=2: 1.4732867e-11   n>=3: 3.3084864e-49   tot: 1.4732867e-11
+7  n=2: 1.2071226e-9   n>=3: 6.7947877e-47   tot: 1.2071226e-9
+8  n=2: 1.5321294e-6   n>=3: 2.2650563e-43   tot: 1.5321294e-6
+E_0 <= 1.532129399e-6
+E_4 <= 95 * E_0 = 0.0001455522929
+
+controllo operatore vs serie diretta (r=8, t=0.2):
+  D_t^8 f_2/8!      = 1.81422531034e-9
+  coefficiente serie = 1.8142253103392065e-09
+  differenza relativa = 1.30093e-18
+tempo: 0:05.12

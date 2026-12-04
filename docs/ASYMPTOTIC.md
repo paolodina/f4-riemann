@@ -306,7 +306,8 @@ Il rapporto \(\rho^{(r)}/s_1^{(r)}\) è quindi una funzione esplicita di
 \(y\), e il fattore \(e^{-(n^2-1)y}\le e^{-3y}\) per \(n\ge2\) dà il rate
 richiesto.
 
-**Stima del bound esplicito.** Per il punto 1, il termine dominante è \(n=2\):
+**Bound uniforme di \(E_0\) (2026-12-04).** Per il punto 1, il termine
+dominante è \(n=2\):
 \[
 f_2(y)=\frac{4(8y-3)}{2y-3}e^{-3y}.
 \]
@@ -322,9 +323,25 @@ dell'operatore contribuiscono meno dell'\(1\%\). Segue
 \[
 \frac{|\delta_0^{(8)}(Y)|}{8!}\le1.53\cdot10^{-6}.
 \]
-I termini \(n\ge3\) sono trascurabili a \(Y\) (il fattore
-\(e^{-8Y}\approx10^{-65}\) domina anche le derivate; una stima crude dà
-\(<10^{-30}\)). Per il punto 2, i
+Lo stesso bound vale per ogni \(y\ge Y\): per ogni \(n,j\) si ha
+\(T_n^jR_n=P_{n,j}/Q_{n,j}\) con
+\(\deg P_{n,j}-\deg Q_{n,j}=j\), e il maggiorante a \(Y\) dà
+\[
+\left|\frac{P_{n,j}}{Q_{n,j}}(y)\right|
+\le B_{n,j}\Bigl(\frac{y}{Y}\Bigr)^j.
+\]
+Poiché \(j/(n^2-1)\le8/8<Y\), la funzione
+\(y^je^{-(n^2-1)y}\) è decrescente su \(y\ge Y\), quindi il massimo è a
+\(Y\). Il bound è quindi uniforme: `scripts/tail_e0_bound.py` dà
+\[
+E_0\le1.53\cdot10^{-6}\qquad\text{su }[0.2,1],
+\]
+coda \(n\ge3\) inclusa (contributo \(2.3\cdot10^{-43}\) a \(r=8\)).
+Il controllo indipendente dell'operatore \(c_{r,j}\) contro la serie
+differenziata direttamente in \(t\), a \(t=0.2\), dà una differenza
+relativa \(1.3\cdot10^{-18}\).
+
+Per il punto 2, i
 coefficienti \(H_j^{(k)}=(1/M_k)^{(j)}/j!\) a \(t=0.2\) danno, agli ordini
 richiesti dai singoli stadi,
 \[
@@ -341,10 +358,10 @@ e
 \[
 E_4\lesssim 95\cdot1.53\cdot10^{-6}\approx1.5\cdot10^{-4}\ll1.
 \]
-Questa è una **stima** del bound esplicito: i coefficienti \(H_j\) vanno
-ancora maggiorati uniformemente su \([0.2,1]\), non solo a \(t=0.2\). Il
-margine rispetto a \(E_4<1\) è però di quasi quattro ordini di grandezza.
-La stima AD resta come controllo numerico indipendente, non come certificato.
+Questa parte è ancora una **stima**: i coefficienti \(H_j\) vanno
+maggiorati uniformemente su \([0.2,1]\), non solo a \(t=0.2\). Il margine
+rispetto a \(E_4<1\) è però di quasi quattro ordini di grandezza. La stima
+AD resta come controllo numerico indipendente, non come certificato.
 
 ## 4. Induzione
 
@@ -482,9 +499,9 @@ non solo certificata numericamente.
 1. **[fatto 2026-12-04]** Certificare `P_4>0` per `x≥√0.2` (736 coefficienti,
    minimo lower bound `4.135e19`).
 2. Chiudere la coda con la propagazione logaritmica:
-   - rendere uniforme il bound \(E_0\lesssim1.5\cdot10^{-6}\) su
-     \([0.2,1]\) (somma dei coefficienti di \(D_t^r f_n/r!\) per \(n\ge2\);
-     a \(Y\) il conto è fatto, manca la monotonia in \(y\));
+   - **[fatto 2026-12-04, numerico]** bound uniforme
+     \(E_0\le1.53\cdot10^{-6}\) su \([0.2,1]\), coda \(n\ge3\) inclusa;
+     manca la versione intervallare Arb;
    - rendere uniformi le costanti \(S_r\) della ricorrenza
      \(\delta_{k+1}=2\delta_k+\cdots\) (i valori a \(t=0.2\) danno
      \(E_4\lesssim1.5\cdot10^{-4}\));
