@@ -90,7 +90,9 @@ obiettivo.
 
 | File | Ruolo | Parametri principali | Stato |
 |---|---|---|---|
-| `scripts/certify_f4_full_interval.py` | certificazione su `[0,0.01]`: Taylor globale in 0, resto di Cauchy, bisezione adattiva | `dps=800`, `K=160`, `N_THETA=50`, `N_CAUCHY=100`, `RHO_IN=0.20`, `RHO_OUT=0.30` | **[V]** eseguito 2026-12-03; log in `results/logs/`; non salva le foglie |
+| `scripts/certify_f4_full_interval.py` | certificazione su `[0,0.01]`: Taylor globale in 0, resto di Cauchy, bisezione adattiva | `dps=800`, `K=160`, `N_THETA=50`, `N_CAUCHY=100`, `RHO_IN=0.20`, `RHO_OUT=0.30` | **[V]** eseguito 2026-12-03; log in `results/logs/` |
+| `scripts/certify_f4_near_zero_cover.py` | copia strumentata: esporta foglie, \(M_s\), \(M_4\), stadi e provenance | stessi parametri | **[V]** 2026-12-04; 8 foglie, \(M_4=1.5172e112\) |
+| `scripts/check_f4_near_zero_cover.py` | verifica schema/hash/provenienza, foglie contigue e \(M_s/M_4\) | `--tamper` | **[V]** 2026-12-04; copertura `[0,0.01]`, tamper ok |
 | `scripts/certify_f4_near_zero.py` | certificazione su `[0,0.0005]` | `dps=300`, `K=50`, `DELTA=5e-4`, `N_THETA=20` | **[V]** eseguito 2026-12-03; log in `results/logs/` |
 | `scripts/certify_m0_complex_bound.py` | `M0` su `|t|≤0.08` e propagazione `0.08→0.04` con `d=0.01` | `dps=120`, 50 termini | **[V]** eseguito 2026-12-03; `M4=4.45215307477032e117` |
 | `scripts/audit_direct_eval.py` | valutazione diretta di `f1..f4` e `W1..W5` in un punto `t` dalla serie theta | `dps=300`, `N_THETA=30`, `MAX_DERIV=8` | **[V]** nuovo 2026-12-03; controllo numerico, non certificato |
@@ -659,7 +661,9 @@ checker `check_f4_vector.py`. I vecchi `tail_cover_02_1.json`,
 - [x] provenienza dei due CSV da 9500 righe documentata.
 - [x] script eseguiti e output conservati (`results/logs/`).
 - [x] `M4` riprodotto e riconciliato.
-- [ ] derivazione di `M4` verificata formalmente.
+- [ ] derivazione di `M4` verificata formalmente: nota di derivazione in
+      `docs/M4_DERIVATION.md`; resta l'audit indipendente del codice e
+      dei lemmi analitici (evenezza/analyticità).
 - [x] bug `rlo/rhi` corretto in una copia e scan riprodotto
       (`scripts/scan_f4_positive_fixed.py`; 9500/9500, CSV identico).
 - [x] foglie adattive esportate in `f4_near_zero_cover.json` con

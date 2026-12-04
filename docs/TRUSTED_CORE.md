@@ -114,7 +114,9 @@ The detailed checklist is in `docs/AUDIT_CHALLENGE_F4.md`.
 
 The chain is complete as a set of reported computational certificates,
 with checkers that pass on the current artifacts. It is **not** yet a
-globally audited, publication-ready proof. In particular, the
-formalization of \(M_4\) and the export of the adaptive leaves in
-\([0,0.01]\) are real debts, not mere documentation. No implication
-from \(f_4>0\) to the Riemann Hypothesis is claimed.
+globally audited, publication-ready proof. The adaptive leaves of
+\([0,0.01]\) are now exported in `f4_near_zero_cover.json`; the
+\(M_4\) derivation is written in `docs/M4_DERIVATION.md`, but its
+analytic facts (evenness, singularity) and an independent
+reimplementation remain audit items. No implication from \(f_4>0\) to
+the Riemann Hypothesis is claimed.

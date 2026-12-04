@@ -145,6 +145,7 @@ matematica delle derivazioni resta da auditare.
 | `docs/STATUS.md` | stato consolidato al 2026-12-04, inventario, verifiche, priorità |
 | `docs/provenance/2026-12-03_chatgpt_qa.md` | risposte della sessione ChatGPT sulle questioni di provenienza |
 | `docs/MATHEMATICS.md` | definizioni, ricorrenza \(Q_k\), operatore \(L\), formule |
+| `docs/M4_DERIVATION.md` | derivazione del maggiorante \(M_4\) su `[0,0.01]` e mappa del codice |
 | `docs/ASYMPTOTIC.md` | derivazione asintotica storica per `t≥0.2`; stato attuale nei certificati |
 | `docs/checkpoints/` | aggiornamenti numerati passati all'LLM esterno, con indice |
 | `docs/COMPUTATIONAL_METHOD.md` | metodo di certificazione, parametri, maggioranti |

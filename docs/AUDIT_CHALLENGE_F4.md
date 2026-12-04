@@ -13,6 +13,9 @@ no new tag exists yet.
 **Trusted core:** `docs/TRUSTED_CORE.md` states what the checkers
 verify, what they merely re-execute, and what is assumed; the audit
 should use it to separate re-execution from independent verification.
+**M4 derivation:** `docs/M4_DERIVATION.md` writes out the bound used on
+\([0,0.01]\); the analytic facts (evenness, singularity) and an
+independent reimplementation remain audit items.
 **Purpose:** Independent mathematical and computational falsification attempt
 
 ---
