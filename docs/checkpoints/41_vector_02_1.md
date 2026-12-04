@@ -1,0 +1,95 @@
+# 41 — [0.2,1] certificato: Taylor model shiftato + propagazione vettoriale
+
+## Stato
+
+- \([0.2,1]\) chiuso con un certificato vettoriale su 800 celle;
+  massimo \(E_4=1.989201\cdot10^{-13}\) (cella \([0.2,0.201]\)).
+- Certificato `results/certificates/f4_vector_02_1.json`
+  (sha256 `c4e373f89b17ffd33a0726ad54415496ee7bdef495d97a88789894f247b69561`),
+  checker `scripts/check_f4_vector.py`.
+- \([0.01,0.2]\) compatto riparato (commit `0039832`).
+- Resta la dominanza \([1,\infty)\), poi documentazione, tag `v0.1.1`
+  e nuovo audit. `v0.1.0` resta congelato.
+
+## Perché la propagazione scalare non era riparabile
+
+Il punto \(c+iR_{\rm big}\) non è il sup. La norma certificata
+\(E_0=1.532\cdot10^{-6}\) è solo \(3.4\times\) sopra la norma stretta
+delle derivate di \(\delta_0\) (\(4.47\cdot10^{-7}\) su \([0.2,0.201]\)):
+la "coda relativa" \(2.6\cdot10^{-18}\) non era la quantità giusta.
+Anche con il sup corretto, la propagazione scalare perde troppa
+informazione: a \(t=0.2\) il \(\delta_4\) vero è \(\sim10^{-15}\)
+relativo, contro il bound scalare \(3\cdot10^{-2}\).
+
+Inoltre il disco grande \(R=0.19\) quasi tocca la diramazione \(t=0\):
+il sup di \(1/M_k\) su quel disco non è il valore puntuale, e i bound
+di Cauchy con il punto non sono validi.
+
+## Ingredienti del nuovo certificato
+
+1. **Numeratori shiftati.** A \(X_0=3/10\), \(Y_0=\pi e^{4X_0}\),
+   i numeratori \(N_1,\dots,N_4\) di
+   \(f_k(s_1)=e^{a_kx-b_ky}N_k/(d_kx^{m_k})\) hanno tutti i
+   coefficienti in \(u=x-X_0\), \(z=y-Y_0\) positivi.
+   Certificato `f_shift_all_030.json` (sha256
+   `9e9391191207d17d8c9b1009decb39d7a84146b8a15555d24f836e651206db5c`),
+   verificato in Arb. Per \(x\ge0.3\), \(N_k(x,y)\ge N_k(X_0,Y_0)>0\).
+
+2. **Disco piccolo \(\rho=0.002\).** Su ogni arco del bordo:
+   \(- \) \texttt{Re}\(N_k>0\) con aritmetica polare (modulo e argomento
+     intervallari);
+   \(- \) \(\operatorname{Re}N_k\) è armonica, quindi positiva anche
+     all'interno (principio del minimo): niente zeri e
+     \(|N_k|\ge\min_{\rm bordo}\operatorname{Re}N_k\);
+   \(- \) Taylor model di \(N_k\) (coefficienti puntuali fino a \(J=80\),
+     resto crudo su \(\rho_2=0.004\)) per il massimo di \(|N_k|\).
+
+3. **Bound \(M_k\).** Poiché \((a_{k+1},b_{k+1})=2(a_k,b_k)\), i fattori
+   esponenziali si cancellano:
+   \[
+   |1/M_k|=\frac{|P_k|^2}{|P_{k+1}|}
+   \le \frac{\max|N_k|^2}{\min|N_{k+1}|}
+   \frac{d_{k+1}x_{\max}^{m_{k+1}}}{d_k^2x_{\min}^{2m_k}}.
+   \]
+   A \(c=0.2\): \(M_0\le5.62\cdot10^{-3}\), \(M_1\le3.19\cdot10^{-3}\),
+   \(M_2\le2.03\cdot10^{-3}\), \(M_3\le1.63\cdot10^{-3}\)
+   (puntuali: \(5.25,2.62,1.31,0.654\cdot10^{-3}\)).
+
+4. **\(H_j\) uniformi.** \(H_j=(1/M_k)^{(j)}(c)/j!\) fino a \(J=80\),
+   resi uniformi sulla cella con
+   \[
+   H_j^{\sup}=\sum_{m=j}^{J}\binom mj|H_m|h^{m-j}
+   +\frac{M_k}{\rho^j}\frac{(J+1)^j}{j!}\frac{q^{J+1-j}}{1-q},
+   \quad q=h/\rho.
+   \]
+
+5. **\(e_0\) vettoriale.** Dalla serie theta intervallare \(n=2,\dots,40\)
+   di \(\delta_0=\rho/s_1\), più la coda \(n>40\) via \(T_r\) e Leibniz
+   su \(1/s_1\). Su \([0.2,0.201]\): massimo \(e_0(8)\approx4.47\cdot10^{-7}\).
+
+6. **Propagazione vettoriale.** Con
+   \(\delta_{k+1}=2\delta_k+\delta_k^2+
+   [(\delta_k')^2-(1+\delta_k)\delta_k'']h_k\),
+   \[
+   e_{k+1}(r)\le 2e_k(r)+\sum_{i=0}^r e_k(i)e_k(r-i)
+   +\sum_{i+j+k=r}(i+1)(j+1)e_k(i+1)e_k(j+1)H_k
+   \]
+   \[
+   +\sum_{j+k=r}(j+2)(j+1)e_k(j+2)H_k
+   +\sum_{i+j+k=r}e_k(i)(j+2)(j+1)e_k(j+2)H_k.
+   \]
+   Il vettore finale \(e_4(0)\) è il bound su \(|\delta_4|\).
+
+## Risultati
+
+- 800 celle \([0.2+0.001j,\,0.201+0.001j]\), \(j=0,\dots,799\).
+- Massimo \(E_4=1.989201\cdot10^{-13}\) nella prima cella.
+- Ultima cella \([0.999,1]\): \(E_4=1.362\cdot10^{-207}\).
+- \(E_4<1\) implica \(f_4(s)=f_4(s_1)(1+\delta_4)>0\), perché
+  \(f_4(s_1)>0\) per \(N_4>0\).
+
+## Cosa resta
+
+- Dominanza \([1,\infty)\): operatore completo \(D_t^r\), `yi` centrato,
+  \(C_r\) e \(K\).
+- Documentazione, nuovo tag `v0.1.1`, nuovo audit.

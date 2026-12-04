@@ -91,17 +91,23 @@ Il generatore `scripts/certify_f4_compact.py` (prima mancante) rigenera
 le 190 celle e scrive il JSON con semantica esplicita
 `lower = endpoint, rad = margine`.
 
-**[0.2,1]: ancora aperto.** Il bound certificato \(E_0=1.532\cdot10^{-6}\)
-è \(10^{12}\) sopra il valore stretto (\(\sim2.6\cdot10^{-18}\) a
-\(t=0.2\)). Con un \(E_0\) stretto la propagazione tollererebbe un
-maggiorante di \(|1/M_k|\) entro un fattore \(10^3\). Il nodo residuo è
-proprio quel maggiorante sul disco: il punto \(c+iR_{\rm big}\) non è
-il sup (fattore fino a 3.77), l'intervallo grezzo di \(G_k\) contiene 0,
-la somma assoluta di Taylor a \(R=0.05\) è stretta ma la coda non è
-certificata, e la reverse triangle inequality fallisce per \(P_3,P_4\).
-La dominanza diretta con \(T_r\) strette chiude da \(t\approx0.25\) in
-poi (rapporto \(0.174\) a \(t=0.25\)), ma non a \(t=0.2\).
-Dettagli e domande in `checkpoints/40_review_01_02_1.md`.
+**[0.2,1]: riparato (certificato vettoriale).** Il bound scalare era
+troppo pessimista e il punto \(M\) non era il sup: il disco grande
+quasi tocca la diramazione \(t=0\). La correzione usa i numeratori
+shiftati \(N_1,\dots,N_4\) a \(X_0=3/10\), tutti a coefficienti
+positivi (`f_shift_all_030.json`, sha256 `9e9391…`), un Taylor model
+di \(N_k\) e il bound polare armonico per \(M_k=\sup|1/M_k|\) sul
+disco \(\rho=0.002\) (niente zeri), i coefficienti
+\(H_j=(1/M_k)^{(j)}/j!\) fino a \(J=80\) uniformati sulla cella con la
+correzione binomiale e la coda di Cauchy, \(e_0\) vettoriale dalla
+serie theta intervallare, e la propagazione vettoriale per-derivata.
+Sono 800 celle su \([0.2,1]\); il massimo \(E_4\) è
+\(1.989201\cdot10^{-13}\) nella prima cella. Certificato
+`f4_vector_02_1.json` (sha256 `c4e373f8…b69561`); dettagli in
+`checkpoints/41_vector_02_1.md`.
 
-Nessuna correzione è ancora applicata a `certify_local.py`,
-`certify_m0_s6.py` e alla dominanza.
+I vecchi certificati `tail_cover_02_1.json` e gli script
+`certify_local.py`/`certify_m0_s6.py` sono **superati** e non fanno più
+parte della catena: \([0.2,1]\) è coperto dal certificato vettoriale.
+Resta da correggere la dominanza \([1,\infty)\) (operatore completo
+\(D_t^r\), `yi` centrato, \(C_r\) e \(K\)).

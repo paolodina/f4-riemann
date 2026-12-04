@@ -43,9 +43,9 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 | `[0, 0.0005]` | Taylor + Cauchy, `certify_f4_near_zero.py` | lower ≈ `3.901919e30` | riprodotto 2026-12-03; derivazioni da auditare |
 | `[0.0005, 0.01]` | scan Taylor–Cauchy, 9500 intervalli | tutti condizionatamente certificati, min lower ≈ `1.250493e28` | CSV verificato strutturalmente; dipende da `M4_BOUND`; non rieseguito |
 | `[0, 0.01]` | Taylor globale + Cauchy + suddivisione adattiva | 8 foglie certificate, min lower ≈ `9.890567e27` | riprodotto 2026-12-03; derivazioni da auditare |
-| `[0.01, 0.2]` | 190 celle dirette, Taylor + Cauchy + gradiente uniforme | minimo lower `5.042761e-46` | certificato; audit pendente |
-| `[0.2, 1]` | `P4` shiftato + propagazione logaritmica `E_k` | massimo `E_4≤2.99e-2` | certificato; audit pendente |
-| `[1, +∞)` | dominanza `|f4(s)-f4(s1)| < f4(s1)` | massimo `8.901235e-6`; coda `4.427e-748` | certificato; audit pendente |
+| `[0.01, 0.2]` | 190 celle, Taylor + Cauchy, \(M\) sul rettangolo, \(K=160\) | minimo lower `5.042783e-46` | certificato; audit pendente |
+| `[0.2, 1]` | Taylor model shiftato + propagazione vettoriale | massimo `E_4≤1.989e-13` | certificato; audit pendente |
+| `[1, +∞)` | dominanza `|f4(s)-f4(s1)| < f4(s1)` | massimo `8.901235e-6`; coda `4.427e-748` | **da rigenerare** (review 01: operatore completo, `yi`) |
 | `[0, +∞)` | unione dei certificati | \(f_4(s)>0\) | **computer-assisted; audit indipendente da svolgere** |
 
 ## Contesto teorico
