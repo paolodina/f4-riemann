@@ -1,6 +1,183 @@
 \section{Definitions and main theorem}
 \label{sec:definitions}
 
-% TODO (outline): Phi, s, L, f_k, homogeneity degree 16, exact theorem, notation
-% (see docs/paper/NOTATION.md).
+\subsection{The theta kernel and the Laguerre iterates}
 
+We use the notation of \cref{sec:intro}. The theta kernel is
+\begin{equation}
+\label{eq:Phi-def}
+\Phi(x)=\sum_{n=1}^{\infty}\pi n^{2}
+\left(2\pi n^{2}e^{4x}-3\right)e^{5x-\pi n^{2}e^{4x}},
+\end{equation}
+and \(s(t)=\Phi(\sqrt t)\) for \(t\ge0\). It is convenient to write
+\begin{equation}
+\label{eq:x-y-q}
+x=\sqrt t,\qquad y=\pi e^{4x},\qquad q_{n}=\pi n^{2}e^{4x}=n^{2}y,
+\end{equation}
+so that the \(n\)-th theta summand is
+\(\pi n^{2}(2q_{n}-3)e^{5x-q_{n}}\). The \(n=1\) term is
+\begin{equation}
+\label{eq:s1}
+s_{1}(t)=e^{5x-y}P_{1}(y),
+\qquad P_{1}(y)=\pi(2y-3),
+\end{equation}
+and we write \(\rho=s-s_{1}\).
+
+The Laguerre operator is
+\begin{equation}
+\label{eq:L-def}
+L[g]=(g')^{2}-gg'',
+\qquad
+f_{0}=s,\qquad f_{k+1}=L[f_{k}].
+\end{equation}
+Each \(f_{k}\) is a homogeneous polynomial of degree \(2^{k}\) in
+\(s,s',\dots\); in particular \(f_{4}\) has degree \(16\) in
+\(s,s',\dots,s^{(8)}\). The main claim is \cref{thm:main}:
+\(f_{4}(t)>0\) for every \(t\ge0\).
+
+\subsection{The polynomial model and the derivative operator}
+
+On the \(n=1\) term the derivative in \(t\) acts through the
+first-order operator
+\begin{equation}
+\label{eq:T}
+T[P](y)=2yP'(y)+\left(\frac52-2y\right)P(y),
+\end{equation}
+because \(s_{1}=e^{5x-y}P_{1}(y)\) and \(d/dt=(2y/x)\,d/dy\) after
+factoring \(e^{5x-y}\). We write
+\begin{equation}
+\label{eq:Pj}
+P_{j}=T^{j}P_{1},\qquad j\ge0.
+\end{equation}
+The exact derivative operator is
+\begin{equation}
+\label{eq:Dtr}
+D_{t}^{r}=\sum_{j=1}^{r}c_{r,j}(x)\,T^{j},
+\qquad
+c_{r,j}(x)=(-1)^{r-j}
+\frac{(2r-j-1)!}{(r-j)!(j-1)!\,4^{r-j}}\,
+x^{-(2r-j)}.
+\end{equation}
+Thus \(s_{1}^{(r)}=e^{5x-y}\widehat Q_{r}(y)\) with
+\begin{equation}
+\label{eq:Qhat}
+\widehat Q_{r}(y)=\sum_{j=1}^{r}c_{r,j}(x)\,P_{j}(y).
+\end{equation}
+The hat distinguishes \(\widehat Q_{r}\) from the theta polynomials
+\(\mathcal{Q}_{k}\) used for the Taylor coefficients of \(s\)
+(\cref{app:theta}). We never use \(T\) for the Laguerre operator \(L\);
+\(T\) acts on polynomials in \(y\), \(L\) on functions of \(t\).
+
+\subsection{Perturbation and the logarithmic recurrence}
+
+Let
+\begin{equation}
+\label{eq:G-delta}
+G_{k}=f_{k}(s_{1}),\qquad
+\delta_{k}=\frac{f_{k}(s)}{f_{k}(s_{1})}-1
+=\frac{f_{k}(s)-G_{k}}{G_{k}},
+\qquad
+\mu_{k}=-(\log G_{k})''.
+\end{equation}
+On the regions where \(G_{k}>0\) and \(\mu_{k}>0\), the logarithmic
+recurrence is
+\begin{equation}
+\label{eq:recurrence}
+\delta_{k+1}
+=
+2\delta_{k}+\delta_{k}^{2}
++
+\frac{(\delta_{k}')^{2}-(1+\delta_{k})\delta_{k}''}{\mu_{k}}.
+\end{equation}
+The vector region propagates \eqref{eq:recurrence} in the jet of
+derivatives; the dominance region controls \(\delta_{0}\) and then uses
+the product rule to bound \(\delta_{r}=\rho^{(r)}/s_{1}^{(r)}\).
+
+\subsection{The four regions}
+
+We split the half-line as
+\begin{equation}
+\label{eq:regions}
+[0,\infty)=I_{0}\cup I_{1}\cup I_{2}\cup I_{3},
+\qquad
+\begin{aligned}
+I_{0}&=[0,0.01],\\
+I_{1}&=[0.01,0.2],\\
+I_{2}&=[0.2,1],\\
+I_{3}&=[1,\infty).
+\end{aligned}
+\end{equation}
+The interfaces are \(0.01\), \(0.2\) and \(1\). In the dominance
+region we use
+\begin{equation}
+\label{eq:Y1}
+Y_{1}=\pi e^{4},\qquad T_{\mathrm{tail}}=1000,
+\end{equation}
+so that \(y=\pi e^{4x}\ge Y_{1}\) for \(x\ge1\), i.e.\ \(t\ge1\).
+
+The numerical parameters are:
+\begin{itemize}
+\item near-zero: \(R_{\mathrm{in}}=0.04\), \(R_{\mathrm{out}}=0.09\),
+  \(\rho_{x}=0.30\), \(\rho_{x,\mathrm{in}}=0.20\),
+  \(N_{\mathrm{Tay}}=160\), \(N_{\theta}=50\),
+  \(N_{\mathrm{Cauchy}}=100\);
+\item compact: \(h=5\cdot10^{-4}\), \(r_{c}=2\cdot10^{-3}\),
+  \(N_{\mathrm{Tay}}=160\), \(N_{\theta}=40\);
+\item vector: \(\varrho=0.002\), \(\varrho_{2}=0.004\), \(J=80\),
+  \(X_{0}=3/10\), \(Y_{0}=\pi e^{4X_{0}}\);
+\item dominance: \(109\) intervals on \([Y_{1},T_{\mathrm{tail}}]\),
+  tail \(y\ge T_{\mathrm{tail}}\).
+\end{itemize}
+The notation is summarized in \cref{tab:notation}; the mapping to the
+code names is in \cref{app:certificates}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+\(\Phi,s,L,f_{k}\) & theta kernel, \(s=\Phi(\sqrt t)\), Laguerre iterates \\
+\(x,y,q_{n},s_{1}\) & \(x=\sqrt t\), \(y=\pi e^{4x}\), \(q_{n}=n^{2}y\), \(n=1\) term \\
+\(T,P_{j},D_{t}^{r}\) & first-order operator, \(P_{j}=T^{j}P_{1}\), exact derivative \\
+\(\widehat Q_{r}\) & \(s_{1}^{(r)}=e^{5x-y}\widehat Q_{r}(y)\) \\
+\(G_{k},\delta_{k},\mu_{k}\) & \(G_{k}=f_{k}(s_{1})\), \(\delta_{k}=f_{k}(s)/G_{k}-1\), \(\mu_{k}=-(\log G_{k})''\) \\
+\(I_{0},\dots,I_{3}\) & the four regions \eqref{eq:regions} \\
+\(Y_{1},T_{\mathrm{tail}}\) & \(\pi e^{4}\), \(1000\) \\
+\(\mathcal{M}_{\Phi},\mathcal{M}_{4}\) & near-zero majorants (code \texttt{M\_s}, \texttt{M4}) \\
+\(\mathcal{C}_{0},\dots,\mathcal{C}_{3}\) & certificates for the four regions \\
+\bottomrule
+\end{tabular}
+\caption{Notation used in the paper.}
+\label{tab:notation}
+\end{table}
+
+\subsection{Certificates and provenance}
+
+Each region is supported by an Arb/acb certificate:
+\[
+\mathcal{C}_{0}=\texttt{f4\_near\_zero\_cover.json},\quad
+\mathcal{C}_{1}=\texttt{f4\_compact\_001\_02.json},\quad
+\mathcal{C}_{2}=\texttt{f4\_vector\_02\_1.json},
+\]
+and \(\mathcal{C}_{3}\) is the pair
+\texttt{dominance\_constants.json} and
+\texttt{dominance\_cover.json}. The shifted numerators used in
+\(\mathcal{C}_{2}\) and \(\mathcal{C}_{3}\) are certified in
+\texttt{f\_shift\_all\_030.json}.
+
+A certificate records:
+\begin{enumerate}
+\item the mathematical parameters and the region it covers;
+\item the Arb/acb data (cells, leaves, constants, products, tail);
+\item a canonical hash of its content;
+\item the code commit and the artifact commit that produced it;
+\item the log of the generating run.
+\end{enumerate}
+The manifest \texttt{MANIFEST.json} v1.1 collects the current
+certificates and the historical intermediate files. The trusted core
+and the checker taxonomy are described in \cref{app:trusted-core} and
+in the archived \texttt{TRUSTED\_CORE.md}; the precise numerical values
+and hashes are frozen at the audit target and listed in
+\cref{app:certificates}.

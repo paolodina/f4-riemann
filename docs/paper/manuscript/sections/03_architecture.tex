@@ -1,6 +1,98 @@
 \section{Proof architecture}
 \label{sec:architecture}
 
-% TODO (outline): four regions, common lemma schema, role of certificates, trusted core
-% in one page (see docs/TRUSTED_CORE.md).
+\subsection{The common schema}
 
+Every region is presented with the same five-step pattern:
+\begin{enumerate}
+\item a \emph{local lemma} with explicit constants;
+\item an \emph{explicit bound} that reduces positivity on the region to
+  a finite computation;
+\item a \emph{certificate} in Arb/acb that encloses the computation;
+\item a \emph{checker} that verifies the certificate, its provenance
+  and the assembly data;
+\item an \emph{assembly role}: the part of \([0,\infty)\) covered by the
+  region, and its interfaces with the neighboring regions.
+\end{enumerate}
+The four techniques are different, but the logical architecture is
+uniform. \Cref{tab:regions} summarizes the regions.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.14\linewidth}p{0.34\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+\toprule
+Region & Local lemma & Certificate & Assembly role \\
+\midrule
+\(I_{0}=[0,0.01]\) &
+\(\mathcal{M}_{4}\) + Taylor remainder + adaptive bisection &
+\texttt{f4\_near\_zero\_cover.json} &
+8 leaves covering \([0,0.01]\) \\
+\(I_{1}=[0.01,0.2]\) &
+compact Taylor--Cauchy + interval AD + theta tail &
+\texttt{f4\_compact\_001\_02.json} &
+190 cells covering \([0.01,0.2]\) \\
+\(I_{2}=[0.2,1]\) &
+shifted numerator + Taylor model + polar bound + vector propagation &
+\texttt{f4\_vector\_02\_1.json} &
+800 cells covering \([0.2,1]\) \\
+\(I_{3}=[1,\infty)\) &
+dominance, product rule, uniform tail &
+\texttt{dominance\_constants.json}, \texttt{dominance\_cover.json} &
+109 intervals on \([Y_{1},1000]\), tail \(y\ge1000\) \\
+\bottomrule
+\end{tabular}
+\caption{The four regions and their certificates.}
+\label{tab:regions}
+\end{table}
+
+\subsection{Why four methods}
+
+The four regions correspond to different numerical regimes, and we do
+not force a single certifier:
+\begin{itemize}
+\item near \(0\), the Taylor expansion at \(0\) is natural, but the
+  remainder requires a majorant on a complex disk; the singularity at
+  \(t=-\pi^{2}/64\) limits the radius;
+\item on \([0.01,0.2]\), local expansions on small cells and interval
+  automatic differentiation give tight lower bounds without a global
+  disk majorant;
+\item on \([0.2,1]\), the shifted numerator \(N_{k}\) is positive on the
+  whole region, so the logarithmic recurrence can be propagated in a
+  vector of derivatives;
+\item on \([1,\infty)\), the \(n=1\) theta term dominates; the tail is
+  controlled by the product rule and a uniform bound in \(y\).
+\end{itemize}
+Unifying the code or the methods at all costs would make the proof
+longer and less transparent. What we unify is the logical structure:
+each region is a local lemma plus a certificate plus a checker plus an
+assembly step. The paper presents four techniques as parts of one
+proof, not as four unrelated proofs.
+
+\subsection{What the certificates are, and what they are not}
+
+The certificates are Arb/acb enclosures, not formal proofs. The trusted
+computing base is Arb/acb and the generator formulas; the checkers
+verify data, provenance, coverage, directional margins and, where
+applicable, monotonicity. Most checkers re-execute the generator code;
+they do not independently prove the generator's majorants. The
+independent audit of the v1 target reimplemented the dominance
+constants, the \(M_{4}\) majorant and the adaptive leaves, and sampled
+the compact and vector regions; its conditions are stated in
+\cref{sec:outlook}. No proof assistant is used.
+
+\subsection{Assembly}
+
+The regions meet at \(0.01\), \(0.2\) and \(1\). The interfaces are
+exact endpoints of the certificates:
+\[
+I_{0}\cap I_{1}=\{0.01\},\qquad
+I_{1}\cap I_{2}=\{0.2\},\qquad
+I_{2}\cap I_{3}=\{1\}.
+\]
+The dominance region starts at \(t=1\), where \(x=1\) and
+\(y=Y_{1}=\pi e^{4}\). The finite cover on \([Y_{1},1000]\) and the tail
+on \([1000,\infty)\) meet at \(T_{\mathrm{tail}}=1000\). The union is
+\([0,\infty)\), with no gaps; the assembly is verified both by the
+individual checkers (coverage of leaves, cells and intervals) and by
+the independent audit (interfaces and global coverage).
