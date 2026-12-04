@@ -498,7 +498,11 @@ box `S_r(I)±T_r` con l'AD intervallare, e usa direttamente
 empirici. Contributo: \(<10^{-3399}\). Le 190 celle passano ancora
 (`fail=0`, minimo lower `5.042761e-46`). Il claim `[0,1]` è quindi
 chiuso nel modello di aritmetica intervallare adottato; la coda
-`t\ge1` resta aperta.
+`t\ge1` resta aperta. Misure preliminari della dominanza
+\(|f_4(s)-f_4(s_1)|<f_4(s_1)\): a \(x=1\), \(\varepsilon\le4.2e-218\) e
+\(A/f_4\le9.3e42\), prodotto \(\sim6e-174\); a \(x=1.5,2\) ancora
+meglio. Manca la formalizzazione dei bound uniformi su \(\varepsilon\) e
+\(A/f_4\).
 
 ---
 
