@@ -369,10 +369,10 @@ per concludere `f4(s)>0`.
   `|ρ^(r)|/|s1^(r)| ≤ 1e-15` per `r=0..8`; massimo `3.489e-18`.
 - Amplificazione misurata su `f4`: `|f4(s)−f4(s1)|/|f4(s1)| ≤ 7.93e-16` a
   `t=0.2`, `1.1e-35` a `0.36`, `1.4e-211` a `1`.
-- `scripts/perturbation_bound.py` (AD, ε=1e-15): primo ordine relativo
-  `≤9.15e-6` (massimo a `t=1`), secondo ordine `≤9.63e-14` sul grid
-  `t=0.2..1`.
-- Restano: coda theta `n>40`, bound intervallare uniforme del
+- `scripts/perturbation_bound.py` (AD, ε=1e-15, box intervallare che copre il
+  segmento `s1→s`): primo ordine relativo `≤9.51e-6` (massimo a `t=1`),
+  secondo ordine `≤1.00e-13` sul grid `t=0.2..1`.
+- Restano: coda theta `n>40`, copertura uniforme in `x` del
   gradiente/Hessiana su `[0.2,1]`, bound crude per `x≥1`.
 
 ---
@@ -429,8 +429,8 @@ per concludere `f4(s)>0`.
 - [x] certificato `P4>0` per `x≥√0.2` (736 coefficienti, Arb).
 - [x] coefficienti shiftati esportati con schema e hash (`results/certificates/`).
 - [x] bound intervallare dei rapporti della coda su `[0.2,1]` (`≤3.49e-18`).
-- [x] stima perturbativa AD su `f4` (primo ordine `≤9.15e-6`).
-- [ ] bound intervallare uniforme del gradiente su `[0.2,1]`.
+- [x] stima perturbativa AD su `f4`, box che copre il segmento (`≤9.51e-6`).
+- [ ] copertura uniforme in `x` del gradiente su `[0.2,1]`.
 - [ ] bound rigoroso della coda `n>40`.
 - [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.
@@ -469,5 +469,6 @@ per concludere `f4(s)>0`.
 - **2026-12-04** — bound intervallare dei rapporti della coda su `[0.2,1]`
   (553 intervalli, massimo `3.489e-18`); amplificazione misurata su `f4`
   (`≤7.93e-16` a `t=0.2`).
-- **2026-12-04** — stima perturbativa AD con `ε=1e-15`: primo ordine
-  `≤9.15e-6`, secondo ordine `≤9.63e-14` sul grid `t=0.2..1`.
+- **2026-12-04** — stima perturbativa AD con `ε=1e-15` su box intervallare
+  (segmento `s1→s`): primo ordine `≤9.51e-6`, secondo ordine `≤1.00e-13` sul
+  grid `t=0.2..1`.

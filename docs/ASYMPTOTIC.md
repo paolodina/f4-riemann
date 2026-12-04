@@ -218,15 +218,18 @@ a \(t=0.36\) si scende a \(1.1\cdot10^{-35}\), a \(t=1\) a
 \(1.4\cdot10^{-211}\). Il margine del certificato \(P_4\) è molto più grande.
 
 **Bound perturbativo (AD, 2026-12-04).** `scripts/perturbation_bound.py`
-calcola gradiente e Hessiana di \(f_4\) rispetto a \(s^{(0)},\dots,s^{(8)}\).
+calcola gradiente e Hessiana di \(f_4\) rispetto a \(s^{(0)},\dots,s^{(8)}\)
+su una **box intervallare** \(s_1^{(j)}(1\pm\varepsilon)\), che copre tutto il
+segmento \(s_1+\theta\rho\), \(\theta\in[0,1]\), non solo gli estremi.
 Con \(\varepsilon=10^{-15}\), sul grid \(t=0.2,0.25,\dots,1\):
-- errore relativo del primo ordine \(\le 9.15\cdot10^{-6}\) (massimo a
+- errore relativo del primo ordine \(\le 9.51\cdot10^{-6}\) (massimo a
   \(t=1\));
-- errore relativo del secondo ordine \(\le 9.63\cdot10^{-14}\).
+- errore relativo del secondo ordine \(\le 1.00\cdot10^{-13}\).
 
 Con un fattore di sicurezza 100 si resta sotto \(10^{-3}\), ben sotto il margine
-del certificato \(P_4\) (~7%). Restano la verifica intervallare uniforme del
-gradiente su \([0.2,1]\) e la coda theta \(n>40\).
+del certificato \(P_4\) (~7%). La box copre il segmento per ogni \(t\), ma il
+grid è ancora puntuale in \(t\): resta la copertura uniforme in \(x\) su
+\([0.2,1]\), oltre alla coda theta \(n>40\).
 
 ## 4. Induzione
 

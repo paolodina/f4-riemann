@@ -87,10 +87,13 @@ def evaluate(t):
     x = arb(t).sqrt()
     sd = s_derivs(x, 1, 1)          # derivate di s1
     n = len(sd)
+    # Box intervallare che copre il segmento s1 + theta*rho, theta in [0,1]:
+    # ogni derivata e' perturbata al piu' di EPS in valore relativo.
+    sd_box = [v * (arb(1) + arb(0, EPS)) for v in sd]
     J = [[arb(1) if i == j else arb(0) for j in range(n)] for i in range(n)]
     H = [[[arb(0)] * n for _ in range(n)] for _ in range(n)]
 
-    gd, Jg, Hg = sd, J, H
+    gd, Jg, Hg = sd_box, J, H
     for _ in range(4):
         gd, Jg, Hg = laguerre_ad(gd, Jg, Hg)
 
