@@ -128,6 +128,7 @@ matematica delle derivazioni resta da auditare.
 | `docs/provenance/2026-12-03_chatgpt_qa.md` | risposte della sessione ChatGPT sulle questioni di provenienza |
 | `docs/MATHEMATICS.md` | definizioni, ricorrenza \(Q_k\), operatore \(L\), formule |
 | `docs/ASYMPTOTIC.md` | bozza del lemma asintotico `f4>0` per `t≥0.2` |
+| `docs/checkpoints/` | aggiornamenti numerati passati all'LLM esterno, con indice |
 | `docs/COMPUTATIONAL_METHOD.md` | metodo di certificazione, parametri, maggioranti |
 | `docs/HANDOFF.md` | handoff dalla sessione ChatGPT; documento storico |
 | `docs/OPEN_ISSUES.md` | roadmap e criteri di completamento |
