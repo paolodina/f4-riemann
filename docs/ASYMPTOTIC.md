@@ -236,6 +236,116 @@ segmento per ogni \(t\), ma il grid è ancora puntuale in \(t\): restano la
 copertura uniforme in \(x\) su \([0.2,1]\), il resto di ordine \(\ge3\)
 dell'espansione AD e la coda theta \(n>40\).
 
+**Via di propagazione logaritmica (2026-12-04).** La stima AD non è una
+dimostrazione, ma suggerisce una via analitica più pulita. Sia
+\[
+g_k=f_k(s),\qquad G_k=f_k(s_1),\qquad \delta_k=\frac{g_k}{G_k}-1.
+\]
+Dall'identità, valida per \(G>0\) e \(g=G(1+\delta)\),
+\[
+L[G(1+\delta)]
+=(1+\delta)^2L[G]+G^2\bigl[(\delta')^2-(1+\delta)\delta''\bigr],
+\]
+e da \(L[G_k]=G_{k+1}\), \(G_k^2/G_{k+1}=1/M_k\) con
+\(M_k=-(\log G_k)''>0\), segue
+\[
+\delta_{k+1}=2\delta_k+\delta_k^2
++\frac{(\delta_k')^2-(1+\delta_k)\delta_k''}{M_k}.
+\]
+Ponendo
+\[
+E_k=\max_{0\le r\le 8-2k}\frac{|\delta_k^{(r)}|}{r!},
+\]
+la formula si propaga con costanti combinatorie esplicite. La ricorrenza è
+verificata coefficiente per coefficiente da
+`scripts/verify_tail_recurrence.py`, con \(M_k\) trattato come serie: a
+\(t=0.2\) la discrepanza relativa massima è \(<10^{-295}\). I valori misurati
+(`scripts/tail_propagation.py`, `dps=300`, `N_THETA=40`) sono:
+
+| \(t\) | \(E_0\) | \(E_1\) | \(E_2\) | \(E_3\) | \(E_4\) | \(M_0\) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.2 | \(1.81\cdot10^{-9}\) | \(5.35\cdot10^{-10}\) | \(4.20\cdot10^{-11}\) | \(6.44\cdot10^{-13}\) | \(7.93\cdot10^{-16}\) | 193.8 |
+| 0.3 | \(6.89\cdot10^{-21}\) | \(1.80\cdot10^{-21}\) | \(1.25\cdot10^{-22}\) | \(1.70\cdot10^{-24}\) | \(1.87\cdot10^{-27}\) | 218.5 |
+| 0.5 | \(3.47\cdot10^{-52}\) | \(7.01\cdot10^{-53}\) | \(3.75\cdot10^{-54}\) | \(3.98\cdot10^{-56}\) | \(3.45\cdot10^{-59}\) | 281.6 |
+| 1 | \(1.61\cdot10^{-203}\) | \(1.75\cdot10^{-204}\) | \(5.10\cdot10^{-206}\) | \(2.95\cdot10^{-208}\) | \(1.42\cdot10^{-211}\) | 516.9 |
+
+A \(t=0.2\), \(E_0\approx1.8\cdot10^{-9}\) e \(E_4\approx7.9\cdot10^{-16}\);
+per \(t\ge0.2\) le norme decrescono di oltre un fattore \(10\) ogni \(0.05\)
+in \(t\). Il margine rispetto a \(E_4<1\) è di circa quindici ordini di
+grandezza; anche il solo \(E_0\) ne dà nove.
+
+Restano due punti analitici:
+1. un bound uniforme \(E_0\le E_0^\ast\) su \([0.2,1]\), cioè derivate fino
+   all'ordine 8 di \(\delta_0=\rho/s_1\), con il rate \(e^{-3y}\) (più fine
+   del \(e^{-2y}\) del Lemma 3.1; segue dallo stesso conto termine a termine,
+   tenendo il fattore \(e^{-(n^2-1)y}\) anche dopo le derivazioni);
+2. le costanti esplicite della ricorrenza per \(E_1,\dots,E_4\). Per
+   controllare i coefficienti \(H_j=(1/M_k)^{(j)}/j!\) si può usare una norma
+   di Taylor pesata
+   \(\|\delta\|_R=\sum_r|\delta^{(r)}|R^r/r!\), oppure un bound di Cauchy
+   per \(1/M_k\) su un disco complesso; la scelta dipende dalle costanti.
+
+Per il punto 1 si scrive
+\[
+T_n[P]=2yP'+\Bigl(\frac52-2n^2y\Bigr)P,
+\]
+così \(L[P(y)e^{5x-n^2y}]=(T_nP)(y)e^{5x-n^2y}\). Attenzione però:
+\(d/dt=(1/x)L\) con \(L=2y\,d/dy\), e le derivate di \(1/x\) non sono
+trascurabili. L'operatore esatto è
+\[
+D_t^r=\sum_{j=1}^r c_{r,j}(x)L^j,\qquad
+c_{r+1,j}=\frac1x\bigl(Lc_{r,j}+c_{r,j-1}\bigr),\quad c_{1,1}=\frac1x,
+\]
+dove \(L=(1/2)d/dx\) sui coefficienti \(c_{r,j}\). Dunque
+\[
+s_1^{(r)}=\sum_j c_{r,j}(x)(T_1^jP_0)(y)e^{5x-y},
+\qquad
+\rho^{(r)}=\sum_{n\ge2}\sum_j c_{r,j}(x)(T_n^jP_{n,0})(y)e^{5x-n^2y}.
+\]
+Il rapporto \(\rho^{(r)}/s_1^{(r)}\) è quindi una funzione esplicita di
+\(y\), e il fattore \(e^{-(n^2-1)y}\le e^{-3y}\) per \(n\ge2\) dà il rate
+richiesto.
+
+**Stima del bound esplicito.** Per il punto 1, il termine dominante è \(n=2\):
+\[
+f_2(y)=\frac{4(8y-3)}{2y-3}e^{-3y}.
+\]
+Applicando l'operatore esatto \(D_t^8=\sum_{j=1}^8c_{8,j}(x)L^j\) e
+maggiorando ogni \(L^j f_2/8!\) con la somma dei valori assoluti a \(Y\),
+si ottiene
+\[
+\frac{|D_t^8 f_2(Y)|}{8!}
+\le 4.71\cdot10^{18}\,e^{-3Y}.
+\]
+Il termine \(j=8\) vale \(4.68\cdot10^{18}\), quindi le correzioni
+dell'operatore contribuiscono meno dell'\(1\%\). Segue
+\[
+\frac{|\delta_0^{(8)}(Y)|}{8!}\le1.53\cdot10^{-6}.
+\]
+I termini \(n\ge3\) sono trascurabili a \(Y\) (il fattore
+\(e^{-8Y}\approx10^{-65}\) domina anche le derivate; una stima crude dà
+\(<10^{-30}\)). Per il punto 2, i
+coefficienti \(H_j^{(k)}=(1/M_k)^{(j)}/j!\) a \(t=0.2\) danno, agli ordini
+richiesti dai singoli stadi,
+\[
+S_6^{(0)}\approx8.7,\quad S_4^{(1)}\approx0.19,\quad
+S_2^{(2)}\approx0.026,\quad S_0^{(3)}\approx0.0013,
+\qquad
+S_r^{(k)}=\sum_i(i+2)(i+1)|H_{r-i}^{(k)}|.
+\]
+L'amplificazione lineare è quindi
+\[
+(2+S_6^{(0)})(2+S_4^{(1)})(2+S_2^{(2)})(2+S_0^{(3)})\approx 95,
+\]
+e
+\[
+E_4\lesssim 95\cdot1.53\cdot10^{-6}\approx1.5\cdot10^{-4}\ll1.
+\]
+Questa è una **stima** del bound esplicito: i coefficienti \(H_j\) vanno
+ancora maggiorati uniformemente su \([0.2,1]\), non solo a \(t=0.2\). Il
+margine rispetto a \(E_4<1\) è però di quasi quattro ordini di grandezza.
+La stima AD resta come controllo numerico indipendente, non come certificato.
+
 ## 4. Induzione
 
 **Definizione 4.1.** Per `c>0` e `A,B,C>0`, sia `\mathcal C(c,A,B,C)` la
@@ -371,10 +481,16 @@ non solo certificata numericamente.
 
 1. **[fatto 2026-12-04]** Certificare `P_4>0` per `x≥√0.2` (736 coefficienti,
    minimo lower bound `4.135e19`).
-2. Chiudere la coda:
-   - maggiorare la coda theta \(n>40\) (trascurabile);
-   - bound intervallare uniforme del gradiente/Hessiana su \([0.2,1]\)
-     (misure AD: primo ordine \(\le 9.15\cdot10^{-6}\));
-   - bound crude per \(x\ge1\), con \(\varepsilon\) molto più piccolo.
+2. Chiudere la coda con la propagazione logaritmica:
+   - rendere uniforme il bound \(E_0\lesssim1.5\cdot10^{-6}\) su
+     \([0.2,1]\) (somma dei coefficienti di \(D_t^r f_n/r!\) per \(n\ge2\);
+     a \(Y\) il conto è fatto, manca la monotonia in \(y\));
+   - rendere uniformi le costanti \(S_r\) della ricorrenza
+     \(\delta_{k+1}=2\delta_k+\cdots\) (i valori a \(t=0.2\) danno
+     \(E_4\lesssim1.5\cdot10^{-4}\));
+   - maggiorare la coda theta \(n>40\) (trascurabile anche alle derivate
+     richieste).
+   La stima AD resta come controllo indipendente: primo ordine
+   \(\le9.51\cdot10^{-6}\), secondo ordine \(\le1.00\cdot10^{-13}\) sul grid.
 3. Se possibile, abbassare `T` a `0.15` con lo stesso metodo di shift.
 4. Collegare il lemma alla certificazione compatta `[0.01,0.2]`.

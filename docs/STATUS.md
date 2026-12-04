@@ -86,6 +86,8 @@ obiettivo.
 | `scripts/check_tail_ratios.py` | rapporti `|ρ^(r)|/|s1^(r)|` dalla serie theta | `dps=300`, `N_THETA=40` | **[V]** 2026-12-04; max `2.556e-18` a `t=0.2` |
 | `scripts/verify_tail_ratios.py` | bound intervallare dei rapporti su `[0.2,1]` | target `1e-15` | **[V]** 553 intervalli, max `3.489e-18` |
 | `scripts/perturbation_bound.py` | AD gradiente/Hessiana di `f4` su box; stima perturbativa | `EPS=1e-15` | **[V]** primo ordine `≤9.51e-6` |
+| `scripts/tail_propagation.py` | diagnostica di `δ_k=f_k(s)/f_k(s1)−1` e norme `E_k` | `dps=300`, `N_THETA=40`, `PREC=16` | **[V]** 2026-12-04; `E_0=1.81e-9`, `E_4=7.93e-16` a `t=0.2` |
+| `scripts/verify_tail_recurrence.py` | verifica coefficiente-per-coefficiente della ricorrenza per `δ_k`, con `M_k` come serie | `dps=300`, `N_THETA=40`, `PREC=20` | **[V]** 2026-12-04; discrepanza relativa `<1e-295` a `t=0.2` |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
 | `scripts/archive/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** archiviato |
@@ -386,8 +388,19 @@ per concludere `f4(s)>0`.
 - `scripts/perturbation_bound.py` (AD, ε=1e-15, box intervallare che copre il
   segmento `s1→s`): primo ordine relativo `≤9.51e-6` (massimo a `t=1`),
   secondo ordine `≤1.00e-13` sul grid `t=0.2..1`.
-- Restano: coda theta `n>40`, copertura uniforme in `x` del
-  gradiente/Hessiana su `[0.2,1]`, bound crude per `x≥1`.
+- `scripts/tail_propagation.py` (diagnostica, 2026-12-04): con
+  `δ_k=f_k(s)/f_k(s1)−1` e `E_k=max_{r≤8−2k}|δ_k^(r)|/r!`, a `t=0.2`
+  `E_0=1.81e-9`, `E_1=5.35e-10`, `E_2=4.20e-11`, `E_3=6.44e-13`,
+  `E_4=7.93e-16`; per `t≥0.2` le norme decrescono rapidamente.
+- `scripts/verify_tail_recurrence.py` confronta `δ_{k+1}` con il membro
+  destro della ricorrenza, con `M_k` come serie: a `t=0.2` la discrepanza
+  relativa massima è `<1e-295` (caso peggiore `k=0`, `r=0`).
+- Restano: bound uniforme `E_0≤E_0*` su `[0.2,1]` (lemma theta con rate
+  `e^{-3y}`), costanti esplicite della ricorrenza logaritmica, coda theta
+  `n>40`. La stima esplicita dà `E_0≲1.5e-6` (termine `n=2`, operatore
+  esatto `D_t^8`, somma dei coefficienti a `Y`) e `E_4≲1.5e-4`
+  (amplificazione `≈95`). La via AD non
+  è un certificato (resto di ordine ≥3, copertura uniforme in `x`).
 
 ---
 
@@ -414,9 +427,9 @@ per concludere `f4(s)>0`.
     la monotonia di `f4` per `t≥T` e raccordarla con la coda asintotica.
 11. Usare il paper di Sra come riferimento metodologico (stime polinomiali
     esatte per `t≥1` + aritmetica intervallare su `[0,1]`).
-12. Chiudere `docs/ASYMPTOTIC.md`: coda theta `n>40`, bound rigoroso su
-    `f4(s)−f4(s1)`, bound crude per `x≥1`; eventualmente abbassare `T` a
-    `0.15`.
+12. Chiudere `docs/ASYMPTOTIC.md` con la propagazione logaritmica: bound
+    uniforme `E_0≤E_0*` su `[0.2,1]`, costanti della ricorrenza
+    `δ_{k+1}=2δ_k+…`, coda theta `n>40`; eventualmente abbassare `T` a `0.15`.
 13. Aggiungere script/log per l'identità `(log W4)''=W3·W5/W4²` e per i bound
     `ε'`,`ε''` (review 00 §4.1–4.2).
 
@@ -446,7 +459,10 @@ per concludere `f4(s)>0`.
 - [x] coefficienti shiftati esportati con schema e hash (`results/certificates/`).
 - [x] bound intervallare dei rapporti della coda su `[0.2,1]` (`≤3.49e-18`).
 - [x] stima perturbativa AD su `f4`, box che copre il segmento (`≤9.51e-6`).
-- [ ] copertura uniforme in `x` del gradiente su `[0.2,1]`.
+- [x] diagnostica della propagazione logaritmica `δ_k` e norme `E_k`
+      (`E_0=1.81e-9`, `E_4=7.93e-16` a `t=0.2`).
+- [ ] bound uniforme `E_0≤E_0*` su `[0.2,1]`.
+- [ ] costanti uniformi della ricorrenza `δ_{k+1}`.
 - [ ] bound rigoroso della coda `n>40`.
 - [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.
@@ -492,6 +508,15 @@ per concludere `f4(s)>0`.
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
+- **2026-12-04** — correzione dell'operatore \(D_t^r=\sum_j c_{r,j}L^j\)
+  (le derivate di \(1/x\) contano): il bound per \(E_0\) passa da
+  \(1.4\cdot10^{-6}\) a \(1.53\cdot10^{-6}\), con correzioni \(<1\%\);
+  ricorrenza verificata coefficiente per coefficiente
+  (`verify_tail_recurrence.py`, discrepanza \(<10^{-295}\) a \(t=0.2\)).
+- **2026-12-04** — nuova via per la coda: propagazione logaritmica
+  `δ_{k+1}=2δ_k+δ_k²+[(δ_k')²−(1+δ_k)δ_k'']/M_k`; a `t=0.2` le norme
+  `E_k` scendono da `1.81e-9` (`E_0`) a `7.93e-16` (`E_4`). Restano il bound
+  uniforme di `E_0` e le costanti della ricorrenza.
 - **2026-12-04** — chiusura della review 00: separato il generatore SymPy
   `export_p4_shift.py` dal verificatore Arb `verify_p4_shift.py`; overlap
   portato a `1e-12`; assert sul disco di Taylor nello scan archiviato;

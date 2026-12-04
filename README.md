@@ -79,7 +79,8 @@ results/    CSV prodotti dagli scan
   `certify_m0_complex_bound.py`, `audit_direct_eval.py`,
   `export_p4_shift.py`, `verify_p4_shift.py`, `asymptotic_p4.py`,
   `check_tail_ratios.py`, `verify_tail_ratios.py`,
-  `perturbation_bound.py`.
+  `perturbation_bound.py`, `tail_propagation.py`,
+  `verify_tail_recurrence.py`.
 - `scripts/archive/`: prototipi storici (`scan_f4_positive.py`, `fa.py`,
   `f4_foo.py`, `f4_0.py`, `check_asymptotic_constants.py`), con README di
   provenienza; non fanno parte della catena attuale.
