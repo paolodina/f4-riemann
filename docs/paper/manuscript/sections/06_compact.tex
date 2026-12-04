@@ -1,6 +1,122 @@
 \section{The compact region}
 \label{sec:compact}
 
-% TODO (outline): local Taylor-Cauchy, interval automatic differentiation, theta-tail
-% propagation, 190 cells.
+\subsection{Strategy}
 
+On \(I_{1}=[0.01,0.2]\) we use a direct Taylor--Cauchy certificate on
+small cells, without a global disk majorant. The interval is divided
+into \(190\) cells of width \(2h=0.001\), with
+\(h=5\cdot10^{-4}\). On each cell \([t_{0}-h,t_{0}+h]\) we combine:
+\begin{enumerate}
+\item a Taylor expansion of \(f_{4}\) at \(t_{0}\), of degree
+  \(N_{\mathrm{Tay}}=160\), computed from the theta series truncated at
+  \(N_{\theta}=40\) terms;
+\item an interval Horner evaluation of the polynomial on
+  \(\delta\in[-h,h]\);
+\item a Cauchy remainder on a complex disk of radius
+  \(r_{c}=2\cdot10^{-3}>h\), with a majorant
+  \(M_{\mathrm{rect}}\) obtained from a rectangle containing the disk;
+\item a uniform bound for the theta tail \(n>N_{\theta}\), propagated to
+  \(f_{4}\) through the interval gradient of the fourth Laguerre
+  iterate.
+\end{enumerate}
+The resulting lower bound is positive on every cell. The minimum
+guaranteed lower bound is \(5.042783\ldots\cdot10^{-46}\).
+
+\subsection{The local bound}
+
+Fix a cell \(I=[t_{0}-h,t_{0}+h]\). Write \(s_{N}\) for the theta series
+truncated at \(N=N_{\theta}\), and \(\rho_{N}=s-s_{N}\). The Taylor
+coefficients of \(f_{4}(s_{N})\) at \(t_{0}\) are computed by formal
+series arithmetic: build the series of \(s_{N}\), apply
+\(L[g]=(g')^{2}-gg''\) four times, and retain the coefficients up to
+degree \(N_{\mathrm{Tay}}\). Let
+\begin{equation}
+\label{eq:compact-poly}
+P(\delta)=\sum_{k=0}^{N_{\mathrm{Tay}}}b_{k}(t_{0})\delta^{k},
+\qquad \delta=t-t_{0}.
+\end{equation}
+The interval Horner evaluation of \(P\) on \(\delta\in[-h,h]\) gives an
+enclosure of \(f_{4}(s_{N})\) on the cell.
+
+For the Taylor remainder, let \(M_{\mathrm{rect}}\) be an upper bound
+for \(|f_{4}(s_{N})|\) on the rectangle
+\([t_{0}-r_{c},t_{0}+r_{c}]\times[-r_{c},r_{c}]\) in the complex
+\(t\)-plane, which contains the disk \(|t-t_{0}|\le r_{c}\). Evaluating
+the series of \(f_{4}(s_{N})\) on that rectangle with acb arithmetic
+gives \(M_{\mathrm{rect}}\). Then, by Cauchy's estimates,
+\begin{equation}
+\label{eq:compact-remainder}
+\left|f_{4}(s_{N})(t)-P(t-t_{0})\right|
+\le
+M_{\mathrm{rect}}
+\frac{(h/r_{c})^{N_{\mathrm{Tay}}+1}}{1-h/r_{c}}.
+\end{equation}
+The factor \((h/r_{c})^{N_{\mathrm{Tay}}+1}=(1/4)^{161}\) makes the
+rectangle majorant harmless even when it is far from sharp.
+
+It remains to account for the theta tail. For \(r=0,\dots,8\), let
+\(T_{r}\) be a uniform bound for \(|\rho_{N}^{(r)}|\) on
+\([0.01,0.2]\), obtained from the theta recurrence and a geometric tail
+at \(N_{\theta}=40\) (\cref{app:theta}). On the cell we build an
+interval box for the truncated jet,
+\begin{equation}
+\label{eq:compact-box}
+s_{N}^{(r)}(I)\pm T_{r},
+\qquad r=0,\dots,8,
+\end{equation}
+and evaluate the interval gradient of \(f_{4}\) on that box by applying
+\(L\) four times with interval automatic differentiation. This gives
+\begin{equation}
+\label{eq:compact-tail}
+\left|f_{4}(s)(t)-f_{4}(s_{N})(t)\right|
+\le
+\sum_{r=0}^{8}
+\sup_{B_{I}}\left|\frac{\partial f_{4}}{\partial s^{(r)}}\right|T_{r},
+\qquad t\in I.
+\end{equation}
+The contribution is below \(10^{-3399}\) on the cells; it is not a
+source of slack.
+
+Combining \eqref{eq:compact-poly}--\eqref{eq:compact-tail}, the
+guaranteed lower bound on the cell is the lower endpoint of
+\begin{equation}
+\label{eq:compact-lower}
+P([-h,h])
+-
+M_{\mathrm{rect}}
+\frac{(h/r_{c})^{N_{\mathrm{Tay}}+1}}{1-h/r_{c}}
+-
+\sum_{r=0}^{8}
+\sup_{B_{I}}\left|\frac{\partial f_{4}}{\partial s^{(r)}}\right|T_{r}.
+\end{equation}
+All cells have a positive lower endpoint. The certificate stores the
+lower endpoint and an outward allowance; the guaranteed bound is the
+lower endpoint minus the allowance, and it is positive for all \(190\)
+cells.
+
+\subsection{Certificate and checker}
+
+The certificate is \texttt{f4\_compact\_001\_02.json}. It records:
+\begin{itemize}
+\item the parameters \(h\), \(r_{c}\), \(N_{\mathrm{Tay}}\),
+  \(N_{\theta}\), the region \([0.01,0.2]\), and the cell grid;
+\item for each of the \(190\) cells, the cell centre, the lower
+  endpoint and the outward allowance;
+\item the code commit and code hash, the canonical hash, and the
+  generating log; the artifact commit and the file hash are recorded in
+  the manifest.
+\end{itemize}
+The checker \texttt{check\_f4\_compact.py} verifies the schema, the
+canonical hash, the provenance, the parameters, the geometry and the
+coverage, and recomputes the cells with the generator. The default
+checks a sample; \texttt{--full} re-executes all \(190\) cells. The
+checker is a re-execution of the generator, not an independent
+reimplementation; the independent audits re-executed all \(190\) cells
+with the full checker and evaluated \(f_{4}\) directly at representative
+cell centres (all \(190\) in the delta audit), but did not reimplement
+the full-cell interval bound. This is one of the residual conditions
+stated in \cref{sec:provenance}.
+
+The full computational details, including the rectangle majorant and
+the theta-tail propagation, are in \cref{app:compact}.
