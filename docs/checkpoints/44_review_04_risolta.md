@@ -6,10 +6,11 @@ REVIEW_04 aveva individuato tre gap matematici nella dominanza
 \([1,\infty)\) e alcuni gap nel layer di verifica. I gap di verifica
 sono stati applicati nel commit `4b9aafc` (checker C1–C4, identità
 \(N_k\) a \(X_0\)). I gap matematici sono corretti nei commit
-`881823b` e `fc61fc2`; i certificati sono stati rigenerati nei commit
-`a0c32ff` (vettoriale) e `c04f001` (dominanza). La catena
-\([0,\infty)\) resta coperta; l'audit indipendente complessivo non è
-ancora stato fatto e `v0.1.1` non è taggato.
+`881823b` e `fc61fc2`; gli upper sono arrotondati verso l'alto in
+`fce5b6e`; i certificati sono stati rigenerati nei commit `a0c32ff`,
+`c04f001` e `97ddbaf`. La catena \([0,\infty)\) resta coperta;
+l'audit indipendente complessivo non è ancora stato fatto e `v0.1.1`
+non è taggato.
 
 ## 1. \(C_r\) e regola del prodotto
 
@@ -85,9 +86,9 @@ K\frac{2^{25}}{N_{4,00}}y^{144}(\log y)^{52}\,
 | `f4_compact_001_02.json` | `bc8280f6…` | `40c5dcd` | `971680b` |
 | `f4_vector_02_1.json` | `88df53c6…` | `881823b` | `a0c32ff` |
 | `dominance_constants.json` | `fb3f2cc9…` | `fc61fc2` | `c04f001` |
-| `dominance_cover.json` | `6d292d3b…` | `fc61fc2` | `c04f001` |
+| `dominance_cover.json` | `5ff0f1f0…` | `fce5b6e` | `97ddbaf` |
 
-`results/certificates/MANIFEST.json` (sha256 `14b6e78c…`) registra
+`results/certificates/MANIFEST.json` (sha256 `f638c8d3…`) registra
 per ogni artefatto schema, versione, sha256 canonico, sha256 del file,
 code commit e artifact commit. I `commit` interni ai certificati sono
 commit di codice, non commit degli artefatti.
@@ -102,7 +103,9 @@ Risultati numerici:
 
 - `check_dominance.py --tamper`: 109 intervalli ricalcolati, massimo
   prodotto e coda coerenti, provenienza di costanti e dominanza,
-  tamper test superati.
+  tamper test superati. `product_upper`, `tail_upper` e `max_product`
+  sono ora arrotondati verso l'alto; il cover registra il path dello
+  shift.
 - `check_f4_vector.py --full`: tutte le 800 celle ricontrollate,
   provenienza e shift verificati.
 - `build_manifest.py`: verifica che ogni certificato sia committato

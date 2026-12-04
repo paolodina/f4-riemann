@@ -37,10 +37,10 @@
    "version": "1.0"
   },
   {
-   "artifact_commit": "c04f001d831f292030b60bc7f35a82feb02a566f",
-   "canonical_sha256": "6d292d3b2e4f1277463c9cd5bf3b0fae8d1a2769c08cab96829d44075944cba3",
-   "code_commit": "fc61fc2769a75a91c894651325a895b6c8071e1e",
-   "file_sha256": "41717ab69c8d1aeea439aaf689950d55437d2da52a424aab1f9ec31715b5b00a",
+   "artifact_commit": "97ddbaff86754261f7c5914e3f8c48174ba9b42c",
+   "canonical_sha256": "5ff0f1f08d159079617e6071ad13e285a3d89f4a97bbfc5db4ee6605a6d73869",
+   "code_commit": "fce5b6eab87bc4870e577fc6c0d776462b623ed8",
+   "file_sha256": "2eba1275024e00c30c7b781a517dc905f653afb4bbea2ddd4e1dd88d8064b443",
    "path": "results/certificates/dominance_cover.json",
    "schema": "f4-dominance",
    "version": "1.0"
@@ -49,6 +49,6 @@
  "generated": "2026-12-04",
  "note": "artifact_commit e' il commit che contiene il file; code_commit e' il commit del codice che lo ha generato.",
  "schema": "f4-artifact-manifest",
- "sha256": "14b6e78cdb0f25a277e24feea37c4a9584b1b68d28df51eea66af269356b92a9",
+ "sha256": "f638c8d34be8ae3383f4a1563ba2e7fa09270936bcf3d53ea274f9162e64705d",
  "version": "1.0"
 }
