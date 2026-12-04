@@ -654,6 +654,8 @@ export_p4_shift_local.py
 verify_p4_shift_local.py
 certify_f4_local.py
 check_f4_compact.py
+certify_dominance_constants.py
+certify_dominance_t.py
 ```
 
 Lo scan storico e i prototipi sono in `scripts/archive/` (vedi il README della

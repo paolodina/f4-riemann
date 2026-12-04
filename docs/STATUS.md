@@ -99,6 +99,8 @@ obiettivo.
 | `scripts/export_p4_shift_local.py` | esporta lo shift locale in JSON (`p4-shift-local` v1.0) | `--x0 27/100` | **[V]** 2026-12-04; SHA-256 `5a2bb709…` |
 | `scripts/certify_f4_local.py` | certificato locale diretto `f4(s)>0`: Taylor + Cauchy | `h=5e-4`, `r=1e-3`, `K=20`, `N=40` | **[V]** 2026-12-04; 190 celle su `[0.01,0.2]`, minimo `5.04e-46` |
 | `scripts/check_f4_compact.py` | assemblatore della copertura `[0.01,0.2]` | JSON con 190 celle | **[V]** 2026-12-04; copertura senza lacune |
+| `scripts/certify_dominance_constants.py` | costanti certificate `b_r`, `C_r`, `K` per `t≥1` | SymPy + Arb, `dps=200` | **[V]** 2026-12-04; `C_8<1.6206e6`, `K≤1.313e68` |
+| `scripts/certify_dominance_t.py` | dominanza `|f4(s)-f4(s1)|<f4(s1)` per `t≥1` | 109 intervalli, `y≥1000` crude | **[V]** 2026-12-04; massimo `8.9e-6`, coda `4.4e-748` |
 | `scripts/verify_p4_shift_local.py` | verifica da JSON lo shift locale con soli Arb | `dps=200` | **[V]** 2026-12-04; 0 non positivi in 0,08 s |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
@@ -498,11 +500,30 @@ box `S_r(I)±T_r` con l'AD intervallare, e usa direttamente
 empirici. Contributo: \(<10^{-3399}\). Le 190 celle passano ancora
 (`fail=0`, minimo lower `5.042761e-46`). Il claim `[0,1]` è quindi
 chiuso nel modello di aritmetica intervallare adottato; la coda
-`t\ge1` resta aperta. Misure preliminari della dominanza
-\(|f_4(s)-f_4(s_1)|<f_4(s_1)\): a \(x=1\), \(\varepsilon\le4.2e-218\) e
-\(A/f_4\le9.3e42\), prodotto \(\sim6e-174\); a \(x=1.5,2\) ancora
-meglio. Manca la formalizzazione dei bound uniformi su \(\varepsilon\) e
-\(A/f_4\).
+`t\ge1` è certificata separatamente in §4.18.
+
+### 4.18 Coda `t≥1` certificata (2026-12-04)
+
+`scripts/certify_dominance_t.py` certifica
+\[
+|f_4(s)-f_4(s_1)|<f_4(s_1)\qquad(t\ge1).
+\]
+Per \(y=\pi e^{4x}\in[Y_1,1000]\), \(Y_1=\pi e^4\):
+- \(M_r\) racchiude \(|s_1^{(r)}|\) sull'intervallo;
+- \(A\) è la somma dei monomiali assoluti, calcolata con la ricorrenza
+  maggiorante di \(L\) (non valutando \(f_4\) sulla box);
+- \(f_4(s_1)\ge e^{80x-16y}\cdot1492/(2^{25}x^{52})\);
+- \(\varepsilon\le1.6206331708\cdot10^{6}e^{-3y}\);
+- \(16\varepsilon(1+\varepsilon)^{15}A/f_4(s_1)<1\).
+
+Risultati: 109 intervalli, prodotto massimo \(8.90\cdot10^{-6}<1\);
+coda \(y\ge1000\): \(4.43\cdot10^{-748}\). Segue \(f_4(s)>0\) per
+\(t\ge1\). Insieme a \([0,1]\), si ha
+\[
+f_4(s)(t)>0\qquad\forall t\ge0.
+\]
+Resta l'audit indipendente di codice e bound; non c'è alcuna implicazione
+nota verso RH.
 
 ---
 
@@ -563,8 +584,7 @@ meglio. Manca la formalizzazione dei bound uniformi su \(\varepsilon\) e
 - [x] stima perturbativa AD su `f4`, box che copre il segmento (`≤9.51e-6`).
 - [x] diagnostica della propagazione logaritmica `δ_k` e norme `E_k`
       (`E_0=1.81e-9`, `E_4=7.93e-16` a `t=0.2`).
-- [x] bound uniforme `E_0≤1.53e-6` su `[0.2,1]` (stima numerica, non
-      certificato Arb).
+- [x] bound uniforme `E_0≤1.53e-6` su `[0.2,1]`, certificato Arb.
 - [x] versione intervallare Arb del bound `E_0` (`certify_tail_e0.py`).
 - [x] costanti uniformi `S_r^(0)` per il passo `E_0→E_1` (Cauchy `acb`).
 - [x] catena locale `E_0→…→E_4` su `[0.5,1]` (`E_4≤1.74e-45`).
@@ -577,8 +597,10 @@ meglio. Manca la formalizzazione dei bound uniformi su \(\varepsilon\) e
       gradiente uniforme sulla cella (`T_r<1e-1000`, contributo
       `<1e-3399`, nessun fattore empirico).
 - [x] bound rigoroso della coda `n>40` per `E_0` (`n>7 <1e-485`).
-- [ ] lemma asintotico completo (coda `s−s_1`).
-- [ ] monotonia/asintotica per `t≥T` dimostrata.
+- [x] coda `t≥1` certificata per dominanza (109 intervalli, massimo
+      `8.90e-6`, coda `4.43e-748`).
+- [x] lemma asintotico completo: `f4(s)>0` su `[0,∞)`. 
+- [ ] audit indipendente di codice e bound.
 - [x] nessuna affermazione su RH senza teorema esplicito.
 
 ---
@@ -621,6 +643,8 @@ meglio. Manca la formalizzazione dei bound uniformi su \(\varepsilon\) e
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
+- **2026-12-04** — coda `t≥1` certificata per dominanza: 109 intervalli,
+  massimo `8.90e-6`, coda `4.43e-748`; quindi `f4(s)>0` per ogni `t≥0`.
 - **2026-12-04** — compatto `[0.01,0.2]` certificato con 190 celle
   dirette (Taylor + Cauchy), minimo lower `5.04e-46`; quindi
   `f4(s)>0` su `[0,1]`.
