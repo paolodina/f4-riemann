@@ -38,6 +38,14 @@ f_4(s)(t)>0\qquad\forall t\in[0,1].
 - `scripts/check_f4_compact.py`: copertura contigua e lower positivi;
 - log: `results/logs/2026-12-04_certify_f4_compact_001_02.log`.
 
+## Correzione (vedi checkpoint 29)
+
+Il termine di coda usato nel certificato locale è per ora un maggiorante
+del **valore** di \(s\), non delle derivate fino all'ordine 8 né della
+loro propagazione attraverso \(f_4\). Il claim \(f_4(s)>0\) su \([0,1]\)
+è quindi **condizionato** alla formalizzazione di questo passaggio; il
+conto preliminare dà \(T_r<10^{-3000}\), quindi il margine non cambierà.
+
 ## Cosa resta
 
 La coda \(t\ge1\). La funzione decade come \(e^{-16\pi e^{4\sqrt t}}\);

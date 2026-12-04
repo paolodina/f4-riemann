@@ -484,11 +484,16 @@ Minimo lower bound: `5.042761e-46` (cella `[0.199,0.2]`). Il JSON
 `check_f4_compact.py` verificano copertura e positività senza lacune.
 
 Insieme a `[0,0.01]` (certificato principale) e `[0.2,1]` (catena
-asintotica), segue
+asintotica), si otterrebbe
 \[
 f_4(s)(t)>0\qquad\forall t\in[0,1].
 \]
-Resta la coda `t\ge1` (bound crude per `x\ge1`).
+**Cautela:** il termine di coda usato in `certify_f4_local.py` è per ora
+un maggiorante del **valore** di `s`, non delle derivate fino all'ordine 8
+né della loro propagazione attraverso `f_4`. Il conto preliminare dà
+`T_r<10^{-3000}` per `r≤8`, quindi il margine non cambia, ma il claim
+`[0,1]` resta **condizionato** alla formalizzazione di questo passaggio.
+Resta inoltre la coda `t\ge1` (bound crude per `x\ge1`).
 
 ---
 
@@ -559,7 +564,8 @@ Resta la coda `t\ge1` (bound crude per `x\ge1`).
 - [x] copertura completa di `[0.2,1]` senza lacune.
 - [x] compatto `[0.01,0.2]`: 190 celle dirette, minimo lower `5.04e-46`.
 - [x] `f4(s)>0` su `[0,1]` (unione di `[0,0.01]`, `[0.01,0.2]`,
-      `[0.2,1]`).
+      `[0.2,1]`), **condizionato** alla propagazione della coda theta
+      alle derivate 8 e a `f4`.
 - [x] bound rigoroso della coda `n>40` per `E_0` (`n>7 <1e-485`).
 - [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.
