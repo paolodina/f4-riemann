@@ -43,7 +43,9 @@ e formalizzata in Lean 4 (L. Alpöge con Claude, 20 novembre 2026) e dichiarata
 verificata da Lean FRO/Mathlib; la comunità sta ancora discutendone portata e
 leggibilità e non esiste un'esposizione in prosa completa. Questo **non**
 cambia il lavoro locale: `f4>0` resta un problema indipendente e non è noto un
-ponte `f4>0 ⟹ RH`.
+ponte `f4>0 ⟹ RH`. Fonti esterne, non verificate nel repo:
+[Wikipedia](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis),
+[Lean community blog](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
 
 **Obiettivo strategico (chiarimento 2026-12-04).** L'obiettivo finale resta
 dimostrare RH (vera o falsa) con una dimostrazione il più possibile leggibile,
@@ -79,6 +81,10 @@ obiettivo.
 | `scripts/audit_direct_eval.py` | valutazione diretta di `f1..f4` e `W1..W5` in un punto `t` dalla serie theta | `dps=300`, `N_THETA=30`, `MAX_DERIV=8` | **[V]** nuovo 2026-12-03; controllo numerico, non certificato |
 | `scripts/archive/check_asymptotic_constants.py` | costanti di base del lemma asintotico a `T=0.2` (alternativa storica) | `dps=120` | **[V]** nuovo 2026-12-03; archiviato |
 | `scripts/verify_p4_shift.py` | certificato `P4>0` per `x≥√0.2` con shift positivo | `dps=220` | **[V]** 2026-12-04; 736 coefficienti, minimo `4.135e19` |
+| `scripts/asymptotic_p4.py` | calcolo simbolico di `f4(s1)` e tabella diagnostica | SymPy | **[V]** riproduce il log 2026-12-03 |
+| `scripts/check_tail_ratios.py` | rapporti `|ρ^(r)|/|s1^(r)|` dalla serie theta | `dps=300`, `N_THETA=40` | **[V]** 2026-12-04; max `3.489e-18` a `t=0.2` |
+| `scripts/verify_tail_ratios.py` | bound intervallare dei rapporti su `[0.2,1]` | target `1e-15` | **[V]** 553 intervalli, max `3.489e-18` |
+| `scripts/perturbation_bound.py` | AD gradiente/Hessiana di `f4` su box; stima perturbativa | `EPS=1e-15` | **[V]** primo ordine `≤9.51e-6` |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
 | `scripts/archive/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** archiviato |
@@ -91,7 +97,7 @@ obiettivo.
 | `results/f4_scan_verified_0005_001.csv` | 9500 | scan `[0.0005,0.01]`, tutte `CONDITIONALLY_CERTIFIED`, min lower `1.250493e28`; run con `M4 ≈ 4.45215e117` | **[V]** struttura; **[A]** `M4` |
 | `results/f4_taylor_cauchy_0005_001.csv` | 9500 | stesse colonne e statistiche, tranne `lower/upper/remainder`; run con `M4` implicito `≈ 1.51771e112` | **[V]** struttura; **[A]** `M4` |
 | `results/f4_scan.csv` | 1 | `[1e-6,1.0001e-6]`, `NOT_CERTIFIED`, lower ≈ `-3.0e120`, resto ≈ `3.0e120` | **[V]** tentativo fallito |
-| `results/f4_scan_0005_001.csv` | 1 | `[5e-4,5.01e-4]`, `NOT_CERTIFIED`, lower ≈ `-4.8e114`, resto ≈ `4.8e114` | **[V]** tentativo fallito |
+| `results/f4_scan_0005_001.csv` | 1 | `[5e-4,5.01e-4]`, `NOT_CERTIFIED`, lower ≈ `-4.8e68`, resto ≈ `4.8e68` | **[V]** tentativo fallito |
 
 I log delle valutazioni dirette sono in
 `results/logs/2026-12-03_audit_direct_eval_{grid,fine,magnitudes}.log`.
@@ -115,9 +121,9 @@ la verifica da file (0,6 s) è in
   2026-12-03 sono in `results/logs/`.
 - **[M]** certificato formale di `f4>0` oltre `[0,0.01]`; per ora c'è solo la
   valutazione numerica diretta (§4.13).
-- **[M]** `fa.py` e `src/fa/` citati da `HANDOFF`: non presenti nel worktree.
-  I sorgenti originali del vecchio pacchetto esistono in `/tmp/fa` (fuori dal
-  repo); non sono più richiesti dopo la decisione di progetto virtuale.
+- **[M]** il `fa.py` di primo livello e `src/fa/` citati da `HANDOFF` non sono
+  presenti; `scripts/archive/fa.py` è un prototipo diverso e resta in archivio.
+  I sorgenti originali del vecchio pacchetto esistono in `/tmp/fa`.
 
 ---
 
@@ -164,7 +170,7 @@ stretto (`M4` implicito `≈ 1.51771e112`).
 ### 4.2 CSV piccoli [V]
 
 Entrambi contengono una sola riga, `NOT_CERTIFIED`, con lower negativo e resto
-di ordine `1e114–1e120`: sono tentativi falliti, da conservare come provenienza,
+di ordine `1e68–1e120`: sono tentativi falliti, da conservare come provenienza,
 non come evidenza.
 
 ### 4.3 Copertura della certificazione adattiva [V: ispezione del codice]
@@ -209,14 +215,16 @@ lo scan.
 
 ### 4.6 Limite del maggiorante complesso [V]
 
-\[
-A(\rho)=e^{-4\rho}\cos(4\rho)>0
-\iff \rho<\pi/8\approx0.3927
-\iff |t|<\pi^2/64\approx0.1542.
-\]
+Il maggiorante \(M_\Phi(\rho)\) richiede \(4\rho<\pi/2\), cioè
+\(\rho<\pi/8\approx0.3927\) e \(|t|<\pi^2/64\approx0.1542\). Attenzione:
+\(A(\rho)=e^{-4\rho}\cos(4\rho)>0\) da solo **non** è equivalente a
+\(\rho<\pi/8\): \(A\) è positivo anche per \(3\pi/8<\rho<5\pi/8\), dove la
+disuguaglianza \(\Re(e^{4z})\ge e^{-4\rho}\cos(4\rho)\) fallisce. Il codice
+ora controlla esplicitamente \(4\rho<\pi/2\); i run attuali usano
+\(\rho\le0.3\), quindi sono nel range valido.
 
 Quindi la certificazione dichiarata su `[0.01,0.2]` non può usare un bound
-globale centrato in 0 con questo maggiorante: serve un argomento locale per
+globale centrato in 0 oltre \(t\approx0.1542\): serve un argomento locale per
 centro, oppure una valutazione intervallare diretta di `Φ^(k)` su intervalli in
 `x`. Il sorgente mancante deve chiarire quale metodo è stato usato.
 
@@ -237,7 +245,9 @@ sufficiente; le diagnostiche dettagliate restano da formalizzare.
 **progetto virtuale**. Rimossi `[build-system]` e `[project.scripts]`;
 `uv.lock` rigenerato (`source = { virtual = "." }`) e `.venv` riallineata con
 `uv sync`, che ha rimosso il pacchetto `fa` residuo. Gli script si eseguono con
-`.venv/bin/python` e dipendono solo da `python-flint`.
+`.venv/bin/python`; gli script principali dipendono da `python-flint`, mentre
+`verify_p4_shift.py`, `asymptotic_p4.py` e `perturbation_bound.py` richiedono
+anche SymPy (dipendenza di sviluppo).
 
 Nota: nella shell corrente `VIRTUAL_ENV` può puntare a `/tmp/fa/.venv`; uv lo
 ignora. Per eseguire gli script usare il percorso esplicito `.venv/bin/python`.
@@ -334,8 +344,9 @@ Sui punti campionati la funzione decresce poi in modo super-esponenziale;
 l'infimo su `[0,∞)` sembra `0`, non raggiunto.
 
 Controlli di coerenza con il paper: a `t=0.01` si ha `W5[s]<0` e
-`(log W4)''>0`; l'identità `(log W4)'' = W3·W5/W4²` è verificata entro
-`3.4e-283`. Quindi il fallimento del quinto ordine **non** contraddice
+`(log W4)''>0`; l'identità `(log W4)'' = W3·W5/W4²` è stata verificata
+numericamente in una sessione non salvata: il controllo va aggiunto a uno
+script e a un log. Quindi il fallimento del quinto ordine **non** contraddice
 `f4>0`: la sign-regularity si ferma a `f3`, mentre `f4` resta positivo. La
 positività di `f4` non è una conseguenza della gerarchia di sign-regularity del
 kernel; richiede un argomento diverso.
@@ -403,6 +414,8 @@ per concludere `f4(s)>0`.
 12. Chiudere `docs/ASYMPTOTIC.md`: coda theta `n>40`, bound rigoroso su
     `f4(s)−f4(s1)`, bound crude per `x≥1`; eventualmente abbassare `T` a
     `0.15`.
+13. Aggiungere script/log per l'identità `(log W4)''=W3·W5/W4²` e per i bound
+    `ε'`,`ε''` (review 00 §4.1–4.2).
 
 ---
 
@@ -472,3 +485,7 @@ per concludere `f4(s)>0`.
 - **2026-12-04** — stima perturbativa AD con `ε=1e-15` su box intervallare
   (segmento `s1→s`): primo ordine `≤9.51e-6`, secondo ordine `≤1.00e-13` sul
   grid `t=0.2..1`.
+- **2026-12-04** — correzioni dalla review 00: `Φ`/`s` non intere, striscia
+  `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
+  esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
+  inventari, fonti RH; overlap nella copertura del bound della coda.

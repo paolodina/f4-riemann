@@ -188,9 +188,9 @@ Esempi riportati:
 | Indice j | Rapporto tail/derivative |
 |---:|---:|
 | 80 | circa \(6.18\cdot10^{-2959}\) |
-| 100 | circa \(9.92\cdot10^{-2819}\) |
-| 110 | circa \(8.20\cdot10^{-2749}\) |
-| 120 | circa \(7.49\cdot10^{-2679}\) |
+| 100 | circa \(9.915317\cdot10^{-2818}\) |
+| 110 | circa \(8.202005\cdot10^{-2748}\) |
+| 120 | circa \(7.490165\cdot10^{-2678}\) |
 | 140 | circa \(1.01\cdot10^{-2537}\) |
 | 160 | circa \(4.75\cdot10^{-2399}\) |
 | 168 | circa \(1.94\cdot10^{-2343}\) |
@@ -265,12 +265,17 @@ Si definisce:
 A(\rho)=e^{-4\rho}\cos(4\rho).
 \]
 
-Quando \(A(\rho)>0\), il termine esponenziale soddisfa:
+Quando \(4\rho<\pi/2\) (in particolare \(A(\rho)>0\)), il termine
+esponenziale soddisfa:
 
 \[
 |e^{-\pi n^2e^{4z}}|
 \leq e^{-\pi n^2 A(\rho)}.
 \]
+
+Il codice controlla esplicitamente \(4\rho<\pi/2\): \(A(\rho)>0\) da solo non
+basta, perché \(A\) è positivo anche per \(3\pi/8<\rho<5\pi/8\), dove la
+disuguaglianza fallisce.
 
 Inoltre:
 
@@ -633,6 +638,9 @@ certify_m0_complex_bound.py
 audit_direct_eval.py
 verify_p4_shift.py
 asymptotic_p4.py
+check_tail_ratios.py
+verify_tail_ratios.py
+perturbation_bound.py
 ```
 
 Lo scan storico e i prototipi sono in `scripts/archive/` (vedi il README della

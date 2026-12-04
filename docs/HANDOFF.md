@@ -35,7 +35,9 @@ Si definisce:
 s(t)=\Phi(\sqrt t).
 \]
 
-Il kernel \(\Phi\) è pari e intero; di conseguenza \(s(t)\) ammette uno sviluppo in serie di Taylor:
+Il kernel \(\Phi\) è pari e analitico nella striscia \(|Im x|<\pi/8\)
+(non intero: la serie ha una frontiera naturale); di conseguenza \(s(t)\)
+ammette uno sviluppo in serie di Taylor con raggio \(\pi^2/64\):
 
 \[
 s(t)=\sum_{j=0}^{\infty}a_jt^j.

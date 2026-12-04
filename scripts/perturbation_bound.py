@@ -10,8 +10,9 @@ Il bound del primo ordine è
 e quello del secondo ordine
     1/2 sum_jk |d2f4/ds^(j)ds^(k)| eps^2 |s1^(j)||s1^(k)|.
 
-È uno strumento diagnostico: il valore di eps deve venire da un certificato
-(scripts/verify_tail_ratios.py usa eps=1e-12 su [0.2,1]).
+È uno strumento diagnostico: il valore di EPS deve venire da un certificato
+(scripts/verify_tail_ratios.py usa TARGET=1e-15 su [0.2,1]). La valutazione
+usa una box intervallare, quindi copre il segmento s1 + theta*rho.
 """
 
 import sys

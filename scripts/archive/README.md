@@ -18,4 +18,7 @@ Note:
   (sha256); i CSV prodotti sono in `results/`.
 - `scan_f4_positive.py` scrive `f4_scan_verified_0005_001.csv` nella directory
   corrente: non eseguirlo da `results/` senza backup.
+- `scan_f4_positive.py` usa `M4_BOUND` valido per `|z|≤0.04`; i centri sono
+  `≤0.01` e `R_TAYLOR=0.02`, quindi il disco locale è contenuto in
+  `|z|≤0.03<0.04`. Il codice non lo verifica; va aggiunto un assert se riusato.
 - Per nuovi certificati usare gli script in `scripts/`, non questi.

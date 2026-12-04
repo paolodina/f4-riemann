@@ -160,6 +160,11 @@ def cauchy_bound_s(rho):
     if not A.lower() > 0:
         raise ArithmeticError(f"A non positivo: {A}")
 
+    if not (4 * rho < pi / 2):
+        raise ArithmeticError(
+            f"serve 4*rho < pi/2 per il maggiorante complesso: rho={rho}"
+        )
+
     total = arb(0)
 
     for n in range(1, N_CAUCHY + 1):

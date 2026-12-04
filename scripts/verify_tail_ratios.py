@@ -20,6 +20,7 @@ N_THETA = 40
 X_MAX = 1.0
 TARGET = arb("1e-15")
 INITIAL_STEP = arb("0.001")
+OVERLAP = arb("1e-20")
 MIN_RADIUS = arb("1e-7")
 
 Q = [[-3, 2]]
@@ -106,7 +107,8 @@ def main():
     stack = []
     x = X
     while x < X_MAX:
-        x2 = x + INITIAL_STEP
+        # sovrapposizione per chiudere i gap di arrotondamento tra gli estremi
+        x2 = x + INITIAL_STEP + OVERLAP
         if x2 > X_MAX:
             x2 = X_MAX
         stack.append((x, x2))

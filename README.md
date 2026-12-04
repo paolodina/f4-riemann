@@ -28,7 +28,10 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 > **Nota (2026-12-04).** Una dimostrazione di RH è stata annunciata e
 > formalizzata in Lean (Alpöge/Claude, 20 novembre 2026); la comunità ne sta
 > ancora discutendo portata e leggibilità. Il progetto su \(f_4\) resta
-> indipendente: non è noto un ponte \(f_4>0\Longrightarrow RH\).
+> indipendente: non è noto un ponte \(f_4>0\Longrightarrow RH\). Fonti esterne,
+> non verificate nel repo:
+> [Wikipedia](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis),
+> [Lean community blog](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
 
 ## Stato in breve
 
@@ -74,7 +77,8 @@ results/    CSV prodotti dagli scan
   `OPEN_ISSUES.md`, `PROOF_STRUCTURE.md`.
 - `scripts/`: `certify_f4_full_interval.py`, `certify_f4_near_zero.py`,
   `certify_m0_complex_bound.py`, `audit_direct_eval.py`,
-  `verify_p4_shift.py`, `asymptotic_p4.py`.
+  `verify_p4_shift.py`, `asymptotic_p4.py`, `check_tail_ratios.py`,
+  `verify_tail_ratios.py`, `perturbation_bound.py`.
 - `scripts/archive/`: prototipi storici (`scan_f4_positive.py`, `fa.py`,
   `f4_foo.py`, `f4_0.py`, `check_asymptotic_constants.py`), con README di
   provenienza; non fanno parte della catena attuale.
@@ -84,9 +88,10 @@ results/    CSV prodotti dagli scan
 
 ## Esecuzione
 
-Il progetto è **virtuale**: `uv sync` installa solo le dipendenze
-(`python-flint`), non un pacchetto locale. L'ambiente `.venv` è già pronto
-(Python 3.14, `python-flint` 0.9.0).
+Il progetto è **virtuale**: `uv sync` installa le dipendenze
+(`python-flint`; `sympy` è nel gruppo `dev`, richiesto dagli script P4/AD), non
+un pacchetto locale. L'ambiente `.venv` è già pronto (Python 3.14,
+`python-flint` 0.9.0, `sympy` 1.14.0).
 
 ```bash
 uv sync  # opzionale: riallinea .venv a uv.lock

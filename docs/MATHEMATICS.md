@@ -44,7 +44,10 @@ La funzione soddisfa:
 \Phi(-x)=\Phi(x).
 \]
 
-Inoltre è una funzione intera.
+Inoltre è analitica nella striscia \(|Im x|<\pi/8\) (e nelle strisce traslate
+di \(\pi/4\)); la serie è lacunare in \(q=e^{-\pi e^{4x}}\) e la frontiera
+della striscia è una frontiera naturale (teorema di Fabry). **Non** è una
+funzione intera.
 
 Di conseguenza ammette uno sviluppo di Taylor:
 
@@ -60,7 +63,8 @@ Introducendo:
 s(t)=\Phi(\sqrt t),
 \]
 
-si ottiene una funzione intera in \(t\):
+si ottiene una funzione analitica in \(t\) nel disco \(|t|<\pi^2/64\)
+(la singolarità più vicina è \(t=-\pi^2/64\)); **non** è intera in \(t\).
 
 \[
 s(t)=\sum_{j=0}^{\infty}a_jt^j,
@@ -73,6 +77,10 @@ con coefficienti:
 a_j=\frac{\Phi^{(2j)}(0)}{(2j)!}
 }
 \]
+
+I certificati usano raggi massimi \(0.09\) (main), \(0.04\) (near-zero) e
+\(0.03\) (scan), tutti sotto \(\pi^2/64\approx0.1542\): la correzione non ne
+altera la validità.
 
 Questa rappresentazione è fondamentale per la strategia computazionale adottata.
 

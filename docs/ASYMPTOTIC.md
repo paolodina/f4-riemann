@@ -180,7 +180,9 @@ maggiorata da
 e per `x≥X` si ha `16e^{-3y}<1`. Le derivate si stimano termine a termine:
 ogni derivazione introduce un fattore maggiorato da `4n^2y` (per `n` fissato),
 e per `x≥X`, `y≥18`, il fattore `y^2e^{-3y}` è molto minore di `e^{-2y}`.
-La verifica quantitativa è nel log citato in testa. ∎
+La verifica numerica dei rapporti \(|\rho^{(r)}|/|s_1^{(r)}|\) è in
+`results/logs/2026-12-04_tail_ratios.log`; i bound espliciti su
+\(\varepsilon'\) e \(\varepsilon''\) vanno ancora formalizzati. ∎
 
 **Rapporti misurati (2026-12-04).** `scripts/check_tail_ratios.py` misura
 \(|\rho^{(r)}|/|s_1^{(r)}|\), \(\rho=s-s_1\), a \(t=0.2\):
@@ -215,7 +217,8 @@ al contributo su \(f_4\).
 |f_4(s)-f_4(s_1)|/|f_4(s_1)|\le 7.93\cdot10^{-16};
 \]
 a \(t=0.36\) si scende a \(1.1\cdot10^{-35}\), a \(t=1\) a
-\(1.4\cdot10^{-211}\). Il margine del certificato \(P_4\) è molto più grande.
+\(1.4\cdot10^{-211}\). Il certificato \(P_4\) dà positività; il margine
+rispetto alla perturbazione va ancora quantificato esplicitamente.
 
 **Bound perturbativo (AD, 2026-12-04).** `scripts/perturbation_bound.py`
 calcola gradiente e Hessiana di \(f_4\) rispetto a \(s^{(0)},\dots,s^{(8)}\)
@@ -226,10 +229,10 @@ Con \(\varepsilon=10^{-15}\), sul grid \(t=0.2,0.25,\dots,1\):
   \(t=1\));
 - errore relativo del secondo ordine \(\le 1.00\cdot10^{-13}\).
 
-Con un fattore di sicurezza 100 si resta sotto \(10^{-3}\), ben sotto il margine
-del certificato \(P_4\) (~7%). La box copre il segmento per ogni \(t\), ma il
-grid è ancora puntuale in \(t\): resta la copertura uniforme in \(x\) su
-\([0.2,1]\), oltre alla coda theta \(n>40\).
+Con un fattore di sicurezza 100 si resta sotto \(10^{-3}\). La box copre il
+segmento per ogni \(t\), ma il grid è ancora puntuale in \(t\): restano la
+copertura uniforme in \(x\) su \([0.2,1]\), il resto di ordine \(\ge3\)
+dell'espansione AD e la coda theta \(n>40\).
 
 ## 4. Induzione
 
