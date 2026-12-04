@@ -643,6 +643,7 @@ perturbation_bound.py
 tail_propagation.py
 verify_tail_recurrence.py
 tail_e0_bound.py
+certify_tail_e0.py
 verify_operator_coefficients.py
 ```
 

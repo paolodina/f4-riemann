@@ -90,6 +90,7 @@ obiettivo.
 | `scripts/verify_tail_recurrence.py` | verifica coefficiente-per-coefficiente della ricorrenza per `δ_k`, con `M_k` come serie | `dps=300`, `N_THETA=40`, `PREC=20` | **[V]** 2026-12-04; discrepanza relativa `<1e-295` a `t=0.2` |
 | `scripts/tail_e0_bound.py` | bound uniforme di `E_0` su `[0.2,1]` con operatore esatto e coda theta | SymPy + mpmath, `dps=80` | **[V]** 2026-12-04; `E_0≤1.53e-6`; controllo operatore/serie `1.3e-18` |
 | `scripts/verify_operator_coefficients.py` | verifica simbolica esatta della forma chiusa di `c_{r,j}` | SymPy, `r≤8` | **[V]** 2026-12-04; forma chiusa e ricorrenza verificate |
+| `scripts/certify_tail_e0.py` | certificato Arb del bound uniforme `E_0` su `[0.2,1]`, con assert di grado e `b>0` | `dps=250`, `N_MAX=7` | **[V]** 2026-12-04; `E_0≤1.532e-6`, coda `n>7 <1e-300` |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
 | `scripts/archive/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** archiviato |
@@ -402,10 +403,14 @@ per concludere `f4(s)>0`.
   Usa l'operatore esatto `D_t^8=Σ c_{8,j}L^j`; per ogni `n,j`,
   `T_n^jR_n=P/Q` con `deg P−deg Q=j`, e `j/(n²−1)<Y` dà la monotonia in
   `y`. Controllo operatore vs serie diretta: differenza relativa `1.3e-18`.
-- Restano: costanti **uniformi** della ricorrenza logaritmica (`S_r`),
-  coda theta `n>40` (trascurabile) e versione intervallare Arb del bound
-  `E_0`. La stima dà `E_4≲1.5e-4` (amplificazione `≈95`). La via AD non
-  è un certificato (resto di ordine ≥3, copertura uniforme in `x`).
+- `scripts/certify_tail_e0.py` (Arb, `dps=250`): certifica
+  `E_0≤1.532129398e-6` su `[0.2,1]`, intervallo di ampiezza `2.9e-256`,
+  coda `n>7 <1e-300`. Verifica grado relativo `j`, `b_{n,j}>0` e
+  costruzione algebrica del maggiorante.
+- Restano: costanti **uniformi** della ricorrenza logaritmica (`S_r`) e
+  propagazione intervallare fino a `E_4<1`. La stima dà `E_4≲1.5e-4`
+  (amplificazione `≈95`). La via AD non è un certificato (resto di ordine
+  ≥3, copertura uniforme in `x`).
 
 ---
 
@@ -468,8 +473,9 @@ per concludere `f4(s)>0`.
       (`E_0=1.81e-9`, `E_4=7.93e-16` a `t=0.2`).
 - [x] bound uniforme `E_0≤1.53e-6` su `[0.2,1]` (stima numerica, non
       certificato Arb).
+- [x] versione intervallare Arb del bound `E_0` (`certify_tail_e0.py`).
 - [ ] costanti uniformi della ricorrenza `δ_{k+1}`.
-- [ ] bound rigoroso della coda `n>40`.
+- [x] bound rigoroso della coda `n>40` per `E_0` (`n>7 <1e-300`).
 - [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.
 - [x] nessuna affermazione su RH senza teorema esplicito.
@@ -514,6 +520,9 @@ per concludere `f4(s)>0`.
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
+- **2026-12-04** — certificato Arb del bound uniforme `E_0`:
+  `E_0≤1.532129398e-6` su `[0.2,1]`, coda `n>7 <1e-300`; assert di grado,
+  `b>0` e costruzione algebrica del maggiorante (`certify_tail_e0.py`).
 - **2026-12-04** — forma chiusa dei coefficienti dell'operatore
   \(c_{r,j}=(-1)^{r-j}\frac{(2r-j-1)!}{(r-j)!(j-1)!}4^{-(r-j)}
   x^{-(2r-j)}\), verificata simbolicamente per `r≤8`; dimostrazione

@@ -350,14 +350,20 @@ verificato dalla somma dei coefficienti a \(Y\). Il maggiorante a \(Y\) dà
 \]
 Poiché \(j/(n^2-1)\le8/3<Y\) (il massimo è \(n=2\), \(j=8\)), la funzione
 \(y^je^{-(n^2-1)y}\) è decrescente su \(y\ge Y\), quindi il massimo è a
-\(Y\). Il bound è quindi uniforme: `scripts/tail_e0_bound.py` dà
+\(Y\). Il bound è quindi uniforme. La versione intervallare
+`scripts/certify_tail_e0.py` (Arb, `dps=250`) certifica
 \[
-E_0\le1.53\cdot10^{-6}\qquad\text{su }[0.2,1],
+E_0\le1.532129398\ldots\cdot10^{-6}\qquad\text{su }[0.2,1],
 \]
-coda \(n\ge3\) inclusa (contributo \(2.3\cdot10^{-43}\) a \(r=8\)).
-Il controllo indipendente dell'operatore \(c_{r,j}\) contro la serie
-differenziata direttamente in \(t\), a \(t=0.2\), dà una differenza
-relativa \(1.3\cdot10^{-18}\).
+con intervallo di ampiezza \(2.9\cdot10^{-256}\); la coda \(n>7\) è
+maggiorata da un bound crude \(<10^{-300}\). I tre assert sono verificati
+termine per termine: grado relativo \(j\), \(b_{n,j}>0\), costruzione
+algebrica del maggiorante. La stima precedente
+(`scripts/tail_e0_bound.py`, SymPy + mpmath) dà lo stesso valore; il
+contributo \(n\ge3\) a \(r=8\) è \(2.3\cdot10^{-43}\). Il controllo
+indipendente dell'operatore \(c_{r,j}\) contro la serie differenziata
+direttamente in \(t\), a \(t=0.2\), dà una differenza relativa
+\(1.3\cdot10^{-18}\).
 
 Per il punto 2, i
 coefficienti \(H_j^{(k)}=(1/M_k)^{(j)}/j!\) a \(t=0.2\) danno, agli ordini
@@ -517,9 +523,9 @@ non solo certificata numericamente.
 1. **[fatto 2026-12-04]** Certificare `P_4>0` per `x≥√0.2` (736 coefficienti,
    minimo lower bound `4.135e19`).
 2. Chiudere la coda con la propagazione logaritmica:
-   - **[fatto 2026-12-04, numerico]** bound uniforme
-     \(E_0\le1.53\cdot10^{-6}\) su \([0.2,1]\), coda \(n\ge3\) inclusa;
-     manca la versione intervallare Arb;
+   - **[fatto 2026-12-04]** bound uniforme
+     \(E_0\le1.532\cdot10^{-6}\) su \([0.2,1]\), certificato Arb
+     (`certify_tail_e0.py`), coda \(n>7\) inclusa;
    - rendere uniformi le costanti \(S_r\) della ricorrenza
      \(\delta_{k+1}=2\delta_k+\cdots\) (i valori a \(t=0.2\) danno
      \(E_4\lesssim1.5\cdot10^{-4}\));
