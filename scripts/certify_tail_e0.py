@@ -126,16 +126,19 @@ def verify_expansion():
 
 
 def verify_monotonicity():
-    """d/Y - 2q/(2Y-3) - lambda < 0 e d/Y - lambda < 0 per n>=8."""
+    """d/Y - 2q/(2Y-3) - lambda < 0 e d/Y - lambda < 0 per n>=8.
+
+    d e' il grado effettivo in y di L0^j y^m; per m=0 il termine
+    a_{j,0}(y)=(-2 lambda y)^j ha grado j, non 0.
+    """
     for n in range(N_MAX + 1, 21):
         lam = n**2 - 1
         for j in range(1, R_MAX + 1):
             for m in range(0, j + 1):
-                if m == 0:
-                    d, q = 0, 1
-                else:
-                    d = sp.Poly(sp.expand(L0_COEFF[j][m]), y).degree()
-                    q = m + 1
+                d = sp.Poly(
+                    sp.expand(L0_COEFF[j][m]), y
+                ).degree()
+                q = m + 1
                 lhs = arb(d) / Y - arb(2 * q) / (2 * Y - 3) - arb(lam)
                 lhs2 = arb(d) / Y - arb(lam)
                 if not (lhs.upper() < 0 and lhs2.upper() < 0):

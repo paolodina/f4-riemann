@@ -108,9 +108,11 @@ tail; it returns \(M_s\).
 Since \(R_{\mathrm{OUT}}=0.09<\pi^2/64\), \(s\) is analytic on
 \(|t|\le R_{\mathrm{OUT}}\), and \(|s(t)|\le M_s\) there: for any such
 \(t\) choose \(x\) with \(x^2=t\) and \(|x|\le0.30\); evenness of
-\(\Phi\) makes the bound independent of the branch. Cauchy's estimates
-on the annulus \(R_{\mathrm{IN}}<|t|\le R_{\mathrm{OUT}}\) give, for
-\(|t|\le R_{\mathrm{IN}}\),
+\(\Phi\) makes the bound independent of the branch. For
+\(|t|\le R_{\mathrm{IN}}\), the circle of radius
+\(R_{\mathrm{OUT}}-R_{\mathrm{IN}}=0.05\) centered at \(t\) lies in
+\(|z|\le R_{\mathrm{OUT}}\); Cauchy's integral formula on that circle
+gives, for \(|t|\le R_{\mathrm{IN}}\),
 
 \[
 |s^{(r)}(t)|\le

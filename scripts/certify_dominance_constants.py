@@ -205,6 +205,7 @@ def C_values():
     E.X = arb(1)
     E.Y = Y1
     verify_global_tail_ratio()
+    E.verify_monotonicity()
     values = []
     C0 = arb(0)
     lam0 = arb(1) - arb(3) / (2 * Y1)
