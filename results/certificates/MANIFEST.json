@@ -1,0 +1,54 @@
+{
+ "artifacts": [
+  {
+   "artifact_commit": "971680bd6a3170bbc1ee9fa83c9e94b0e697712b",
+   "canonical_sha256": "104197550be2165375a768e146640ac0f5d6d4f8e2018d6327431a3e2702e40b",
+   "code_commit": "40c5dcd3a3975277fab77a976088bc0064c463bc",
+   "file_sha256": "1bca1e1cabec750d5cc05c718275fc8bb405c63d60b50078b7a83fd33c6c7ca1",
+   "path": "results/certificates/f_shift_all_030.json",
+   "schema": "f-shift-all",
+   "version": "1.1"
+  },
+  {
+   "artifact_commit": "971680bd6a3170bbc1ee9fa83c9e94b0e697712b",
+   "canonical_sha256": "bc8280f6684a2f2fede1632a20a3001723122a4f14122df8707311f06e8200aa",
+   "code_commit": "40c5dcd3a3975277fab77a976088bc0064c463bc",
+   "file_sha256": "5b9b6f661f81080dcbc57dd6457f49c5d7781e469051e29c9fd038f5e13cef64",
+   "path": "results/certificates/f4_compact_001_02.json",
+   "schema": "f4-compact-cover",
+   "version": "1.1"
+  },
+  {
+   "artifact_commit": "a0c32ffec1146bdd4adc08f064b9f109e791261a",
+   "canonical_sha256": "88df53c6891232c86760b24feca2d7417be7fa2cd28519f1119fb095565c8ca4",
+   "code_commit": "881823b28a79f652f8c08c0178b142f8c6d2338b",
+   "file_sha256": "11405a25576dd2c08ac05db8679e78cb08a99e78d3b0bb0a4927647fc1cc2bcc",
+   "path": "results/certificates/f4_vector_02_1.json",
+   "schema": "f4-vector-cover",
+   "version": "1.2"
+  },
+  {
+   "artifact_commit": "c04f001d831f292030b60bc7f35a82feb02a566f",
+   "canonical_sha256": "fb3f2cc9a1f8fb7d1de99f3c9a73a4e6f4bdc5d08127d12a0989cc9b015ec9ae",
+   "code_commit": "fc61fc2769a75a91c894651325a895b6c8071e1e",
+   "file_sha256": "1d39db633e342a8ef2cfa8ee8d881407d09021ef45304828cc18e9acb1c87bfb",
+   "path": "results/certificates/dominance_constants.json",
+   "schema": "f4-dominance-constants",
+   "version": "1.0"
+  },
+  {
+   "artifact_commit": "c04f001d831f292030b60bc7f35a82feb02a566f",
+   "canonical_sha256": "6d292d3b2e4f1277463c9cd5bf3b0fae8d1a2769c08cab96829d44075944cba3",
+   "code_commit": "fc61fc2769a75a91c894651325a895b6c8071e1e",
+   "file_sha256": "41717ab69c8d1aeea439aaf689950d55437d2da52a424aab1f9ec31715b5b00a",
+   "path": "results/certificates/dominance_cover.json",
+   "schema": "f4-dominance",
+   "version": "1.0"
+  }
+ ],
+ "generated": "2026-12-04",
+ "note": "artifact_commit e' il commit che contiene il file; code_commit e' il commit del codice che lo ha generato.",
+ "schema": "f4-artifact-manifest",
+ "sha256": "14b6e78cdb0f25a277e24feea37c4a9584b1b68d28df51eea66af269356b92a9",
+ "version": "1.0"
+}

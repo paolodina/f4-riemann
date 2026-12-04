@@ -45,7 +45,7 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 | `[0, 0.01]` | Taylor globale + Cauchy + suddivisione adattiva | 8 foglie certificate, min lower ≈ `9.890567e27` | riprodotto 2026-12-03; derivazioni da auditare |
 | `[0.01, 0.2]` | 190 celle, Taylor + Cauchy, \(M\) sul rettangolo, \(K=160\) | minimo lower `5.042783e-46` | certificato; audit pendente |
 | `[0.2, 1]` | Taylor model shiftato + propagazione vettoriale | massimo `E_4≤1.989e-13` | certificato; audit pendente |
-| `[1, +∞)` | dominanza con `D_t^r` completo, `yi` centrato, `N4` shiftato | massimo prodotto `2.523935e-67`; coda `2.493698e-779` | certificato; audit pendente |
+| `[1, +∞)` | dominanza con `D_t^r` completo, `yi` centrato, `N4` shiftato | massimo prodotto `2.523935e-67`; coda `4.956578e-775` | certificato; audit pendente |
 | `[0, +∞)` | unione dei certificati | \(f_4(s)>0\) | **computer-assisted; audit indipendente da svolgere** |
 
 ## Contesto teorico
@@ -94,7 +94,8 @@ results/    CSV prodotti dagli scan
   `certify_f4_local.py`, `certify_f4_compact.py`, `check_f4_compact.py`,
   `export_shift_all.py`, `verify_shift_all.py`,
   `certify_vector_cover.py`, `check_f4_vector.py`, `provenance.py`,
-  `certify_dominance_constants.py`, `certify_dominance_t.py`.
+  `certify_dominance_constants.py`, `certify_dominance_t.py`,
+  `check_dominance.py`.
   `certify_local.py`, `certify_m0_s6.py` e `check_tail_cover.py` sono
   storici: \([0.2,1]\) è coperto da `certify_vector_cover.py`.
 - `scripts/archive/`: prototipi storici (`scan_f4_positive.py`, `fa.py`,
@@ -136,7 +137,7 @@ matematica delle derivazioni resta da auditare.
 
 | File | Contenuto |
 |---|---|
-| `docs/STATUS.md` | stato consolidato al 2026-12-03, inventario, verifiche, priorità |
+| `docs/STATUS.md` | stato consolidato al 2026-12-04, inventario, verifiche, priorità |
 | `docs/provenance/2026-12-03_chatgpt_qa.md` | risposte della sessione ChatGPT sulle questioni di provenienza |
 | `docs/MATHEMATICS.md` | definizioni, ricorrenza \(Q_k\), operatore \(L\), formule |
 | `docs/ASYMPTOTIC.md` | bozza del lemma asintotico `f4>0` per `t≥0.2` |
@@ -152,6 +153,6 @@ matematica delle derivazioni resta da auditare.
    analitica.
 2. Un certificato è "condizionato" finché dipende da un maggiorante non
    verificato (es. `M4_BOUND`).
-3. Nessun risultato computazionale è una dimostrazione globale: manca la coda
-   \(t\to+\infty\).
+3. La catena di certificati copre \([0,+\infty)\), ma resta un risultato
+   computer-assisted: l'audit indipendente è pendente.
 4. Nessuna affermazione su RH senza un teorema esplicito e verificato.

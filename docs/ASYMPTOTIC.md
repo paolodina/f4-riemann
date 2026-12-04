@@ -16,9 +16,12 @@
 > con il certificato vettoriale (`f4_vector_02_1.json`, massimo
 > `E4=1.9892e-13`), `[1,∞)` con la dominanza a operatore completo
 > (`dominance_cover.json`, massimo prodotto `2.5239e-67`, coda
-> `2.4937e-779`), `[0.01,0.2]` con il compatto (`f4_compact_001_02.json`,
-> minimo lower `5.0427829e-46`). Vedi README, `STATUS.md` §4.18–4.19 e
-> checkpoint 43. Le sezioni 4–5 restano come via alternativa storica.
+> `4.9566e-775`), `[0.01,0.2]` con il compatto (`f4_compact_001_02.json`,
+> minimo lower `5.0427829e-46`). Dopo REVIEW_04 la dominanza include la
+> regola del prodotto per \(C_r\), il coefficiente \(S\)-pesato
+> \(U_S\) e il fattore \((1+\varepsilon)^{15}\) nella coda. Vedi README,
+> `STATUS.md` §4.18–4.19 e checkpoint 44. Le sezioni 4–5 restano come
+> via alternativa storica.
 
 ## 0. Aggiornamento 2026-12-03: via diretta con `P4`
 

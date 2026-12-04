@@ -1,5 +1,13 @@
 # 43 — Dominanza [1,∞) fatta: la coda è chiusa
 
+> **Nota (2026-12-04, dopo REVIEW_04).** Questo checkpoint fotografa lo
+> stato *prima* della correzione dei gap matematici \(C_r\)/\(K\)/coda.
+> I valori \(K=2.00137\cdot10^{64}\), coda \(2.4937\cdot10^{-779}\) e
+> gli hash `df55688c…`/`f28d95d8…` sono superati: lo stato corrente
+> (regola del prodotto, \(U_S\) \(S\)-pesato, fattore
+> \((1+\varepsilon)^{15}\)) è nel checkpoint 44 e nei certificati
+> rigenerati.
+
 ## Stato
 
 La dominanza è stata rigenerata con l'operatore completo \(D_t^r\) e

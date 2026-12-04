@@ -91,7 +91,7 @@ di Cauchy con il punto non sono validi.
    Il codice chiama `M` il bound di \(1/M_k\); i valori del certificato
    sulla prima cella \([0.2,0.201]\) (centro \(0.2005\)) sono
    \[
-   M_0\le5.61974\cdot10^{-3},\quad M_1\le3.60231\cdot10^{-3},\quad
+   M_0\le5.61974\cdot10^{-3},\quad M_1\le3.60232\cdot10^{-3},\quad
    M_2\le3.02297\cdot10^{-3},\quad M_3\le4.27711\cdot10^{-3}.
    \]
    A \(c=0.2\) i bound rigorosi sono

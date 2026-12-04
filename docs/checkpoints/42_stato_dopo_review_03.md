@@ -48,7 +48,7 @@ La soluzione:
    \(\rho_2=0.004\)) per il massimo; bound polare su
    \(\operatorname{Re}N_{k+1}\) sul bordo, che per armonicità vale
    su tutto il disco (niente zeri). Sulla prima cella:
-   \(M_0\le5.61974\cdot10^{-3}\), \(M_1\le3.60231\cdot10^{-3}\),
+   \(M_0\le5.61974\cdot10^{-3}\), \(M_1\le3.60232\cdot10^{-3}\),
    \(M_2\le3.02297\cdot10^{-3}\), \(M_3\le4.27711\cdot10^{-3}\).
 
 3. **\(H_j=(1/M_k)^{(j)}/j!\)** fino a \(J=80\), uniformati sulla

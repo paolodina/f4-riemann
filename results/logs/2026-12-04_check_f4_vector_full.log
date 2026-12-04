@@ -1,0 +1,8 @@
+celle: 800
+copertura: [0.2000, 1.0000] senza lacune
+massimo E4 (upper): 1.989e-13 in [0.2000,0.2010]
+provenienza: commit 881823b28a79  code e87ed61b48ab
+shift: 104197550be2
+ricontrollo: tutte le celle
+ESITO: E4 < 1 CERTIFICATO SU [0.2,1]
+

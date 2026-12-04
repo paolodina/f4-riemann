@@ -19,7 +19,14 @@ lavoro e passati all'LLM esterno (GPT) per la revisione. Sono uno
 
 La numerazione `21` è assente: il risultato della cella `[0.2,0.21]` è
 confluito direttamente nel `22`. I nuovi aggiornamenti vanno scritti qui
-con il numero successivo (`26_...`, `27_...`, ...).
+con il numero successivo (`45_...`, `46_...`, ...).
+
+I checkpoint `26`–`43` coprono la certificazione di `[0.2,1]`
+(vettoriale), il compatto `[0.01,0.2]`, la dominanza `[1,∞)` e le
+review 01–04. Il `44` chiude REVIEW_04: regola del prodotto per
+\(C_r\), coefficiente \(U_S\) \(S\)-pesato, fattore
+\((1+\varepsilon)^{15}\), certificati rigenerati e manifest degli
+artefatti.
 
 Alcuni checkpoint correggono esplicitamente i precedenti: il `10`
 corregge l'operatore del `09`, il `15` sostituisce il bound di Cauchy del

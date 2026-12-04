@@ -3,7 +3,7 @@
 **Project:** Riemann / Jacobi theta kernel  
 **Target claim:** \(f_4(t)>0\) for every \(t\geq 0\)  
 **Status:** Computer-assisted proof, Arb/acb  
-**Reference checkpoint:** 38 — `docs/checkpoints/38_dominanza_fatta.md`  
+**Reference checkpoint:** 44 — `docs/checkpoints/44_review_04_risolta.md`  
 **Purpose:** Independent mathematical and computational falsification attempt
 
 ---
@@ -76,7 +76,7 @@ The interval is covered by several certified regions:
 
 - \([0,0.01]\): adaptive interval/Taylor certification.
 - \([0.01,0.2]\): 190 cells, Taylor expansion and interval automatic differentiation.
-- \([0.2,1]\): shifted-polynomial positivity certificate and logarithmic interval propagation.
+- \([0.2,1]\): shifted-numerator positivity, Taylor model of \(N_k\), polar bound on \(\operatorname{Re}N_k\), vector propagation of the logarithmic recurrence.
 
 For the local theta truncation, the omitted tail is bounded uniformly through derivatives of order 0 through 8:
 
@@ -222,6 +222,10 @@ This is a particularly important part of the audit.
 
 - Verify that every \(s_1^{(r)}\) is nonzero on the claimed domain.
 - Independently derive the constants \(b_r\) and \(C_r\).
+- Verify the product-rule step: \(\rho^{(r)}/s_1^{(r)}
+  =\sum_k\binom rk\bigl(s_1^{(r-k)}/s_1^{(r)}\bigr)\delta_0^{(k)}\),
+  and that the reported \(PR_r\) bounds the true ratios on the whole
+  domain (not only on the sampled grid).
 - Check the relative tail estimate for every derivative order.
 - Verify the use of the maximum relative error \(\varepsilon\).
 - Independently prove the homogeneous-polynomial perturbation inequality.
@@ -229,8 +233,8 @@ This is a particularly important part of the audit.
 - Verify the lower bound for \(f_4(s_1)\).
 - Check that the shifted-polynomial positivity certificate applies on the entire claimed domain.
 - Verify the compact \(y\)-partition and all 109 interval calculations.
-- Re-derive the asymptotic constant \(K\).
-- Check the logarithmic inequality and the monotonicity argument for \(y\geq1000\).
+- Re-derive the \(S\)-weighted coefficient \(U_S\), and \(K=U_S A_{\max}^{16}\) with the full operator.
+- Check the logarithmic inequality, the \((1+\varepsilon)^{15}\) factor, and the monotonicity argument for \(y\geq1000\).
 - Verify that the compact and asymptotic regions meet without a gap.
 
 ### E. Numerical rigor and software
@@ -240,7 +244,7 @@ This is a particularly important part of the audit.
 - Verify that Arb/acb precision is sufficient.
 - Check whether any conversion from interval values to ordinary floats loses rigor.
 - Verify the JSON certificates against their schemas and hashes.
-- Check that the certificates correspond to the exact source-code commit.
+- Check that the certificates correspond to the exact source-code commit, and that `results/certificates/MANIFEST.json` records the artifact commits correctly.
 - Identify any dependency on unrecorded environment settings.
 - Check that no certificate relies on a non-rigorous intermediate computation.
 

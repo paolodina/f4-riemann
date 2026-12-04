@@ -15,14 +15,16 @@ Legenda:
 - **[A]** assunto, o dipendente da un maggiorante non verificato.
 - **[M]** mancante.
 
-> **Aggiornamento 2026-12-04 (dopo REVIEW_01/02).** Lo stato operativo è
+> **Aggiornamento 2026-12-04 (dopo REVIEW_04).** Lo stato operativo è
 > nei certificati: \([0.01,0.2]\) in `f4_compact_001_02.json` (190 celle,
 > minimo lower \(5.0427829\cdot10^{-46}\), \(K=160\), \(r=0.002\));
 > \([0.2,1]\) in `f4_vector_02_1.json` (800 celle, massimo
-> \(E_4=1.9892\cdot10^{-13}\)). Le sezioni §4.15 e §4.17 descrivono la
-> versione `v0.1.0` e sono in parte superate; la dominanza §4.18 va
-> rigenerata con l'operatore completo \(D_t^r\) e `yi` centrato
-> (REVIEW_01). Dettagli in `checkpoints/41_vector_02_1.md`.
+> \(E_4=1.9892\cdot10^{-13}\)); \([1,\infty)\) in `dominance_cover.json`
+> (109 intervalli, massimo prodotto \(2.5239\cdot10^{-67}\), coda
+> \(4.9566\cdot10^{-775}\)), con regola del prodotto per \(C_r\),
+> coefficiente \(U_S\) \(S\)-pesato e fattore \((1+\varepsilon)^{15}\).
+> Le sezioni §4.15 e §4.17 descrivono la versione `v0.1.0` (congelata) e
+> sono in parte superate. Dettagli in `checkpoints/44_review_04_risolta.md`.
 
 ---
 
@@ -108,8 +110,8 @@ obiettivo.
 | `scripts/export_p4_shift_local.py` | esporta lo shift locale in JSON (`p4-shift-local` v1.0) | `--x0 27/100` | **[V]** 2026-12-04; SHA-256 `5a2bb709…` |
 | `scripts/certify_f4_local.py` | certificato locale diretto `f4(s)>0`: Taylor + Cauchy | `h=5e-4`, `r=2e-3`, `K=160`, `N=40` | **[V]** 2026-12-04; 190 celle su `[0.01,0.2]`, minimo `5.0427829e-46` |
 | `scripts/check_f4_compact.py` | assemblatore della copertura `[0.01,0.2]` | JSON con 190 celle | **[V]** 2026-12-04; copertura senza lacune |
-| `scripts/certify_dominance_constants.py` | costanti certificate `b_r`, `C_r`, `K` per `t≥1` | SymPy + Arb, `dps=200` | **[V]** 2026-12-04; `C_8<1.6206e6`, `K≤1.313e68` |
-| `scripts/certify_dominance_t.py` | dominanza `|f4(s)-f4(s1)|<f4(s1)` per `t≥1` | 109 intervalli, `y≥1000` crude | **[V]** 2026-12-04; massimo `8.9e-6`, coda `4.4e-748` |
+| `scripts/certify_dominance_constants.py` | costanti certificate `C_r`, `PR_r`, `U_S`, `K` per `t≥1` | SymPy + Arb, `dps=200` | **[V]** 2026-12-04; `C_8≤6.2482e20`, `PR_max≤1.5495e6`, `U_S=2.7318e15`, `K≤3.9780e68` |
+| `scripts/certify_dominance_t.py` | dominanza `|f4(s)-f4(s1)|<f4(s1)` per `t≥1` | 109 intervalli, `y≥1000` | **[V]** 2026-12-04; massimo prodotto `2.5239e-67`, coda `4.9566e-775` |
 | `scripts/verify_p4_shift_local.py` | verifica da JSON lo shift locale con soli Arb | `dps=200` | **[V]** 2026-12-04; 0 non positivi in 0,08 s |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
@@ -160,8 +162,8 @@ la verifica da file (0,41 s) è in
 | `[0, 0.0005]` | Taylor + Cauchy | `K=50`, `N_THETA=20`, `dps=300` | lower `≈ 3.901919e30` | **[V]** riprodotto 2026-12-03 |
 | `[0.0005, 0.01]` | scan Taylor–Cauchy, 9500 intervalli | `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02` | tutte condizionatamente certificate; min lower `≈ 1.250493e28` | **[A]** `M4_BOUND`; CSV non rieseguiti |
 | `[0, 0.01]` | Taylor globale + Cauchy + bisezione | `K=160`, `N_THETA=50`, `dps=800` | 15 elaborati, 8 foglie, 0 fallimenti; resto `≈ 2.3676e15`; min lower `≈ 9.890567e27` | **[V]** riprodotto 2026-12-03 |
-| `[0.01, 0.2]` | scan Arb dichiarato | sconosciuti | non recuperabile | **[M]** non supportato; da rifare |
-| `[0.2, +∞)` | — | — | — | aperto |
+| `[0.01, 0.2]` | 190 celle, Taylor + Cauchy, \(M\) sul rettangolo, `K=160` | `h=5e-4`, `r=2e-3`, `N=40` | min lower `5.0427829e-46` | **[V]** certificato; audit pendente |
+| `[0.2, +∞)` | vettoriale su `[0.2,1]`; dominanza su `[1,∞)` | 800 celle; 109 intervalli | max `E4=1.9892e-13`; prodotto max `2.5239e-67`, coda `4.9566e-775` | **[V]** certificato; audit pendente |
 
 Valori di riferimento riportati dal main script: `M_s ≈ 2929.156422`,
 `M4 ≈ 1.5171716740070136e112`, `T/R_IN = 0.25`.
@@ -513,33 +515,55 @@ empirici. Contributo: \(<10^{-3399}\). Le 190 celle passano ancora
 chiuso nel modello di aritmetica intervallare adottato; la coda
 `t\ge1` è certificata separatamente in §4.18.
 
-### 4.18 Coda `t≥1` certificata (2026-12-04, rigenerata)
+### 4.18 Coda `t≥1` certificata (2026-12-04, corretta dopo REVIEW_04)
 
 `scripts/certify_dominance_constants.py` e
 `scripts/certify_dominance_t.py` certificano
 \[
 |f_4(s)-f_4(s_1)|<f_4(s_1)\qquad(t\ge1).
 \]
-Per \(y=\pi e^{4x}\in[Y_1,1000]\), \(Y_1=\pi e^4\):
+Per \(y=\pi e^{4x}\in[Y_1,1000]\), \(Y_1=\pi e^4\), con
+\(\rho=s-s_1\), \(\delta_0=\rho/s_1\):
+- \(C_k\) maggiora \(|\delta_0^{(k)}|/k!\le C_k e^{-3y}\), con
+  l'operatore completo \(D_t^r\);
+- **regola del prodotto**:
+  \[
+  \frac{\rho^{(r)}}{s_1^{(r)}}=
+  \sum_{k=0}^r\binom rk\frac{s_1^{(r-k)}}{s_1^{(r)}}\delta_0^{(k)},
+  \]
+  quindi \(|\rho^{(r)}/s_1^{(r)}|\le e^{-3y}PR_r\), dove \(PR_r\) è
+  valutato con i \(Q_m\) intervallari su 300 intervalli log di
+  \([Y_1,1000]\) e con un bound polinomiale uniforme su
+  \([1000,+\infty)\). Il massimo è a \(Y_1\):
+  \(PR_{\max}=1.5495\cdot10^6\le C_{\max}=6.2481\cdot10^{20}\)
+  (su \([1000,+\infty)\): \(1.1592\cdot10^4\)).
+  In particolare \(\varepsilon=|\rho^{(8)}/s_1^{(8)}|\le
+  C_{\max}e^{-3y}\);
 - \(M_r=e^{5x-y}\sum_{j=1}^r|c_{r,j}(x)|\,|L^jP_1(y)|\) racchiude
-  \(|s_1^{(r)}|\) sull'intervallo, con l'operatore completo \(D_t^r\);
+  \(|s_1^{(r)}|\) sull'intervallo;
 - \(A\) è la somma dei monomiali assoluti, con la ricorrenza
   maggiorante di \(L\);
 - \(f_4(s_1)\ge e^{80x-16y}N_{4,00}/(2^{25}x^{52})\), dove
   \(N_{4,00}=N_4(X_0,Y_0)>0\) dal certificato shiftato;
-- \(\varepsilon\le C_{\max}e^{-3y}\), \(C_{\max}=6.2481\cdot10^{20}\);
+- il coefficiente \(S\)-pesato è
+  \(U_S=2.73179368174387\cdot10^{15}\) (raggi iniziali
+  \(S_r=\sum_j|c_{r,j}(1)|\)), e
+  \(K=U_S A_{\max}^{16}\le3.9780\cdot10^{68}\);
 - \(16\varepsilon(1+\varepsilon)^{15}A/f_4(s_1)<1\).
 
 Risultati: 109 intervalli, prodotto massimo \(2.5239\cdot10^{-67}<1\);
-coda \(y\ge1000\): \(2.4937\cdot10^{-779}\), con
-\(K=2.00137\cdot10^{64}\). Segue \(f_4(s)>0\) per \(t\ge1\). Insieme a
-\([0,1]\), si ha
+coda \(y\ge1000\): \(4.9566\cdot10^{-775}\), con il fattore
+\((1+\varepsilon)^{15}\) incluso. Segue \(f_4(s)>0\) per \(t\ge1\).
+Insieme a \([0,1]\), si ha
 \[
 f_4(s)(t)>0\qquad\forall t\ge0.
 \]
-`scripts/check_dominance.py` ricostruisce le costanti dal codice,
-verifica copertura, prodotti, coda e provenienza, e con `--tamper`
-controlla che certificati alterati vengano rifiutati.
+`scripts/check_dominance.py` ricostruisce le costanti dal codice
+(compresi \(PR_r\), \(U_S\), \(K\)), verifica copertura, prodotti, coda
+e provenienza, e con `--tamper` controlla che certificati alterati
+vengano rifiutati. I log dei checker sono in
+`results/logs/2026-12-04_check_dominance.log` e
+`results/logs/2026-12-04_check_f4_vector_full.log`.
 
 ### 4.19 Certificato vettoriale `[0.2,1]` (2026-12-04)
 
@@ -558,7 +582,7 @@ ampiezza \(0.001\). Per ogni cella:
 
 Massimo \(E_4=1.9892\cdot10^{-13}\) (cella \([0.2,0.201]\)); ultima
 cella \(1.36\cdot10^{-207}\). Certificato
-`results/certificates/f4_vector_02_1.json` (sha256 `73eb5d7d…`),
+`results/certificates/f4_vector_02_1.json` (sha256 `88df53c6…`),
 checker `check_f4_vector.py`. I vecchi `tail_cover_02_1.json`,
 `certify_local.py` e `certify_m0_s6.py` sono superati.
 
@@ -576,20 +600,22 @@ checker `check_f4_vector.py`. I vecchi `tail_cover_02_1.json`,
    monotonia del rapporto, `N_THETA`).
 4. Correggere `rlo/rhi` in una copia e riprodurre lo scan; confrontare il CSV.
 5. Esportare le foglie adattive e verificare la copertura a livello di artefatto.
-6. Rifare `[0.01,0.2]` da zero con un metodo valido oltre `t≈0.154`; il claim
-   precedente è non supportato.
-7. Dimostrare la coda `t→+∞`. Direzione promettente:
-   `L[g]=-g^2(\log g)''`; per `t` grande `\log s ≈ 5\sqrt t-\pi e^{4\sqrt t}`,
-   e se `\log f_k ≈ -c_k e^{4\sqrt t}` allora `f_{k+1}>0` e `c_{k+1}=2c_k`.
+6. **[fatto 2026-12-04]** Rifatto `[0.01,0.2]` da zero con un metodo valido
+   oltre `t≈0.154`: 190 celle, minimo lower `5.0427829e-46`
+   (`certify_f4_local.py`).
+7. **[fatto 2026-12-04]** Coda `t→+∞` chiusa per dominanza su `[1,∞)`
+   (`certify_dominance_t.py`, operatore completo). Resta come via
+   alternativa l'idea `L[g]=-g^2(\log g)''`: per `t` grande
+   `\log s ≈ 5\sqrt t-\pi e^{4\sqrt t}`, e se
+   `\log f_k ≈ -c_k e^{4\sqrt t}` allora `f_{k+1}>0` e `c_{k+1}=2c_k`.
 8. Verificare che `uv sync` ricrei l'ambiente da zero (progetto virtuale).
 9. Valutare Lean 4 solo dopo la stabilizzazione.
-10. Trasformare la valutazione diretta in certificato per `[0.01,T]`; studiare
-    la monotonia di `f4` per `t≥T` e raccordarla con la coda asintotica.
+10. **[fatto 2026-12-04]** Valutazione diretta trasformata in certificati su
+    `[0.01,1]`; la coda `t≥1` è coperta dalla dominanza.
 11. Usare il paper di Sra come riferimento metodologico (stime polinomiali
     esatte per `t≥1` + aritmetica intervallare su `[0,1]`).
-12. Chiudere `docs/ASYMPTOTIC.md` con la propagazione logaritmica: bound
-    uniforme `E_0≤E_0*` su `[0.2,1]`, costanti della ricorrenza
-    `δ_{k+1}=2δ_k+…`, coda theta `n>40`; eventualmente abbassare `T` a `0.15`.
+12. **[fatto 2026-12-04]** `docs/ASYMPTOTIC.md` aggiornato con la chiusura
+    (via diretta `P4`, certificato vettoriale, dominanza).
 13. Aggiungere script/log per l'identità `(log W4)''=W3·W5/W4²` e per i bound
     `ε'`,`ε''` (review 00 §4.1–4.2).
 
@@ -608,12 +634,12 @@ checker `check_f4_vector.py`. I vecchi `tail_cover_02_1.json`,
 - [ ] derivazione di `M4` verificata formalmente.
 - [ ] bug `rlo/rhi` corretto in una copia e scan riprodotto.
 - [ ] foglie adattive esportate.
-- [ ] `[0.01,0.2]` recuperato o rifatto.
-- [ ] coda `t→+∞` dimostrata.
+- [x] `[0.01,0.2]` rifatto: 190 celle, minimo lower `5.0427829e-46`.
+- [x] coda `t→+∞` coperta dalla dominanza su `[1,∞)`.
 - [x] risposte ChatGPT acquisite (`docs/provenance/`).
 - [x] paper di Sra reperito e verificato.
 - [x] valutazione diretta di `f4` su griglia `[0.0005,10]` (evidenza numerica).
-- [ ] certificato formale di `f4>0` per `[0.01,T]`.
+- [x] certificato formale di `f4>0` per `[0.01,1]` (compatto + vettoriale).
 - [x] bozza del lemma asintotico `T=0.2`; costanti base verificate.
 - [x] certificato `P4>0` per `x≥√0.2` (736 coefficienti, Arb).
 - [x] coefficienti shiftati esportati con schema e hash (`results/certificates/`).
@@ -635,7 +661,8 @@ checker `check_f4_vector.py`. I vecchi `tail_cover_02_1.json`,
       `<1e-3399`, nessun fattore empirico).
 - [x] bound rigoroso della coda `n>40` per `E_0` (`n>7 <1e-485`).
 - [x] coda `t≥1` certificata per dominanza (109 intervalli, massimo
-      `8.90e-6`, coda `4.43e-748`).
+      `2.5239e-67`, coda `4.9566e-775`; dopo REVIEW_04 con regola del
+      prodotto, \(U_S\) e fattore \((1+\varepsilon)^{15}\)).
 - [x] lemma asintotico completo: `f4(s)>0` su `[0,∞)`. 
 - [ ] audit indipendente di codice e bound.
 - [x] nessuna affermazione su RH senza teorema esplicito.
@@ -680,8 +707,12 @@ checker `check_f4_vector.py`. I vecchi `tail_cover_02_1.json`,
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
-- **2026-12-04** — coda `t≥1` certificata per dominanza: 109 intervalli,
-  massimo `8.90e-6`, coda `4.43e-748`; quindi `f4(s)>0` per ogni `t≥0`.
+- **2026-12-04** — prima versione della coda `t≥1` per dominanza, poi
+  superata da REVIEW_04 (regola del prodotto, \(U_S\), fattore
+  \((1+\varepsilon)^{15}\)).
+- **2026-12-04** — coda `t≥1` riverificata dopo REVIEW_04: 109
+  intervalli, massimo `2.5239e-67`, coda `4.9566e-775`; quindi
+  `f4(s)>0` per ogni `t≥0`.
 - **2026-12-04** — compatto `[0.01,0.2]` certificato con 190 celle
   dirette (Taylor + Cauchy), minimo lower `5.04e-46`; quindi
   `f4(s)>0` su `[0,1]`.
