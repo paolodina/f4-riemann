@@ -1,0 +1,6 @@
+warning: `VIRTUAL_ENV=/tmp/fa/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+celle: 31
+copertura: [0.2, 1] senza lacune
+massimo E_4: 2986903/100000000 = 2.986903e-02
+ESITO: COPERTURA CERTIFICATA
+tempo: 0:00.02

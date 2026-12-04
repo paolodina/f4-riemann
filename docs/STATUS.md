@@ -94,6 +94,7 @@ obiettivo.
 | `scripts/check_m0_s6.py` | diagnostica di `M_0` e delle costanti `S_r^(0)` | `dps=300`, `PREC=14` | **[V]** 2026-12-04; `S_6` da `8.70` (`t=0.2`) a `0.27` (`t=1`) |
 | `scripts/certify_m0_s6.py` | certificato uniforme di `S_r^(0)` su `[0.2,1]` via Cauchy complesso `acb` | `dps=100`, 14 dischi, `r_eff=0.12` | **[V]** 2026-12-04; `S_6≤4963`, `E_1≤7.61e-3<1` |
 | `scripts/certify_local.py` | catena locale `E_0→…→E_4` su una cella, con serie complessa e dischi `acb` | `dps=120`, ordine 8, 11 dischi su `[0.5,1]` | **[V]** 2026-12-04; `E_4≤1.74e-45` su `[0.5,1]` |
+| `scripts/check_tail_cover.py` | assemblatore d'integrità della copertura `[0.2,1]` | JSON con 31 celle | **[V]** 2026-12-04; copertura senza lacune, massimo `E_4=2.986903e-2` |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
 | `scripts/archive/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** archiviato |
@@ -434,8 +435,25 @@ per concludere `f4(s)>0`.
   `E_4<1`. Massimo globale `E_4≤2.99e-2` nella prima cella; per le celle
   oltre `0.3` il bound scende sotto `1e-15`. Quindi `f_4(s)>0` su
   `[0.2,1]`.
-- Resta il compatto `[0.01,0.2]`. La via AD non è un certificato (resto
-  di ordine ≥3, copertura uniforme in `x`).
+- `scripts/check_tail_cover.py` verifica il JSON
+  `results/certificates/tail_cover_02_1.json`: 31 celle ordinate,
+  copertura `[0.2,1]` senza lacune, massimo `E_4=2.986903e-2`.
+
+### 4.16 Base `f4(s1)` nel compatto (2026-12-04) [V: numerico]
+
+Valutando \(N(x,\pi e^{4x})\) con i coefficienti shiftati e, in modo
+indipendente, con SymPy:
+- \(N>0\) per \(x<0.117012\) (\(t<0.01369\));
+- \(N<0\) per \(0.117012<x<0.208297\) (\(0.01369<t<0.04339\));
+- \(N>0\) per \(x>0.208297\).
+
+Quindi `f4(s1)` è **negativa** su \(t\in(0.01369,0.04339)\). La
+propagazione logaritmica non può partire da `f4(s1)>0` su tutto
+`[0.01,0.2]`; il compatto richiede un certificato diretto di `f4(s)` in
+quella zona. La valutazione diretta dà comunque `f4(s)>0` a `t=0.0144`,
+`0.02`, `0.03`, `0.04`, `0.05`: la coda compensa la negatività della
+base. La via AD non è un certificato (resto di ordine ≥3, copertura
+uniforme in `x`).
 
 ---
 
@@ -504,7 +522,8 @@ per concludere `f4(s)>0`.
 - [x] catena locale sulla cella decisiva `[0.2,0.21]` (`E_4≤2.99e-2`).
 - [x] estensione a `[0.21,0.5]` (28 celle da `0.01`).
 - [x] copertura completa di `[0.2,1]` senza lacune.
-- [ ] compatto `[0.01,0.2]`.
+- [ ] compatto `[0.01,0.2]`; `f4(s1)<0` su `(0.01369,0.04339)`, quindi
+      serve un certificato diretto di `f4(s)` lì.
 - [x] bound rigoroso della coda `n>40` per `E_0` (`n>7 <1e-485`).
 - [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.
@@ -550,6 +569,11 @@ per concludere `f4(s)>0`.
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
+- **2026-12-04** — assemblatore `check_tail_cover.py`: 31 celle,
+  copertura `[0.2,1]` senza lacune, massimo `E_4=2.986903e-2`.
+- **2026-12-04** — `f4(s1)` è negativa su `t∈(0.01369,0.04339)`
+  (radici `x≈0.117012`, `0.208297`); il compatto richiede un certificato
+  diretto di `f4(s)` in quella zona.
 - **2026-12-04** — coda asintotica certificata: copertura completa di
   `[0.2,1]` con 31 celle, massimo `E_4≤2.99e-2` nella prima; per
   `t≥0.3` il bound scende sotto `1e-15`. Quindi `f_4(s)>0` su `[0.2,1]`.
