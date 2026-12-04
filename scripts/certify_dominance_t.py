@@ -190,8 +190,8 @@ def main():
             raise SystemExit(f"prodotto >= 1 in [{a},{b}]: {product}")
         intervals.append(
             {
-                "a": a.str(30, radius=False),
-                "b": b.str(30, radius=False),
+                "a": a.str(60, radius=False),
+                "b": b.str(60, radius=False),
                 "product": product.mid().str(30, radius=False),
                 "product_upper": product.upper().str(30, radius=False),
             }
