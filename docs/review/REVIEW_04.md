@@ -13,6 +13,13 @@
 provenienza dei certificati rigenerati e della documentazione. Non è un
 nuovo audit completo di `[0,0.01]` o del compatto.
 
+> **Stato (2026-12-04, post-review).** I punti §3.1–3.3 e §4 sono stati
+> risolti: commit `4b9aafc` (patch di verifica), `881823b` e `fc61fc2`
+> (regola del prodotto, \(U_S\), coda), `a0c32ff` e `c04f001`
+> (rigenerazione), `0045078` (documentazione e manifest). Il §9 descrive
+> lo stato al momento della review; lo stato corrente è nel checkpoint
+> 44.
+
 ---
 
 ## 1. Verdetto sintetico
