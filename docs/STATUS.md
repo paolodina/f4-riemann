@@ -425,9 +425,17 @@ per concludere `f4(s)>0`.
   `[0.5,1]` con serie complessa di ordine 8 e 11 dischi `acb`:
   `E_1≤7.93e-48`, `E_2≤3.89e-46`, `E_3≤8.70e-46`, `E_4≤1.74e-45`.
   Quindi `f_4(s)>0` su `[0.5,1]` (cella facile).
-- Restano: la cella decisiva `[0.2,0.3]` e la copertura completa di
-  `[0.2,1]`. La via AD non è un certificato (resto di ordine ≥3,
-  copertura uniforme in `x`).
+- Cella decisiva `[0.2,0.21]` (2026-12-04): un disco centrato in `0.205`,
+  `r_big=0.2`, `r_eff=0.19`; `E_1≤6.47e-4`, `E_2≤6.21e-3`,
+  `E_3≤1.45e-2`, `E_4≤2.99e-2<1`. Quindi `f_4(s)>0` anche qui, con
+  margine `≈33`.
+- **Copertura completa di `[0.2,1]` (2026-12-04):** celle `[0.2,0.21]`,
+  `[0.21,0.22]`, `[0.22,0.23],…,[0.49,0.5]`, `[0.5,1]`, tutte con
+  `E_4<1`. Massimo globale `E_4≤2.99e-2` nella prima cella; per le celle
+  oltre `0.3` il bound scende sotto `1e-15`. Quindi `f_4(s)>0` su
+  `[0.2,1]`.
+- Resta il compatto `[0.01,0.2]`. La via AD non è un certificato (resto
+  di ordine ≥3, copertura uniforme in `x`).
 
 ---
 
@@ -493,8 +501,10 @@ per concludere `f4(s)>0`.
 - [x] versione intervallare Arb del bound `E_0` (`certify_tail_e0.py`).
 - [x] costanti uniformi `S_r^(0)` per il passo `E_0→E_1` (Cauchy `acb`).
 - [x] catena locale `E_0→…→E_4` su `[0.5,1]` (`E_4≤1.74e-45`).
-- [ ] catena locale sulla cella decisiva `[0.2,0.3]`.
-- [ ] copertura completa di `[0.2,1]` senza lacune.
+- [x] catena locale sulla cella decisiva `[0.2,0.21]` (`E_4≤2.99e-2`).
+- [x] estensione a `[0.21,0.5]` (28 celle da `0.01`).
+- [x] copertura completa di `[0.2,1]` senza lacune.
+- [ ] compatto `[0.01,0.2]`.
 - [x] bound rigoroso della coda `n>40` per `E_0` (`n>7 <1e-485`).
 - [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.
@@ -540,6 +550,12 @@ per concludere `f4(s)>0`.
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
+- **2026-12-04** — coda asintotica certificata: copertura completa di
+  `[0.2,1]` con 31 celle, massimo `E_4≤2.99e-2` nella prima; per
+  `t≥0.3` il bound scende sotto `1e-15`. Quindi `f_4(s)>0` su `[0.2,1]`.
+- **2026-12-04** — cella decisiva `[0.2,0.21]` certificata:
+  `E_4≤2.99e-2<1` (margine `≈33`), con disco `r_eff=0.19`; log con
+  versioni, commit, enclosure di `M_k`, copertura e contributi per `r`.
 - **2026-12-04** — catena locale completa su `[0.5,1]`: `E_1≤7.93e-48`,
   `E_2≤3.89e-46`, `E_3≤8.70e-46`, `E_4≤1.74e-45`; `f_4(s)>0` sulla cella
   facile (`certify_local.py`).

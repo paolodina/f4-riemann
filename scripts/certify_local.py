@@ -145,6 +145,8 @@ def m0_to_m3(t_ball):
 
 
 def centers():
+    if float(T_MAX - T_MIN) <= float(STEP):
+        return [(T_MIN + T_MAX) / 2]
     out = []
     c = T_MIN + STEP / 2
     while c < T_MAX:
@@ -162,7 +164,7 @@ def disk_data(c):
             raise ArithmeticError(
                 f"M_{k} contiene 0 nel disco centrato in {c}"
             )
-        out.append((1 / m).abs_upper())
+        out.append((m, (1 / m).abs_upper()))
     return out
 
 
@@ -198,11 +200,33 @@ def propagate(E, S, Mbound, rmax):
     return best, terms
 
 
+def versions():
+    import subprocess
+
+    import flint
+    import sympy
+
+    print(f"python: {sys.version.split()[0]}")
+    print(f"python-flint: {flint.__version__}")
+    print(f"sympy: {sympy.__version__}")
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True
+        ).strip()
+        print(f"git: {commit}")
+    except Exception:
+        print("git: non disponibile")
+
+
 def main():
-    global T_MIN, T_MAX
+    global T_MIN, T_MAX, STEP, R_EFF, R_BIG
+    versions()
     t_min = arb(sys.argv[1]) if len(sys.argv) > 1 else T_MIN
     t_max = arb(sys.argv[2]) if len(sys.argv) > 2 else T_MAX
-    T_MIN, T_MAX = t_min, t_max
+    step = arb(sys.argv[3]) if len(sys.argv) > 3 else STEP
+    r_eff = arb(sys.argv[4]) if len(sys.argv) > 4 else R_EFF
+    r_big = arb(sys.argv[5]) if len(sys.argv) > 5 else R_BIG
+    T_MIN, T_MAX, STEP, R_EFF, R_BIG = t_min, t_max, step, r_eff, r_big
 
     print(f"cella [{T_MIN}, {T_MAX}]  step={STEP}  r_eff={R_EFF}  r_big={R_BIG}")
     E0 = e0_bound(str(T_MIN))
@@ -211,14 +235,24 @@ def main():
     cs = centers()
     if not coverage_ok(cs):
         raise ArithmeticError("copertura incompleta")
+    half = (T_MAX - T_MIN) / 2
+    for c in cs:
+        if not (c - R_BIG > 0):
+            raise ArithmeticError("disco fuori dal semipiano destro")
+        if not (R_BIG >= R_EFF + half):
+            raise ArithmeticError("disco grande troppo piccolo")
     print(f"dischi: {len(cs)}")
 
     Mmax = [arb(0)] * 4
     S = [[arb(0)] * 7 for _ in range(4)]
     for c in cs:
         data = disk_data(c)
+        lo, hi = c - R_EFF, c + R_EFF
+        print(f"  disco c={c}  copre [{lo}, {hi}]")
         for k in range(4):
-            M = data[k]
+            m_k, M = data[k]
+            print(f"    M_{k} = {m_k}")
+            print(f"    1/M_{k} sup = {M}")
             if M > Mmax[k]:
                 Mmax[k] = M
             for r in range(7):
@@ -228,10 +262,6 @@ def main():
                 )
                 if sr > S[k][r]:
                     S[k][r] = sr
-        print(
-            f"  c={float(c): .3f}  "
-            + "  ".join(f"M{k}={float(data[k]):.3e}" for k in range(4))
-        )
 
     E = E0
     print(f"E_0 <= {E}")

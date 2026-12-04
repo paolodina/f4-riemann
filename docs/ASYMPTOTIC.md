@@ -447,6 +447,11 @@ calcola \(E_1(r)\) per ogni \(r=0,\dots,6\) e prende il massimo: il caso
 peggiore è \(r=6\), quindi il quadratico valutato a \(r=6\) maggiora tutti
 gli ordini.
 
+Poiché \(f_4(s)=f_4(s_1)(1+\delta_4)\) e \(f_4(s_1)>0\) per il certificato
+\(P_4\), la disuguaglianza \(E_4<1\) implica \(|\delta_4|<1\) e quindi
+\(f_4(s)>0\). È questo che rende la catena \(E_0\to\cdots\to E_4\) una
+prova di positività per la funzione completa.
+
 **Certificato locale su \([0.5,1]\) (2026-12-04).** Parametrizzando il bound
 \(E_0\) con \(t_{\min}=0.5\) si ottiene \(E_0\le8.41\cdot10^{-52}\). Con
 una serie di Taylor complessa di ordine 8 per \(G_k=f_k(s_1)\) e
@@ -464,8 +469,48 @@ I bound usati sono
 \(\sup|1/M_2|\le8.58\cdot10^{-4}\),
 \(\sup|1/M_3|\le4.29\cdot10^{-4}\).
 Quindi \(f_4(s)>0\) su \([0.5,1]\), non solo \(f_4(s_1)>0\). Questa è la
-cella facile, che valida l'implementazione; la cella decisiva resta
-\([0.2,0.3]\).
+cella facile, che valida l'implementazione.
+
+**Cella decisiva \([0.2,0.21]\) (2026-12-04).** Con un disco centrato in
+\(0.205\), \(r_{\mathrm{big}}=0.2\), \(r_{\mathrm{eff}}=0.19\) (il disco
+resta nel semipiano destro: \(0.205-0.2=0.005>0\)), si certifica
+\[
+E_0\le1.532\cdot10^{-6},\quad
+E_1\le6.47\cdot10^{-4},\quad
+E_2\le6.21\cdot10^{-3},
+\]
+\[
+E_3\le1.45\cdot10^{-2},\quad
+E_4\le2.99\cdot10^{-2}<1.
+\]
+Quindi \(f_4(s)>0\) anche su \([0.2,0.21]\), con margine \(\approx33\).
+Il log riporta versioni, commit, centri e raggi dei dischi, enclosure di
+\(M_k\) e \(1/M_k\), copertura e contributi lineari/quadratici per ogni
+\(r\).
+
+**Copertura completa di \([0.2,1]\) (2026-12-04).** Le celle
+\([0.2,0.21]\), \([0.21,0.22]\), \([0.22,0.23],\dots,[0.49,0.5]\) e
+\([0.5,1]\) coprono \([0.2,1]\) senza lacune. Tutte chiudono con
+\(E_4<1\); il massimo è nella prima cella:
+
+| cella | \(E_4\) massimo |
+|---|---:|
+| \([0.2,0.21]\) | \(2.99\cdot10^{-2}\) |
+| \([0.21,0.22]\) | \(1.64\cdot10^{-4}\) |
+| \([0.22,0.23]\) | \(7.44\cdot10^{-6}\) |
+| \([0.3,0.31]\) | \(6.20\cdot10^{-16}\) |
+| \([0.4,0.41]\) | \(2.08\cdot10^{-30}\) |
+| \([0.49,0.5]\) | \(5.56\cdot10^{-46}\) |
+| \([0.5,1]\) | \(1.74\cdot10^{-45}\) |
+
+Il massimo globale è \(E_4\le2.99\cdot10^{-2}<1\). Poiché su ogni cella
+\(f_4(s)=f_4(s_1)(1+\delta_4)\) con \(f_4(s_1)>0\) e \(|\delta_4|\le E_4\),
+segue
+\[
+f_4(s)(t)>0\qquad\forall t\in[0.2,1].
+\]
+La coda asintotica è quindi certificata; resta il compatto
+\([0.01,0.2]\).
 
 **Stadi successivi.** Con il bound uniforme \(S_6^{(0)}\le4963\), il primo
 passo è certificato. Per \(E_1\to E_2\) servirà \(S_4^{(1)}\), per
