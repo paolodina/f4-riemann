@@ -17,7 +17,6 @@ import argparse
 import hashlib
 import json
 import math
-import subprocess
 import sys
 from fractions import Fraction
 from math import comb, factorial
@@ -26,30 +25,40 @@ from flint import acb, arb, arb_series, ctx
 
 sys.path.insert(0, "scripts")
 from certify_f4_local import laguerre_arb, tail_derivative_bounds
+from provenance import Logger, code_dirty, code_sha256, git_head
 
 ctx.dps = 220
 ctx.cap = 220
 
 PI = arb.pi()
 SCHEMA = "f4-vector-cover"
-VERSION = "1.0"
+VERSION = "1.1"
 DEN = {1: (4, 3), 2: (32, 10), 3: (4096, 24), 4: (2**25, 52)}
 AB = [(5, 1), (10, 2), (20, 4), (40, 8), (80, 16)]
+CODE_FILES = [
+    "scripts/certify_vector_cover.py",
+    "scripts/certify_f4_local.py",
+    "scripts/check_tail_ratios.py",
+    "scripts/provenance.py",
+]
+
+
+def frac_decimal(value, digits):
+    """Rappresentazione decimale esatta di una Fraction con `digits` cifre."""
+    scale = 10**digits
+    scaled = value * scale
+    if scaled.denominator != 1:
+        raise SystemExit(f"griglia non decimale: {value}")
+    n = scaled.numerator
+    sign = "-" if n < 0 else ""
+    n = abs(n)
+    return f"{sign}{n // scale}.{n % scale:0{digits}d}"
 
 
 def canonical_hash(payload):
     body = {k: v for k, v in payload.items() if k != "sha256"}
     encoded = json.dumps(body, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(encoded.encode()).hexdigest()
-
-
-def git_commit():
-    try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], text=True
-        ).strip()
-    except Exception:
-        return None
 
 
 def load_shift(path):
@@ -72,7 +81,7 @@ def load_shift(path):
                 raise SystemExit(f"coefficiente shift non positivo: k={key}")
             coeffs.append((item["i"], item["j"], value))
         data[int(key)] = coeffs
-    return x0, y0, data
+    return x0, y0, data, payload["sha256"]
 
 
 def interval(a, b):
@@ -304,7 +313,7 @@ def main():
     parser.add_argument("--rho", default="0.002")
     parser.add_argument("--rho2", default="0.004")
     parser.add_argument("--J", type=int, default=80)
-    parser.add_argument("--narc", type=int, default=60)
+    parser.add_argument("--narc", type=int, default=30)
     parser.add_argument("--n-theta", type=int, default=40)
     parser.add_argument(
         "--shift", default="results/certificates/f_shift_all_030.json"
@@ -317,7 +326,25 @@ def main():
     )
     args = parser.parse_args()
 
-    x0, y0, data = load_shift(args.shift)
+    if code_dirty(CODE_FILES):
+        raise SystemExit(
+            "codice non committato o modificato: committa prima di generare"
+        )
+
+    x0, y0, data, shift_hash = load_shift(args.shift)
+    commit = git_head()
+    code_hash = code_sha256(CODE_FILES)
+    log = Logger(args.log)
+    log(f"# {SCHEMA} v{VERSION}")
+    log(f"# commit={commit}")
+    log(f"# code_sha256={code_hash}")
+    log(f"# shift={args.shift} sha256={shift_hash}")
+    log(
+        f"# a={args.a} b={args.b} h={args.h} rho={args.rho} "
+        f"rho2={args.rho2} J={args.J} narc={args.narc} "
+        f"n_theta={args.n_theta}"
+    )
+
     a0, b0 = Fraction(args.a), Fraction(args.b)
     hf = Fraction(args.h)
     cells = []
@@ -327,15 +354,15 @@ def main():
         b = min(t + 2 * hf, b0)
         if b - t != 2 * hf:
             raise SystemExit("cella finale di larghezza anomala")
-        e4, M = cell_certificate(
-            f"{float(t):.4f}", f"{float(b):.4f}", data, x0, y0, args
-        )
+        a_str = frac_decimal(t, 4)
+        b_str = frac_decimal(b, 4)
+        e4, M = cell_certificate(a_str, b_str, data, x0, y0, args)
         if not (e4 < 1):
             raise SystemExit(f"E_4 >= 1 in [{t},{b}]: {e4}")
         cells.append(
             {
-                "a": f"{float(t):.4f}",
-                "b": f"{float(b):.4f}",
+                "a": a_str,
+                "b": b_str,
                 "e4": e4.mid().str(40, radius=False),
                 "e4_rad": e4.rad().str(5, radius=False),
                 "M": [m.mid().str(20, radius=False) for m in M],
@@ -343,16 +370,13 @@ def main():
         )
         if worst is None or e4 > worst[0]:
             worst = (e4, t, b)
-        print(
-            f"[{float(t):.4f},{float(b):.4f}]  E4={e4}",
-            flush=True,
-        )
+        log(f"[{a_str},{b_str}]  E4={e4}")
         t = b
 
     payload = {
         "schema": SCHEMA,
         "version": VERSION,
-        "region": [f"{float(a0):.4f}", f"{float(b0):.4f}"],
+        "region": [frac_decimal(a0, 4), frac_decimal(b0, 4)],
         "parameters": {
             "h": args.h,
             "rho": args.rho,
@@ -364,18 +388,22 @@ def main():
             "shift": args.shift,
         },
         "source": args.log,
-        "commit": git_commit(),
+        "commit": commit,
+        "dirty_code": False,
+        "code_sha256": code_hash,
+        "shift_sha256": shift_hash,
         "cells": cells,
     }
     payload["sha256"] = canonical_hash(payload)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=1, sort_keys=True)
         f.write("\n")
-    print(
+    log(
         f"celle={len(cells)}  massimo E4={worst[0]} in "
-        f"[{float(worst[1]):.4f},{float(worst[2]):.4f}]"
+        f"[{frac_decimal(worst[1], 4)},{frac_decimal(worst[2], 4)}]"
     )
-    print(f"hash={payload['sha256']}")
+    log(f"hash={payload['sha256']}")
+    log.close()
 
 
 if __name__ == "__main__":

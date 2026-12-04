@@ -15,7 +15,6 @@ Scrive un JSON con schema, parametri, commit, celle e hash canonico.
 import argparse
 import hashlib
 import json
-import subprocess
 import sys
 from fractions import Fraction
 
@@ -28,12 +27,34 @@ from certify_f4_local import (
     tail_derivative_bounds,
     tail_f4_bound,
 )
+from provenance import Logger, code_dirty, code_sha256, git_head
 
 ctx.dps = 220
 ctx.cap = 400
 
 SCHEMA = "f4-compact-cover"
-VERSION = "1.0"
+VERSION = "1.1"
+
+CODE_FILES = [
+    "scripts/certify_f4_compact.py",
+    "scripts/certify_f4_local.py",
+    "scripts/certify_local.py",
+    "scripts/check_tail_ratios.py",
+    "scripts/perturbation_bound.py",
+    "scripts/provenance.py",
+]
+
+
+def frac_decimal(value, digits):
+    """Rappresentazione decimale esatta di una Fraction con `digits` cifre."""
+    scale = 10**digits
+    scaled = value * scale
+    if scaled.denominator != 1:
+        raise SystemExit(f"griglia non decimale: {value}")
+    n = scaled.numerator
+    sign = "-" if n < 0 else ""
+    n = abs(n)
+    return f"{sign}{n // scale}.{n % scale:0{digits}d}"
 
 
 def canonical_hash(payload):
@@ -54,15 +75,6 @@ def cell_lower(t0, h, r, K, N, T):
     return poly - remainder - tail
 
 
-def git_commit():
-    try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], text=True
-        ).strip()
-    except Exception:
-        return None
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("a", nargs="?", default="0.01")
@@ -79,15 +91,31 @@ def main():
     )
     args = parser.parse_args()
 
+    if code_dirty(CODE_FILES):
+        raise SystemExit(
+            "codice non committato o modificato: committa prima di generare"
+        )
+
     a0, b0 = Fraction(args.a), Fraction(args.b)
     h, r = arb(args.h), arb(args.r)
     hf = Fraction(args.h)
     if not (r > h):
         raise SystemExit("serve r > h")
 
+    commit = git_head()
+    code_hash = code_sha256(CODE_FILES)
+    log = Logger(args.log)
+    log(f"# {SCHEMA} v{VERSION}")
+    log(f"# commit={commit}")
+    log(f"# code_sha256={code_hash}")
+    log(
+        f"# a={args.a} b={args.b} h={args.h} r={args.r} "
+        f"k={args.k} n_theta={args.n_theta}"
+    )
+
     T = tail_derivative_bounds(args.n_theta, args.a, args.b)
     for tr in T:
-        if not (tr < arb("1e-1000")):
+        if not (tr > 0 and tr < arb("1e-1000")):
             raise ArithmeticError("coda derivata non trascurabile")
 
     cells = []
@@ -97,8 +125,10 @@ def main():
         if b - t != 2 * hf:
             raise SystemExit(f"cella finale di larghezza anomala: {t}, {b}")
         t0 = (t + b) / 2
-        t0a = arb(f"{float(t0):.5f}")
-        low = cell_lower(t0a, h, r, args.k, args.n_theta, T)
+        t0_str = frac_decimal(t0, 5)
+        low = cell_lower(
+            arb(t0_str), h, r, args.k, args.n_theta, T
+        )
         if not (low > 0):
             raise SystemExit(f"cella non certificata: t0={t0}, lower={low}")
         endpoint = low.lower()
@@ -107,32 +137,34 @@ def main():
         allowance = endpoint.abs_upper() * arb("1e-50") + endpoint.rad()
         cells.append(
             {
-                "a": f"{float(t):.4f}",
-                "b": f"{float(b):.4f}",
-                "t0": f"{float(t0):.5f}",
+                "a": frac_decimal(t, 4),
+                "b": frac_decimal(b, 4),
+                "t0": t0_str,
                 "lower": endpoint.str(60, radius=False),
                 "rad": allowance.str(10, radius=False),
             }
         )
-        print(
-            f"t0={float(t0):.4f}  lower={low.mid()}  rad={low.rad()}",
-            flush=True,
+        log(
+            f"t0={t0_str}  lower_endpoint={endpoint.str(40, radius=False)}"
+            f"  rad={allowance.str(8, radius=False)}"
         )
         t = b
 
     payload = {
         "schema": SCHEMA,
         "version": VERSION,
-        "region": [f"{float(a0):.4f}", f"{float(b0):.4f}"],
+        "region": [frac_decimal(a0, 4), frac_decimal(b0, 4)],
         "parameters": {
-            "h": str(h),
-            "r": str(r),
+            "h": args.h,
+            "r": args.r,
             "k": args.k,
             "n_theta": args.n_theta,
             "dps": ctx.dps,
         },
         "source": args.log,
-        "commit": git_commit(),
+        "commit": commit,
+        "dirty_code": False,
+        "code_sha256": code_hash,
         "lower_semantics": (
             "lower is the lower endpoint of the rigorous interval; "
             "the guaranteed bound is lower - rad"
@@ -144,7 +176,8 @@ def main():
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, sort_keys=True)
         f.write("\n")
-    print(f"celle={len(cells)}  hash={payload['sha256']}", flush=True)
+    log(f"celle={len(cells)}  hash={payload['sha256']}")
+    log.close()
 
 
 if __name__ == "__main__":
