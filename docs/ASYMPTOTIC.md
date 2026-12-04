@@ -381,9 +381,10 @@ L'operatore \(L_0=2y\,d/dy-2\lambda y\) si espande in derivate ordinarie,
 la negatività della derivata logaritmica per ogni \(y\ge Y\), perché
 \(d/y\le d/Y\). L'identità \(L_0^j=\sum_m a_{j,m}D^m\) è verificata
 simbolicamente su \(y^k\) per \(j\le8\). Il risultato è \(<10^{-485}\) per
-\(n=8,\dots,20\), con coda geometrica \(n\ge21\). Il log riporta anche i
-contributi per ogni \((j,m)\) a \(n=8\), \(r=8\). I tre assert sono
-verificati
+\(n=8,\dots,20\). La coda \(n\ge21\) è coperta da un ratio test esplicito:
+\(T_{n+1}\le T_n/2\) per \(n=21,\dots,30\) (verificato per ogni \(r\le8\)),
+quindi \(T_{n\ge21}\le2T_{21}\). Il log riporta anche i contributi per ogni
+\((j,m)\) a \(n=8\), \(r=8\). I tre assert sono verificati
 termine per termine: grado relativo \(j\), \(b_{n,j}>0\), costruzione
 algebrica del maggiorante. La stima precedente
 (`scripts/tail_e0_bound.py`, SymPy + mpmath) dà lo stesso valore; il

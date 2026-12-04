@@ -209,9 +209,22 @@ def report_worst():
             )
 
 
+def verify_tail_ratio():
+    """T_{n+1} <= T_n/2 per n=21..30, per ogni r<=8."""
+    for r in range(1, R_MAX + 1):
+        for n in range(21, 31):
+            a = n_tail_bound(n, r)
+            b = n_tail_bound(n + 1, r)
+            if not (b <= a / 2):
+                raise ArithmeticError(
+                    f"rapporto di coda non valido: r={r}, n={n}"
+                )
+
+
 def main():
     verify_expansion()
     verify_monotonicity()
+    verify_tail_ratio()
     print(f"X = {X}")
     print(f"Y = {Y}")
     report_worst()
