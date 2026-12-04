@@ -418,6 +418,7 @@ per concludere `f4(s)>0`.
 - `scripts/certify_m0_s6.py` (2026-12-04): Cauchy complesso con `acb`.
   14 dischi di raggio `0.155` su `[0.2,1]`, `M_0≠0`, raggio interno
   `0.12`; `S_6^(0)≤4963`, `S_4^(0)≤71.4`, `S_2^(0)≤1.02`. Quindi
+  `E_1(r)` calcolato per ogni `r≤6`, massimo a `r=6`:
   `E_1≤(2+S_6)E_0+1.35e-8≈7.61e-3<1`: **primo passo certificato**.
 - Restano: stadi `E_1→E_2→E_3→E_4` con bound uniformi per `M_1,M_2,M_3`.
   I valori puntuali a `t=0.2` (`S_4≈0.19`, `S_2≈0.026`, `S_0≈0.0013`)
@@ -533,7 +534,8 @@ per concludere `f4(s)>0`.
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
-- **2026-12-04** — `E_0→E_1` certificato: `S_6^(0)≤4963` via Cauchy
+- **2026-12-04** — `E_0→E_1` certificato per ogni `r≤6` (massimo a `r=6`):
+  `S_6^(0)≤4963` via Cauchy
   complesso su 14 dischi (`certify_m0_s6.py`), `E_1≤7.61e-3<1`.
 - **2026-12-04** — primo passo `E_0→E_1`: `S_6^(0)` misurato decrescente da
   `8.70` a `0.27`; stima lineare `E_1≤1.64e-5`, quadratica `≈2.3e-9`

@@ -85,21 +85,36 @@ def main():
     for r in range(7):
         print(f"S_{r} <= {S[r]}")
 
-    # quadratici per r=6: 7 E0^2 + 84 E0^2 + delta delta'' h
-    quad = arb(7) * E0**2 + arb(84) * E0**2
-    # somma_i sum_j (j+2)(j+1) |H_{6-i-j}| <= sum_i sum_j (j+2)(j+1) B[...]
-    extra = arb(0)
-    for i in range(7):
-        for j in range(7 - i):
-            extra += (j + 2) * (j + 1) * (Mmax / R_EFF ** (6 - i - j))
-    quad += E0**2 * extra
+    # quadratici per ogni r<=6; si prende il massimo, non solo r=6
+    E1 = arb(0)
+    argmax = 0
+    quad_max = arb(0)
+    for r in range(7):
+        quad = arb(r + 1) * E0**2  # delta^2
+        quad += arb(
+            sum((i + 1) * (r - i + 1) for i in range(r + 1))
+        ) * E0**2  # (delta')^2
+        extra = arb(0)
+        for i in range(r + 1):
+            for j in range(r - i + 1):
+                extra += (
+                    (j + 2)
+                    * (j + 1)
+                    * (Mmax / R_EFF ** (r - i - j))
+                )
+        quad += E0**2 * extra  # delta delta'' h
+        e1 = (arb(2) + S[r]) * E0 + quad
+        if e1 > E1:
+            E1 = e1
+            argmax = r
+            quad_max = quad
+        print(f"r={r}: quadratico <= {quad}  E_1(r) <= {e1}")
 
-    E1 = (arb(2) + S[6]) * E0 + quad
-    print(f"quadratico <= {quad}")
-    print(f"E_1 <= (2+S_6)E_0 + quad = {E1}")
+    print(f"massimo per r={argmax}, quadratico <= {quad_max}")
+    print(f"E_1 <= {E1}")
     if not (E1 < 1):
         raise ArithmeticError("E_1 >= 1")
-    print("ESITO: E_1 < 1 certificato su [0.2,1]")
+    print("ESITO: E_1 < 1 certificato su [0.2,1] per ogni r<=6")
 
 
 if __name__ == "__main__":

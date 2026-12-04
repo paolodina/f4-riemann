@@ -442,7 +442,10 @@ con \(\sup|1/M_0|\le5.05\cdot10^{-3}\). Quindi
 E_1\le(2+S_6^{(0)})E_0+1.35\cdot10^{-8}
 \approx7.61\cdot10^{-3}<1.
 \]
-Il primo passo è certificato; il margine è circa \(130\).
+Il primo passo è certificato; il margine è circa \(130\). Il certificato
+calcola \(E_1(r)\) per ogni \(r=0,\dots,6\) e prende il massimo: il caso
+peggiore è \(r=6\), quindi il quadratico valutato a \(r=6\) maggiora tutti
+gli ordini.
 
 **Stadi successivi.** Con il bound uniforme \(S_6^{(0)}\le4963\), il primo
 passo è certificato. Per \(E_1\to E_2\) servirà \(S_4^{(1)}\), per
