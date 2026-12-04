@@ -10,6 +10,9 @@
 to their code commit and artifact commit as recorded in the manifest.
 The tag `v0.1.0` is historical and does not contain these certificates;
 no new tag exists yet.
+**Trusted core:** `docs/TRUSTED_CORE.md` states what the checkers
+verify, what they merely re-execute, and what is assumed; the audit
+should use it to separate re-execution from independent verification.
 **Purpose:** Independent mathematical and computational falsification attempt
 
 ---
