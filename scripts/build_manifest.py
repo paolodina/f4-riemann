@@ -26,6 +26,7 @@ from datetime import date
 
 PATHS = [
     "results/certificates/f_shift_all_030.json",
+    "results/certificates/f4_near_zero_cover.json",
     "results/certificates/f4_compact_001_02.json",
     "results/certificates/f4_vector_02_1.json",
     "results/certificates/dominance_constants.json",
@@ -102,7 +103,7 @@ def main():
             "artifact_commit e' il commit che contiene il file; "
             "code_commit e' il commit del codice dichiarato dal "
             "certificato (null per gli intermedi senza provenienza). "
-            "'artifacts' copre i cinque artefatti della catena corrente "
+            "'artifacts' copre i sei artefatti della catena corrente "
             "[0,+inf); 'historical' elenca i JSON intermedi/storici, "
             "non usati dai checker finali."
         ),
