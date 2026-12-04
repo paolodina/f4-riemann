@@ -2,7 +2,8 @@
 """Certificato della dominanza |f4(s)-f4(s1)| < f4(s1) per t>=1.
 
 Usa:
-- l'operatore completo D_t^r = sum_j c_{r,j} L^j per i jet di s1;
+- l'operatore completo D_t^r = sum_j c_{r,j} T^j per i jet di s1,
+  con T[P]=2yP'+(5/2-2y)P;
 - finestre y centrate correttamente;
 - le costanti C_max, K e il lower N4_00 dal certificato
   `dominance_constants.json`;
