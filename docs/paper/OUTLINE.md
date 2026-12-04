@@ -37,6 +37,7 @@ standalone; no implication for the Riemann Hypothesis is claimed.
 | 8 | The dominance region \([1,\infty)\) | 8–10 | full derivative operator, \(C_r/PR_r\), product rule, \(U_S/K\), uniform \(B_{\max}(\log y)^8\) tail, 109 intervals |
 | 9 | Assembly and proof of the theorem | 3–4 | interfaces, coverage of \([0,\infty)\), no gaps, conclusion |
 | 10 | Limitations and outlook | 3–4 | computer-assisted nature, trusted core, open mathematical questions, RH as separate programme |
+| 11 | Author contributions, provenance, and use of AI | 1–2 | human/AI roles, responsibility, audit target and conditions, no formal verification or RH implication (back matter) |
 
 The page counts are indicative. The target is a paper that is shorter
 and more readable than the dossier, not a fixed length.
@@ -97,9 +98,11 @@ Every region is presented with the same five-step pattern:
 
 ## Audit-dependent items
 
-Do not freeze in the paper before the audit:
+Do not freeze in the paper before the audit/delta audit is closed:
 
-- final numerical values and hashes;
+- final numerical values and hashes (v2 target, after the delta audit);
+- the closure of the v2 delta audit of the F1/F2/F3 fixes; the numerical
+  payloads are unchanged, but the provenance and manifest hashes are new;
 - the exact wording of the theorem and abstract;
 - the status of the \(M_4\) analytic facts (evenness, singularity);
 - any claim about the trusted core beyond what `TRUSTED_CORE.md`

@@ -1,0 +1,77 @@
+\section{Author contributions, provenance, and use of AI}
+\label{sec:provenance}
+
+\paragraph{Author's role.}
+The project was initiated and coordinated by Paolo Dina. The author's
+role was project conception and coordination, maintenance and
+reproduction of the computational artifacts, and preparation of the
+manuscript. The author does not claim a personal verification of the
+analytic derivations. The credibility of the result rests on the
+certificates, the checkers, and the independent audit described below,
+not on the author's personal expertise.
+
+\paragraph{AI assistance.}
+The mathematical derivations, the certification code, and the
+certificates were developed with AI assistance. The AI systems and
+versions used for the main derivations, code, and audit are recorded in
+the repository history and in the audit report. AI systems are not
+authors of this paper; the human author takes responsibility for the
+integrity of the manuscript and of the computational artifacts, and for
+the accurate reporting of the audit's scope and conditions.
+
+\paragraph{Independent audit.}
+The v1 computational artifacts were audited independently on the frozen
+target
+\[
+\texttt{audit-target-2026-12-04}
+\qquad(\text{commit }\texttt{3cc32ad}).
+\]
+The audit report is archived in the project repository as
+\texttt{docs/audit/2026-12-04\_independent\_audit\_report.md}. Its
+verdict is \emph{``Proof survives with conditions''}: no Critical or
+Major defect was found, and the dominance constants, the \(M_4\)
+majorant, the Taylor remainder, and the adaptive leaves were
+independently reimplemented and reproduced. The audit found one Minor
+check gap (F1) and informational notes F2--F5. F1--F3 were corrected in
+commit \texttt{a447ac4}; the four affected certificates were regenerated
+with identical numerical payloads (only provenance fields changed), and
+the post-audit target is
+\[
+\texttt{audit-target-2026-12-04-v2}
+\qquad(\text{peeled commit }\texttt{aaaf04c}).
+\]
+The delta audit is specified in \texttt{docs/AUDIT\_DELTA\_V2.md} and is
+pending at the time of this draft. The residual conditions are:
+\begin{enumerate}
+\item the delta audit of the F1/F2/F3 fixes and of the regenerated
+  certificates must be closed; the numerical payloads are unchanged, so
+  the v1 bounds carry over;
+\item the parity and analyticity of \(\Phi\), and the location of the
+  nearest singularity, are classical theta facts assumed but not
+  formalized;
+\item the correctness of Arb/acb (including \texttt{arb\_series}) is
+  assumed as the trusted computing base;
+\item the compact and vectorial cell bounds were re-executed and
+  sampled, but not independently reimplemented cell-by-cell for all
+  \(190\) and \(800\) cells;
+\item the \(PR\) grid uses binary floating point and is not
+  bit-portable across different \texttt{libm} implementations; this is
+  not soundness-critical because the cover uses \(C_{\max}\), not
+  \(PR_{\max}\).
+\end{enumerate}
+
+\paragraph{Independence of the audit.}
+The v1 audit was performed by a clean-context AI instance of the same
+model family as the development assistant. This is an independence of
+context, not of model family. A second audit by a human or by a
+different provider would further strengthen the claim; the paper does
+not present the audit as formal verification.
+
+\paragraph{What is not claimed.}
+The audit is not a formal verification in a proof assistant. No
+implication for the Riemann Hypothesis is claimed. The theorem is a
+standalone positivity result for the fourth Laguerre iterate of the
+Riemann theta kernel, proved computer-assisted on the stated target.
+All numerical statements in this paper refer to the certificates at the
+v2 target; the v1 audit report and the delta note are the references for
+the final values and hashes.

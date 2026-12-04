@@ -24,7 +24,7 @@ TeX installation.
 
 ```text
 main.tex
-sections/      10 body sections
+sections/      10 body sections + 11_provenance.tex
 appendices/    8 appendices
 refs.bib       natbib/bibtex bibliography
 ```

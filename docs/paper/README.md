@@ -3,12 +3,14 @@
 Questa cartella ospita la preparazione del paper, non la dimostrazione
 certificata. Regole:
 
-- **Stato:** outline pre-audit. Non è una fonte di verità matematica e
-  non fa parte del target congelato `audit-target-2026-12-04`
-  (commit `3cc32ad`).
-- **Numeri e hash definitivi** si congelano solo dopo l'audit
-  indipendente. Fino ad allora l'outline usa intervalli e rimandi ai
-  certificati, non valori definitivi.
+- **Stato:** draft post-audit v1 + target v2. L'audit v1 del target
+  `audit-target-2026-12-04` (commit `3cc32ad`) ha chiuso con
+  “Proof survives with conditions”. F1/F2/F3 sono stati corretti in
+  `a447ac4`; i certificati sono stati rigenerati con payload numerici
+  invariati (`9993035`); il target v2 è
+  `audit-target-2026-12-04-v2` (peeled `aaaf04c`) e il delta audit è
+  in `docs/AUDIT_DELTA_V2.md`, pendente. I valori e gli hash definitivi
+  si congelano solo dopo la chiusura del delta audit.
 - **Nessuna modifica al target:** i file qui sono post-target e non
   cambiano certificati, checker o manifest.
 - **Niente claim RH:** il paper presenta \(f_4>0\) come risultato
@@ -38,5 +40,9 @@ File previsti in seguito, dopo l'audit: `ABSTRACT.md`, `DRAFT_*.md`
    ricorrenza logaritmica, regola del prodotto.
 4. **I lemmi numerici essenziali restano nel corpo** (enunciato e idea
    della prova); l'apparato esaustivo va in appendice.
-5. **Il target dell'audit resta `3cc32ad`** finché non viene sostituito
-   da un nuovo target esplicitamente congelato.
+5. **Il target corrente è `audit-target-2026-12-04-v2`** (`aaaf04c`);
+   il target v1 `3cc32ad` resta storico. Il delta audit è pendente.
+6. **Provenance e uso dell'AI:** il paper dichiara ruoli e responsabilità
+   dell'autore umano, assistenza AI, target e condizioni dell'audit; gli
+   sistemi AI non sono autori. La sezione è
+   `manuscript/sections/11_provenance.tex`.
