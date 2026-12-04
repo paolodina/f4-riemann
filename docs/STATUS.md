@@ -513,33 +513,33 @@ empirici. Contributo: \(<10^{-3399}\). Le 190 celle passano ancora
 chiuso nel modello di aritmetica intervallare adottato; la coda
 `t\ge1` è certificata separatamente in §4.18.
 
-### 4.18 Coda `t≥1` certificata (2026-12-04)
+### 4.18 Coda `t≥1` certificata (2026-12-04, rigenerata)
 
-`scripts/certify_dominance_t.py` certifica
+`scripts/certify_dominance_constants.py` e
+`scripts/certify_dominance_t.py` certificano
 \[
 |f_4(s)-f_4(s_1)|<f_4(s_1)\qquad(t\ge1).
 \]
 Per \(y=\pi e^{4x}\in[Y_1,1000]\), \(Y_1=\pi e^4\):
-- \(M_r\) racchiude \(|s_1^{(r)}|\) sull'intervallo;
-- \(A\) è la somma dei monomiali assoluti, calcolata con la ricorrenza
-  maggiorante di \(L\) (non valutando \(f_4\) sulla box);
-- \(f_4(s_1)\ge e^{80x-16y}\cdot1492/(2^{25}x^{52})\);
-- \(\varepsilon\le1.6206331708\cdot10^{6}e^{-3y}\);
+- \(M_r=e^{5x-y}\sum_{j=1}^r|c_{r,j}(x)|\,|L^jP_1(y)|\) racchiude
+  \(|s_1^{(r)}|\) sull'intervallo, con l'operatore completo \(D_t^r\);
+- \(A\) è la somma dei monomiali assoluti, con la ricorrenza
+  maggiorante di \(L\);
+- \(f_4(s_1)\ge e^{80x-16y}N_{4,00}/(2^{25}x^{52})\), dove
+  \(N_{4,00}=N_4(X_0,Y_0)>0\) dal certificato shiftato;
+- \(\varepsilon\le C_{\max}e^{-3y}\), \(C_{\max}=6.2481\cdot10^{20}\);
 - \(16\varepsilon(1+\varepsilon)^{15}A/f_4(s_1)<1\).
 
-Risultati: 109 intervalli, prodotto massimo \(8.90\cdot10^{-6}<1\);
-coda \(y\ge1000\): \(4.43\cdot10^{-748}\). Segue \(f_4(s)>0\) per
-\(t\ge1\). Insieme a \([0,1]\), si ha
+Risultati: 109 intervalli, prodotto massimo \(2.5239\cdot10^{-67}<1\);
+coda \(y\ge1000\): \(2.4937\cdot10^{-779}\), con
+\(K=2.00137\cdot10^{64}\). Segue \(f_4(s)>0\) per \(t\ge1\). Insieme a
+\([0,1]\), si ha
 \[
 f_4(s)(t)>0\qquad\forall t\ge0.
 \]
-
-> **Nota (REVIEW_01).** Questo certificato usa solo il termine \(j=r\)
-> dell'operatore \(D_t^r\) e la finestra `yi` non copre `[ylo,yhi]`;
-> i valori \(8.90\cdot10^{-6}\) e \(4.43\cdot10^{-748}\) non sono
-> quindi certificati come scritti. Il target vero è comodamente
-> soddisfatto; il certificato va rigenerato con l'operatore completo e
-> `yi` centrato.
+`scripts/check_dominance.py` ricostruisce le costanti dal codice,
+verifica copertura, prodotti, coda e provenienza, e con `--tamper`
+controlla che certificati alterati vengano rifiutati.
 
 ### 4.19 Certificato vettoriale `[0.2,1]` (2026-12-04)
 

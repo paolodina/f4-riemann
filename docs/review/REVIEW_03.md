@@ -536,3 +536,24 @@ Verifiche eseguite:
 
 I rilievi §3.1–§3.4 e C1–C6 sono chiusi. Resta la dominanza
 \([1,\infty)\), con l'operatore completo \(D_t^r\) e `yi` centrato.
+
+---
+
+## 9. Dominanza [1,inf) rigenerata (2026-12-04)
+
+La coda è stata riscritta come richiesto (operatore completo \(D_t^r\),
+`yi` centrato, costanti derivate esplicitamente, lower \(N_4\) shiftato):
+
+| certificato | sha256 canonico | esito |
+|---|---|---|
+| `dominance_constants.json` | `df55688c…` | \(C_{\max}=6.2481\cdot10^{20}\), \(K=2.00137\cdot10^{64}\) |
+| `dominance_cover.json` | `f28d95d8…` | 109 intervalli, max prodotto \(2.5239\cdot10^{-67}\); coda \(2.4937\cdot10^{-779}\) |
+
+`check_dominance.py` ricostruisce le costanti dal codice e dallo shift,
+verifica copertura, prodotti, coda e provenienza; `--tamper` rifiuta
+prodotti/coda alterati, lacune e hash errati. I cinque controlli
+richiesti (operatore, finestre, costanti, coda infinita, giunzione)
+sono coperti.
+
+Pronto per l'audit indipendente mirato alla coda, come raccomandato
+prima del tag `v0.1.1`.

@@ -45,7 +45,7 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 | `[0, 0.01]` | Taylor globale + Cauchy + suddivisione adattiva | 8 foglie certificate, min lower ≈ `9.890567e27` | riprodotto 2026-12-03; derivazioni da auditare |
 | `[0.01, 0.2]` | 190 celle, Taylor + Cauchy, \(M\) sul rettangolo, \(K=160\) | minimo lower `5.042783e-46` | certificato; audit pendente |
 | `[0.2, 1]` | Taylor model shiftato + propagazione vettoriale | massimo `E_4≤1.989e-13` | certificato; audit pendente |
-| `[1, +∞)` | dominanza `|f4(s)-f4(s1)| < f4(s1)` | massimo `8.901235e-6`; coda `4.427e-748` | **da rigenerare** (review 01: operatore completo, `yi`) |
+| `[1, +∞)` | dominanza con `D_t^r` completo, `yi` centrato, `N4` shiftato | massimo prodotto `2.523935e-67`; coda `2.493698e-779` | certificato; audit pendente |
 | `[0, +∞)` | unione dei certificati | \(f_4(s)>0\) | **computer-assisted; audit indipendente da svolgere** |
 
 ## Contesto teorico
