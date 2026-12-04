@@ -18,6 +18,10 @@ Note:
   (sha256); i CSV prodotti sono in `results/`.
 - `scan_f4_positive.py` scrive `f4_scan_verified_0005_001.csv` nella directory
   corrente: non eseguirlo da `results/` senza backup.
+- La copia corretta è `../scan_f4_positive_fixed.py` (`rhi` per esponenti
+  positivi, `rlo` per negativi): il rerun 2026-12-04 certifica 9500/9500
+  intervalli e produce `results/f4_scan_verified_fixed_0005_001.csv`, identico
+  all'originale alla precisione stampata.
 - `scan_f4_positive.py` usa `M4_BOUND` valido per `|z|≤0.04`; i centri sono
   `≤0.01` e `R_TAYLOR=0.02`, quindi il disco locale è contenuto in
   `|z|≤0.03<0.04`. Dal 2026-12-04 il codice lo verifica con un assert in

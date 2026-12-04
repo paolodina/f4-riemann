@@ -119,7 +119,8 @@ obiettivo.
 | `scripts/check_dominance.py` | verifica M1–M3 del certificato di dominanza | JSON, `dps=200`, `--tamper` | **[V]** 2026-12-04; 109 intervalli, monotonia, margini direzionali, tamper |
 | `scripts/build_manifest.py` | manifest degli artefatti con artifact commit e scope | `MANIFEST.json` v1.1 | **[V]** 2026-12-04; 5 artefatti correnti + 3 storici |
 | `scripts/verify_p4_shift_local.py` | verifica da JSON lo shift locale con soli Arb | `dps=200` | **[V]** 2026-12-04; 0 non positivi in 0,08 s |
-| `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
+| `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` (copia corretta sotto) |
+| `scripts/scan_f4_positive_fixed.py` | copia corretta dello scan (`rhi`/`rlo`), output parametrico | stessi parametri, `--limit` per test | **[V]** 2026-12-04; 9500/9500 certificati; CSV identico all'originale alla precisione stampata |
 | `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
 | `scripts/archive/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** archiviato |
 | `scripts/archive/f4_0.py` | certificazione puntuale di `f4(0)` e diagnostica | `J_MAX=12`, 12 termini | **[R]** archiviato |
@@ -129,6 +130,7 @@ obiettivo.
 | File | Righe | Contenuto | Stato |
 |---|---:|---|---|
 | `results/f4_scan_verified_0005_001.csv` | 9500 | scan `[0.0005,0.01]`, tutte `CONDITIONALLY_CERTIFIED`, min lower `1.250493e28`; run con `M4 ≈ 4.45215e117` | **[V]** struttura; **[A]** `M4` |
+| `results/f4_scan_verified_fixed_0005_001.csv` | 9500 | rerun con `rhi`/`rlo` corretti; stessi status e stessi campi stampati del CSV originale | **[V]** 2026-12-04; **[A]** `M4` |
 | `results/f4_taylor_cauchy_0005_001.csv` | 9500 | stesse colonne e statistiche, tranne `lower/upper/remainder`; run con `M4` implicito `≈ 1.51771e112` | **[V]** struttura; **[A]** `M4` |
 | `results/f4_scan.csv` | 1 | `[1e-6,1.0001e-6]`, `NOT_CERTIFIED`, lower ≈ `-3.0e120`, resto ≈ `3.0e120` | **[V]** tentativo fallito |
 | `results/f4_scan_0005_001.csv` | 1 | `[5e-4,5.01e-4]`, `NOT_CERTIFIED`, lower ≈ `-4.8e68`, resto ≈ `4.8e68` | **[V]** tentativo fallito |
@@ -245,8 +247,16 @@ rlo ** (ell - 2 * k)
 
 per ogni esponente. Per `ell - 2k > 0` serve `rhi`, per `ell - 2k < 0` serve
 `rlo`. È numericamente trascurabile (`T` è un intervallo largo circa `1e-150`),
-ma la stima non è un upper bound rigoroso. Correggere in una copia e riprodurre
-lo scan.
+ma la stima non è un upper bound rigoroso.
+
+**Fix 2026-12-04.** La copia `scripts/scan_f4_positive_fixed.py` usa `rhi`
+per esponenti positivi e `rlo` per negativi. Il rerun completo (9500
+intervalli) certifica tutti gli intervalli; il CSV
+`results/f4_scan_verified_fixed_0005_001.csv` coincide campo per campo
+con `results/f4_scan_verified_0005_001.csv` alla precisione stampata
+(min lower `1.250493e28`). Resta condizionato a `M4_BOUND` e non fa
+parte della catena finale `[0,0.01]`, coperta da
+`certify_f4_full_interval.py`.
 
 ### 4.6 Limite del maggiorante complesso [V]
 
@@ -650,8 +660,10 @@ checker `check_f4_vector.py`. I vecchi `tail_cover_02_1.json`,
 - [x] script eseguiti e output conservati (`results/logs/`).
 - [x] `M4` riprodotto e riconciliato.
 - [ ] derivazione di `M4` verificata formalmente.
-- [ ] bug `rlo/rhi` corretto in una copia e scan riprodotto.
-- [ ] foglie adattive esportate.
+- [x] bug `rlo/rhi` corretto in una copia e scan riprodotto
+      (`scripts/scan_f4_positive_fixed.py`; 9500/9500, CSV identico).
+- [x] foglie adattive esportate in `f4_near_zero_cover.json` con
+      checker `check_f4_near_zero_cover.py`.
 - [x] `[0.01,0.2]` rifatto: 190 celle, minimo lower `5.0427829e-46`.
 - [x] coda `t→+∞` coperta dalla dominanza su `[1,∞)`.
 - [x] risposte ChatGPT acquisite (`docs/provenance/`).
