@@ -402,32 +402,60 @@ S_2^{(2)}\approx0.026,\quad S_0^{(3)}\approx0.0013,
 \qquad
 S_r^{(k)}=\sum_i(i+2)(i+1)|H_{r-i}^{(k)}|.
 \]
-Per il primo passo \(E_0\to E_1\), le costanti \(S_r^{(0)}\) misurate da
-`scripts/check_m0_s6.py` decrescono da \(S_6=8.70\), \(S_4=0.74\) a
-\(t=0.2\) fino a \(S_6=0.27\), \(S_4=0.13\) a \(t=1\). Con
-\(E_0\le1.53\cdot10^{-6}\), i termini lineari danno
+Per il primo passo \(E_0\to E_1\), posto
+\(e_k(r)=|\delta_k^{(r)}|/r!\) e \(h=1/M_0\),
+\(H_k=h^{(k)}/k!\), la ricorrenza
 \[
-E_1\le(2+S_6^{(0)})E_0\approx1.64\cdot10^{-5},
+\delta_1=2\delta_0+\delta_0^2+
+\frac{(\delta_0')^2-(1+\delta_0)\delta_0''}{M_0}
 \]
-e i quadratici
+dà, termine per termine e per \(r\le6\),
 \[
-7E_0^2+\frac{(84+168(1+E_0))E_0^2}{M_0}\approx1.9\cdot10^{-11}.
+e_1(r)\le2e_0(r)
++\sum_{i=0}^r e_0(i)e_0(r-i)
++\sum_{i=0}^r(i+1)(r-i+1)e_0(i+1)e_0(r-i+1)
 \]
-Il passo è quindi molto favorevole; resta da rendere uniforme
-\(S_6^{(0)}\) su \([0.2,1]\).
+\[
++\sum_{j=0}^r(j+2)(j+1)e_0(j+2)|H_{r-j}|
++\sum_{i+j+k=r}e_0(i)(j+2)(j+1)e_0(j+2)|H_k|.
+\]
+Con \(e_0\le E_0\) segue
+\[
+E_1\le2E_0+E_0S_6^{(0)}
++\bigl(7+84+882\bigr)E_0^2,
+\qquad
+S_r^{(0)}=\sum_{j=0}^r(j+2)(j+1)|H_{r-j}|,
+\]
+dove \(7=\sum_{i=0}^6 1\), \(84=\sum_{i=0}^6(i+1)(7-i)\) e
+\(882=(r+1)\max_{j\le6}(j+2)(j+1)\sum_{k=0}^6|H_k|\) è una stima crude
+del termine \(\delta_0h\delta_0''\). Le costanti misurate da `scripts/check_m0_s6.py` decrescono da
+\(S_6=8.70\), \(S_4=0.74\) a \(t=0.2\) fino a \(S_6=0.27\), \(S_4=0.13\)
+a \(t=1\). La versione **uniforme** è certificata da
+`scripts/certify_m0_s6.py` con Cauchy complesso: si copre \([0.2,1]\) con
+14 dischi di raggio \(0.155\) su cui \(M_0\neq0\) (verificato in `acb`),
+si usa un raggio interno \(r_{\mathrm{eff}}=0.12\), e si ottiene
+\[
+S_6^{(0)}\le4963,\qquad S_4^{(0)}\le71.4,\qquad S_2^{(0)}\le1.02,
+\]
+con \(\sup|1/M_0|\le5.05\cdot10^{-3}\). Quindi
+\[
+E_1\le(2+S_6^{(0)})E_0+1.35\cdot10^{-8}
+\approx7.61\cdot10^{-3}<1.
+\]
+Il primo passo è certificato; il margine è circa \(130\).
 
-L'amplificazione lineare complessiva è quindi
-\[
-(2+S_6^{(0)})(2+S_4^{(1)})(2+S_2^{(2)})(2+S_0^{(3)})\approx 95,
-\]
-e
-\[
-E_4\lesssim 95\cdot1.53\cdot10^{-6}\approx1.5\cdot10^{-4}\ll1.
-\]
-Questa parte è ancora una **stima**: i coefficienti \(H_j\) vanno
-maggiorati uniformemente su \([0.2,1]\), non solo a \(t=0.2\). Il margine
-rispetto a \(E_4<1\) è però di quasi quattro ordini di grandezza. La stima
-AD resta come controllo numerico indipendente, non come certificato.
+**Stadi successivi.** Con il bound uniforme \(S_6^{(0)}\le4963\), il primo
+passo è certificato. Per \(E_1\to E_2\) servirà \(S_4^{(1)}\), per
+\(E_2\to E_3\) \(S_2^{(2)}\), per \(E_3\to E_4\) \(S_0^{(3)}\), tutti
+uniformi. I valori puntuali a \(t=0.2\) sono
+\(S_4^{(1)}\approx0.19\), \(S_2^{(2)}\approx0.026\),
+\(S_0^{(3)}\approx0.0013\), ma non sono ancora certificati. Un prodotto
+ingenuo con il bound uniforme \(S_6^{(0)}\le4963\) e i valori puntuali
+successivi darebbe \(E_4\approx0.07<1\); usando per tutti gli stadi i
+bound uniformi di \(M_0\) si otterrebbe invece \(E_4>1\). La catena va
+quindi chiusa con bound uniformi specifici per \(M_1,M_2,M_3\), oppure
+sfruttando il profilo decrescente di \(E_1(t)\). La stima AD resta un
+controllo indipendente, non un certificato.
 
 ## 4. Induzione
 
@@ -568,9 +596,10 @@ non solo certificata numericamente.
    - **[fatto 2026-12-04]** bound uniforme
      \(E_0\le1.532\cdot10^{-6}\) su \([0.2,1]\), certificato Arb
      (`certify_tail_e0.py`), coda \(n>7\) inclusa;
-   - rendere uniformi le costanti \(S_r\) della ricorrenza
-     \(\delta_{k+1}=2\delta_k+\cdots\) (i valori a \(t=0.2\) danno
-     \(E_4\lesssim1.5\cdot10^{-4}\));
+   - **[fatto 2026-12-04]** \(S_r^{(0)}\) uniformi via Cauchy complesso
+     (`certify_m0_s6.py`): \(S_6\le4963\), \(E_1\le7.61\cdot10^{-3}<1\);
+   - proseguire con \(E_1\to E_2\to E_3\to E_4\), usando le costanti
+     \(S_r^{(k)}\) per \(M_k\); il margine del primo passo è circa \(130\);
    - maggiorare la coda theta \(n>40\) (trascurabile anche alle derivate
      richieste).
    La stima AD resta come controllo indipendente: primo ordine
