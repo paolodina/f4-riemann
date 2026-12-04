@@ -4,7 +4,8 @@
 \subsection{Strategy}
 
 On \(I_{0}=[0,0.01]\) we expand \(f_{4}\) in Taylor series at \(0\). The
-series of \(s\) is built from the exact theta derivatives
+series of \(s\) is built from the theta derivatives, computed as
+interval enclosures:
 \begin{equation}
 \label{eq:aj}
 a_{j}=\frac{\Phi^{(2j)}(0)}{(2j)!},
@@ -14,7 +15,7 @@ where each derivative is evaluated with the theta recurrence and a
 geometric tail at \(N_{\theta}=50\) terms; see \cref{app:theta}. The
 series of \(s\) is then propagated through four applications of \(L\),
 yielding the Taylor coefficients \(b_{k}\) of \(f_{4}\) at \(0\) up to
-the degree \(N_{\mathrm{Tay}}=160\). The shift
+the degree \(N_{\mathrm{Tay}}=160\). The majorant
 \(\mathcal{M}_{4}\) bounds the remainder.
 
 The section is organized as follows. \Cref{sec:near-zero-M4} states the
@@ -80,9 +81,10 @@ coefficients are retained.
 
 The numerical value of \(\mathcal{M}_{4}\) is the one used by the
 certificate; the derivation and the code map are in
-\cref{app:m4}. The two analytic inputs, the evenness of \(\Phi\) and the
-location of the singularity at \(t=-\pi^{2}/64\), are classical theta
-facts and are assumed, not formalized; see the audit conditions in
+\cref{app:m4}. The analytic inputs---the evenness of \(\Phi\), its
+analyticity in the strip \(|\Im x|<\pi/8\), and the location of the
+nearest singularity at \(t=-\pi^{2}/64\)---are classical theta facts
+and are assumed, not formalized; see the audit conditions in
 \cref{sec:provenance}.
 
 \subsection{Taylor remainder and adaptive leaves}
@@ -148,13 +150,15 @@ The certificate is
 \item the eight leaves with endpoints, lower bounds and depths;
 \item \(\mathcal{M}_{\Phi}\), \(\mathcal{M}_{4}\) and the four
   stages;
-\item the code commit, the artifact commit, the canonical and file
-  hashes, and the generating log.
+\item the code commit and code hash, the canonical hash, and the
+  generating log; the artifact commit and the file hash are recorded in
+  the manifest.
 \end{itemize}
 The checker \texttt{check\_f4\_near\_zero\_cover.py} verifies the
 schema, the canonical hash, the provenance, the leaf ordering and
-coverage, the positivity of the lower bounds, and the consistency of
-\(\mathcal{M}_{\Phi}\) and \(\mathcal{M}_{4}\). It does not recompute
+coverage, the positivity of the lower bounds, and the positivity and
+stage consistency of the recorded \(\mathcal{M}_{\Phi}\) and
+\(\mathcal{M}_{4}\). It does not recompute
 \(\mathcal{M}_{4}\); the majorant is tied to the code by the
 provenance and by the derivation in \cref{app:m4}, and the trusted-core
 taxonomy in \cref{app:trusted-core} states what is verified and what is

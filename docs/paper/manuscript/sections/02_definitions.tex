@@ -183,11 +183,12 @@ A certificate records:
 \item the mathematical parameters and the region it covers;
 \item the Arb/acb data (cells, leaves, constants, products, tail);
 \item a canonical hash of its content;
-\item the code commit and the artifact commit that produced it;
+\item the code commit and code hash;
 \item the log of the generating run.
 \end{enumerate}
 The manifest \texttt{MANIFEST.json} v1.1 collects the current
-certificates and the historical intermediate files. The trusted core
+certificates and the historical intermediate files, and records the
+artifact commit and the file hash of each certificate. The trusted core
 and the checker taxonomy are described in \cref{app:trusted-core} and
 in the archived \texttt{TRUSTED\_CORE.md}; the precise numerical values
 and hashes are frozen at the v2 audit target
