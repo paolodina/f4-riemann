@@ -150,6 +150,11 @@ matematica delle derivazioni resta da auditare.
 | `docs/provenance/2026-12-03_chatgpt_qa.md` | risposte della sessione ChatGPT sulle questioni di provenienza |
 | `docs/MATHEMATICS.md` | definizioni, ricorrenza \(Q_k\), operatore \(L\), formule |
 | `docs/M4_DERIVATION.md` | derivazione del maggiorante \(M_4\) su `[0,0.01]` e mappa del codice |
+| `docs/AUDIT_CHALLENGE_F4.md` | sfida di audit indipendente: aree, formato del report, verdetti |
+| `docs/AUDIT_TARGET.md` | target congelato, tabella artefatti, comandi e limiti noti |
+| `docs/TRUSTED_CORE.md` | TCB, tassonomia dei checker, cosa l'audit deve rifare |
+| `docs/AUDIT_PROMPT_TEMPLATE.md` | template riutilizzabile del prompt operativo di audit |
+| `docs/AUDIT_PROMPT_2026-12-04.md` | istanza concreta del prompt per il target `audit-target-2026-12-04` |
 | `docs/ASYMPTOTIC.md` | derivazione asintotica storica per `t≥0.2`; stato attuale nei certificati |
 | `docs/checkpoints/` | aggiornamenti numerati passati all'LLM esterno, con indice |
 | `docs/COMPUTATIONAL_METHOD.md` | metodo di certificazione, parametri, maggioranti |
