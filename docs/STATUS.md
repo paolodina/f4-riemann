@@ -97,6 +97,8 @@ obiettivo.
 | `scripts/check_tail_cover.py` | assemblatore d'integrità della copertura `[0.2,1]` | JSON con 31 celle | **[V]** 2026-12-04; copertura senza lacune, massimo `E_4=2.986903e-2` |
 | `scripts/check_p4_shift_local.py` | shift locale di `N` e verifica di coefficienti positivi | `X0=27/100`, Arb `dps=200` | **[V]** 2026-12-04; 736 coefficienti positivi, minimo `1492` |
 | `scripts/export_p4_shift_local.py` | esporta lo shift locale in JSON (`p4-shift-local` v1.0) | `--x0 27/100` | **[V]** 2026-12-04; SHA-256 `5a2bb709…` |
+| `scripts/certify_f4_local.py` | certificato locale diretto `f4(s)>0`: Taylor + Cauchy | `h=5e-4`, `r=1e-3`, `K=20`, `N=40` | **[V]** 2026-12-04; 190 celle su `[0.01,0.2]`, minimo `5.04e-46` |
+| `scripts/check_f4_compact.py` | assemblatore della copertura `[0.01,0.2]` | JSON con 190 celle | **[V]** 2026-12-04; copertura senza lacune |
 | `scripts/verify_p4_shift_local.py` | verifica da JSON lo shift locale con soli Arb | `dps=200` | **[V]** 2026-12-04; 0 non positivi in 0,08 s |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
@@ -467,6 +469,27 @@ quella zona. La valutazione diretta dà comunque `f4(s)>0` a `t=0.0144`,
 base. La via AD non è un certificato (resto di ordine ≥3, copertura
 uniforme in `x`).
 
+### 4.17 Compatto `[0.01,0.2]` certificato (2026-12-04)
+
+`scripts/certify_f4_local.py` certifica direttamente `f4(s)>0` su 190
+celle di ampiezza `0.001` che coprono `[0.01,0.2]`, con
+`h=0.0005`, `r=0.001`, `K=20`, `N_THETA=40`:
+- Taylor di `f4(s)` in `t0` dalla serie theta;
+- Horner intervallare su `[t0-h,t0+h]`;
+- resto di Cauchy su un disco complesso di raggio `r`;
+- coda theta `n>40` maggiorata separatamente.
+
+Minimo lower bound: `5.042761e-46` (cella `[0.199,0.2]`). Il JSON
+`results/certificates/f4_compact_001_02.json` e
+`check_f4_compact.py` verificano copertura e positività senza lacune.
+
+Insieme a `[0,0.01]` (certificato principale) e `[0.2,1]` (catena
+asintotica), segue
+\[
+f_4(s)(t)>0\qquad\forall t\in[0,1].
+\]
+Resta la coda `t\ge1` (bound crude per `x\ge1`).
+
 ---
 
 ## 5. Priorità
@@ -534,9 +557,9 @@ uniforme in `x`).
 - [x] catena locale sulla cella decisiva `[0.2,0.21]` (`E_4≤2.99e-2`).
 - [x] estensione a `[0.21,0.5]` (28 celle da `0.01`).
 - [x] copertura completa di `[0.2,1]` senza lacune.
-- [ ] compatto `[0.01,0.2]`; `f4(s1)<0` su `(0.01369,0.04339)`, quindi
-      serve un certificato diretto di `f4(s)` lì. `f4(s1)>0` è
-      certificato per `x≥0.27` (`t≥0.0729`) dallo shift locale.
+- [x] compatto `[0.01,0.2]`: 190 celle dirette, minimo lower `5.04e-46`.
+- [x] `f4(s)>0` su `[0,1]` (unione di `[0,0.01]`, `[0.01,0.2]`,
+      `[0.2,1]`).
 - [x] bound rigoroso della coda `n>40` per `E_0` (`n>7 <1e-485`).
 - [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.
@@ -582,6 +605,9 @@ uniforme in `x`).
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
+- **2026-12-04** — compatto `[0.01,0.2]` certificato con 190 celle
+  dirette (Taylor + Cauchy), minimo lower `5.04e-46`; quindi
+  `f4(s)>0` su `[0,1]`.
 - **2026-12-04** — shift locale `X0=0.27` esportato in JSON
   (`p4-shift-local` v1.0, SHA-256 `5a2bb709…`) e verificato in Arb;
   scan `0.22`–`0.26`: `170,96,61,14,7` coefficienti non positivi.
