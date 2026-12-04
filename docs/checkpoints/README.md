@@ -19,7 +19,7 @@ lavoro e passati all'LLM esterno (GPT) per la revisione. Sono uno
 
 La numerazione `21` è assente: il risultato della cella `[0.2,0.21]` è
 confluito direttamente nel `22`. I nuovi aggiornamenti vanno scritti qui
-con il numero successivo (`45_...`, `46_...`, ...).
+con il numero successivo (`46_...`, `47_...`, ...).
 
 I checkpoint `26`–`43` coprono la certificazione di `[0.2,1]`
 (vettoriale), il compatto `[0.01,0.2]`, la dominanza `[1,∞)` e le
@@ -28,6 +28,10 @@ review 01–04. Il `44` chiude REVIEW_05: bound puntuale
 prova esplicita del rapporto \(n\ge21\), costanti outward,
 certificati rigenerati, checker `check_dominance.py` portato a M1–M3,
 `MANIFEST.json` v1.1 e documentazione aggiornata.
+
+Il `45` è l'aggiornamento strategico per GPT verso l'audit e il paper:
+stato dei certificati, punti aperti (M4, foglie adattive, `rlo/rhi`,
+griglia PR float) e domande su struttura del paper e rapporto con RH.
 
 Alcuni checkpoint correggono esplicitamente i precedenti: il `10`
 corregge l'operatore del `09`, il `15` sostituisce il bound di Cauchy del
