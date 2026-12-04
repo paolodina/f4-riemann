@@ -1,5 +1,140 @@
 \section{Theta series and coefficient construction}
 \label{app:theta}
 
-% TODO (outline): Q_k recurrence, CPOLY tail, coefficients a_j = Phi^(2j)(0)/(2j)!.
+\subsection{Derivative polynomials}
 
+Write \(q_{n}=\pi n^{2}e^{4x}\). The theta series is
+\[
+\Phi(x)=\sum_{n\ge1}\pi n^{2}(2q_{n}-3)e^{5x-q_{n}}.
+\]
+Differentiating \(k\) times gives
+\begin{equation}
+\label{eq:phi-derivative}
+\Phi^{(k)}(x)
+=
+\sum_{n\ge1}\pi n^{2}\mathcal Q_{k}(q_{n})e^{5x-q_{n}},
+\end{equation}
+where \(\mathcal Q_{0}(q)=2q-3\) and
+\begin{equation}
+\label{eq:Q-recurrence}
+\mathcal Q_{k+1}(q)=4q\,\mathcal Q_{k}'(q)+(5-4q)\mathcal Q_{k}(q).
+\end{equation}
+The recurrence follows by differentiating
+\(\pi n^{2}\mathcal Q_{k}(q_{n})e^{5x-q_{n}}\) in \(x\), using
+\(dq_{n}/dx=4q_{n}\). The polynomials \(\mathcal Q_{k}\) have integer
+coefficients. Let
+\[
+\Gamma_{k}=\sum|\text{coefficients of }\mathcal Q_{k}|.
+\]
+For \(q\ge1\),
+\begin{equation}
+\label{eq:Q-Gamma}
+|\mathcal Q_{k}(q)|\le\Gamma_{k}q^{k+1}.
+\end{equation}
+In coefficient form, if \(\mathcal Q_{k}=\sum_{j}c_{j}q^{j}\), then
+\(\mathcal Q_{k+1}=\sum_{j}\bigl((4j+5)c_{j}q^{j}-4c_{j}q^{j+1}\bigr)\).
+The near-zero certifier builds the coefficient arrays for
+\(k\le336\) (it needs \(k=2j\) with \(j\le168\)); the compact and
+vector generators need only \(k\le8\). The \(\Gamma_{k}\) used below
+are computed from these arrays.
+
+\subsection{Theta tails}
+
+The disk bound of \cref{lem:theta-disk} controls the whole series on a
+complex \(x\)-disk. For the truncated series in the compact and vector
+regions we use the tail \(n>N\) of \eqref{eq:phi-derivative}. Let
+\(m_{0}=N+1\), \(x_{\min}\le x\le x_{\max}\),
+\(y_{\min}=\pi e^{4x_{\min}}\), \(y_{\max}=\pi e^{4x_{\max}}\), and
+\begin{equation}
+\label{eq:theta-tail}
+r_{l}=\left(\frac{m_{0}+1}{m_{0}}\right)^{2l+4}
+e^{-y_{\min}(2m_{0}+1)}.
+\end{equation}
+If \(r_{l}<1\), then
+\begin{equation}
+\label{eq:theta-tail-bound}
+\left|\sum_{n>N}\pi n^{2}\mathcal Q_{l}(q_{n})e^{5x-q_{n}}\right|
+\le
+\pi\Gamma_{l}y_{\max}^{l+1}e^{5x_{\max}}
+\frac{m_{0}^{2l+4}e^{-y_{\min}m_{0}^{2}}}{1-r_{l}}.
+\end{equation}
+Indeed, \(|\mathcal Q_{l}(q_{n})|\le\Gamma_{l}(n^{2}y)^{l+1}\), the
+factor \(e^{5x}\) is bounded by \(e^{5x_{\max}}\), and the remaining
+sum is geometric with ratio bounded by \(r_{l}\). The code checks
+\(r_{l}<1\) and returns the right side of
+\eqref{eq:theta-tail-bound}.
+
+For the near-zero region the same estimate is applied at \(x=0\), where
+\(q_{n}=\pi n^{2}\) and \(y_{\min}=\pi\); the tail is evaluated with
+\(N=N_{\theta}=50\) terms, and the tail of each derivative is stored
+with the Taylor coefficients.
+
+\subsection{Derivatives in \texorpdfstring{\(t\)}{t}}
+
+For a function of \(x\), with \(t=x^{2}\),
+\begin{equation}
+\label{eq:composite}
+\frac{d^{r}}{dt^{r}}F(x)
+=
+\sum_{l=0}^{r}A_{r,l}\,x^{l-2r}\frac{d^{l}}{dx^{l}}F(x),
+\end{equation}
+where the rational numbers \(A_{r,l}\) satisfy \(A_{0,0}=1\) and
+\begin{equation}
+\label{eq:composite-recurrence}
+A_{r+1,l}=\frac{1}{2}\left((l-2r)A_{r,l}+A_{r,l-1}\right),
+\end{equation}
+with \(A_{r,l}=0\) when \(l<0\) or \(l>r\). The recurrence is the
+coefficient form of \(d/dt=(1/(2x))\,d/dx\). The code uses
+\eqref{eq:composite} with \(r\le8\) and the tail
+\eqref{eq:theta-tail-bound} to obtain the uniform bounds
+\(T_{r}\ge\sup|\rho_{N}^{(r)}|\) of \cref{sec:compact} and the initial
+\(e_{0}\) of \cref{sec:vector}.
+
+\subsection{Taylor coefficients at zero}
+
+At \(x=0\), \(q_{n}=\pi n^{2}\), and \eqref{eq:phi-derivative} gives
+\[
+\Phi^{(k)}(0)=\sum_{n\ge1}\pi n^{2}\mathcal Q_{k}(\pi n^{2})e^{-\pi n^{2}}.
+\]
+The series is even, so only even derivatives are needed. The
+near-zero certificate forms
+\begin{equation}
+\label{eq:app-aj}
+a_{j}=\frac{\Phi^{(2j)}(0)}{(2j)!},
+\qquad j=0,\dots,J,
+\end{equation}
+with \(J=N_{\mathrm{Tay}}+8\) and \(N_{\mathrm{Tay}}=160\), truncating
+the sum at \(N_{\theta}=50\) and adding the tail
+\eqref{eq:theta-tail-bound}. It then applies \(L\) four times to the
+series of \(s\) in \(t\) and keeps the coefficients
+\(b_{k}\) up to \(k=N_{\mathrm{Tay}}\). The vector region uses the same
+construction at the cell level, with \(N_{\theta}=40\), to form the
+initial error \(e_{0}\) of \cref{sec:vector}.
+
+\subsection{Code map}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.42\linewidth}p{0.22\linewidth}@{}}
+\toprule
+Object & Code & Used in \\
+\midrule
+\(\mathcal Q_{k}\), \(\Gamma_{k}\) &
+  \texttt{\seqsplit{certify\_f4\_local.py}}
+  (\texttt{\seqsplit{THETA\_Q}}) & compact, vector \\
+\(\Phi^{(k)}(0)\), \(a_{j}\) &
+  \texttt{\seqsplit{certify\_f4\_near\_zero\_cover.py}} & near zero \\
+\(\Phi^{(l)}\), tails \(T_{r}\) &
+  \texttt{\seqsplit{certify\_f4\_local.py}}
+  (\texttt{\seqsplit{tail\_derivative\_bounds}}) & compact, vector \\
+\(\mathcal Q_{k}\) tail in the dominance constants &
+  \texttt{\seqsplit{certify\_tail\_e0.py}} & dominance \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The polynomial recurrence, the \(\Gamma_{k}\) bound and the tail
+estimate are part of the trusted core as mathematical formulas; the
+code is audited through the certificates and the checkers described in
+\cref{app:certificates,app:trusted-core}.

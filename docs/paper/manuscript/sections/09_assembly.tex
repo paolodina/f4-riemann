@@ -1,5 +1,118 @@
 \section{Assembly and proof of the theorem}
 \label{sec:assembly}
 
-% TODO (outline): interfaces, coverage of [0,infinity), no gaps, conclusion.
+\subsection{The four local results}
 
+The four preceding sections prove the following statements.
+\begin{enumerate}
+\item \emph{Near zero} (\cref{sec:near-zero}): \(f_{4}(t)>0\) for
+  \(0\le t\le0.01\).
+\item \emph{Compact} (\cref{sec:compact}): \(f_{4}(t)>0\) for
+  \(0.01\le t\le0.2\).
+\item \emph{Vector} (\cref{sec:vector}): \(f_{4}(t)>0\) for
+  \(0.2\le t\le1\).
+\item \emph{Dominance} (\cref{sec:dominance}): \(f_{4}(t)>0\) for
+  \(t\ge1\).
+\end{enumerate}
+Each statement is obtained from its certificate and checker, and each
+certificate covers its region with strict inequalities. The coverage
+data are summarized in \cref{tab:assembly}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Region & Cover & Certificate & Interface \\
+\midrule
+\(I_{0}=[0,0.01]\) & \(8\) leaves & \texttt{\seqsplit{f4\_near\_zero\_cover.json}} &
+  \(I_{0}\cap I_{1}=\{0.01\}\) \\
+\(I_{1}=[0.01,0.2]\) & \(190\) cells & \texttt{\seqsplit{f4\_compact\_001\_02.json}} &
+  \(I_{1}\cap I_{2}=\{0.2\}\) \\
+\(I_{2}=[0.2,1]\) & \(800\) cells & \texttt{\seqsplit{f4\_vector\_02\_1.json}} &
+  \(I_{2}\cap I_{3}=\{1\}\) \\
+\(I_{3}=[1,\infty)\) & \(109\) intervals + tail &
+  \texttt{\seqsplit{dominance\_cover.json}} & --- \\
+\bottomrule
+\end{tabular}
+\caption{The four regions, their covers, certificates and interfaces.}
+\label{tab:assembly}
+\end{table}
+
+The dominance cover is complemented by
+\texttt{dominance\_constants.json}, which supplies \(C_{r}\), \(K\)
+and \(N_{4,00}\); the vector and dominance arguments also use the shared
+shift certificate \texttt{f\_shift\_all\_030.json}. Counting the shared
+shift certificate, the chain has the six artifacts of
+\cref{app:certificates}.
+
+\subsection{No gaps}
+
+The regions meet at the points \(0.01\), \(0.2\) and \(1\):
+\[
+I_{0}\cap I_{1}=\{0.01\},\qquad
+I_{1}\cap I_{2}=\{0.2\},\qquad
+I_{2}\cap I_{3}=\{1\}.
+\]
+The near-zero leaves are exported with decimal endpoints rounded
+outward, and their lower bounds are recomputed on the same endpoints
+that are stored (\cref{sec:near-zero}); the union of the eight leaves
+contains \([0,0.01]\), and the last endpoint lies slightly above
+\(0.01\).
+The compact certificate covers \([0.01,0.2]\) with \(190\) cells of
+half-width \(h=5\cdot10^{-4}\); the vector certificate covers
+\([0.2,1]\) with \(800\) cells of width \(0.001\); the dominance
+certificate covers \([Y_{1},1000]\) with \(109\) intervals and the tail
+\([1000,\infty)\). Since \(y=\pi e^{4x}\ge Y_{1}=\pi e^{4}\) is
+equivalent to \(x\ge1\), i.e.\ \(t\ge1\), the dominance region is
+exactly \([1,\infty)\).
+
+Each cover is checked independently of the numerical bounds:
+\begin{itemize}
+\item \texttt{check\_f4\_near\_zero\_cover.py} checks the ordering and
+  coverage of the eight leaves;
+\item \texttt{check\_f4\_compact.py} checks the geometry and the
+  coverage of the \(190\) cells;
+\item \texttt{check\_f4\_vector.py} checks the coverage of the \(800\)
+  cells on \([0.2,1]\);
+\item \texttt{check\_dominance.py} checks the exact partition of
+  \([Y_{1},1000]\) (endpoints from the generator's
+  \texttt{partition()}), the absence of gaps, and the tail.
+\end{itemize}
+The checkers are described in \cref{app:trusted-core}. At each
+interface the two neighboring regions are closed and share the
+endpoint, so the shared point is covered by both; no point of
+\([0,\infty)\) is left uncovered.
+
+\subsection{Proof of the main theorem}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let \(t\ge0\). If \(0\le t\le0.01\), apply the near-zero result; if
+\(0.01\le t\le0.2\), apply the compact result; if \(0.2\le t\le1\),
+apply the vector result; if \(t\ge1\), apply the dominance result. The
+four cases cover \([0,\infty)\), and in each case \(f_{4}(t)>0\).
+\end{proof}
+
+The proof is a finite computation: the four local arguments, the six
+certificates, the coverage checks and the interfaces. The four regions
+use different numerical methods, so a defect would have to affect
+several independent computations; this is a practical safeguard, not a
+formal one.
+
+\subsection{What the assembly assumes}
+
+The assembly assumes the trusted computing base of
+\cref{app:trusted-core}: the correctness of Arb/acb arithmetic, SymPy
+for the symbolic identities, the generator formulas as mathematical
+claims, and the checker logic. It also assumes the classical theta
+facts listed in \cref{app:m4}: the evenness of \(\Phi\), its
+analyticity in the strip \(|\Im x|<\pi/8\), and the location of the
+nearest singularity at \(t=-\pi^{2}/64\). Under these assumptions, the
+four local results and the cover of \([0,\infty)\) prove
+\cref{thm:main}.
+
+The assembly does not assume any relation to the Riemann Hypothesis.
+The interfaces and the global coverage were checked in the independent
+v1 audit, and the audit also reimplemented the dominance constants, the
+\(\mathcal{M}_{4}\) majorant and the near-zero leaves. The residual
+conditions are stated in \cref{sec:provenance}.

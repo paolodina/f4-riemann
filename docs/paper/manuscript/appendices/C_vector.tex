@@ -1,6 +1,157 @@
 \section{Vector method details}
 \label{app:vector}
 
-% TODO (outline): shifted numerators, Taylor model, polar bound, harmonic minimum
-% principle, Cauchy tails.
+\subsection{The shifted numerators}
 
+For \(k=0,\dots,4\), the \(n=1\) iterate is
+\[
+f_{k}(s_{1})=G_{k}
+=e^{a_{k}x-b_{k}y}\frac{N_{k}(x,y)}{d_{k}x^{m_{k}}},
+\]
+with \(a_{k}=5\cdot2^{k}\), \(b_{k}=2^{k}\), \(d_{0}=1\), \(m_{0}=0\),
+and the denominators of \eqref{eq:Nk}. In the shifted variables
+\(u=x-X_{0}\), \(z=y-Y_{0}\), \(X_{0}=3/10\),
+\(Y_{0}=\pi e^{4X_{0}}\), the certificate
+\texttt{f\_shift\_all\_030.json} stores every coefficient of
+\(N_{k}(X_{0}+u,Y_{0}+z)\) as a rational combination of powers of
+\(Y_{0}\) and \(\pi\), for \(k=1,\dots,4\). The support is a complete
+box in \((u,z)\), including the constant term. \Cref{tab:shift} lists
+the sizes and the smallest coefficient of each numerator.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lcrl@{}}
+\toprule
+\(k\) & \((d_{k},m_{k})\) & Coefficients & Smallest coefficient \\
+\midrule
+1 & \((4,3)\) & 8 & \(3.1582734\ldots\cdot10^{1}\) \\
+2 & \((32,10)\) & 40 & \(2.3939258\ldots\cdot10^{2}\) \\
+3 & \((4096,24)\) & 176 & \(5.5016456\ldots\cdot10^{4}\) \\
+4 & \((2^{25},52)\) & 736 & \(2.9057380\ldots\cdot10^{9}\) \\
+\bottomrule
+\end{tabular}
+\caption{Shifted numerators: denominators and smallest shifted
+coefficients.}
+\label{tab:shift}
+\end{table}
+
+The verifier \texttt{verify\_shift\_all.py} recomputes every
+coefficient with Arb, checks that all are positive and that the support
+is complete, and checks the identity \(N_{k}=d_{k}x^{m_{k}}P_{k}\) at
+sample points. Since every shifted coefficient is positive and
+\(u,z\ge0\) on \(x\ge X_{0}\), \(y\ge Y_{0}\), the inequality
+\(N_{k}\ge N_{k}(X_{0},Y_{0})>0\) follows. For \(k=0\),
+\(N_{0}=P_{1}(y)=\pi(2y-3)>0\) for \(y\ge Y_{0}\).
+
+\subsection{The Taylor model and the polar bound}
+
+For a cell center \(c\), the code builds the Taylor coefficients of
+\(N_{k}\) at \(c\) up to order \(J=80\). Let
+\(D_{2}=\{t:|t-c|\le\varrho_{2}\}\), with \(\varrho_{2}=0.004\), and
+let \(a_{\max}\) be the absolute sum of the shifted coefficients of
+\(N_{k}\) evaluated at the corner of the bounding rectangle in the
+shifted variables:
+\[
+a_{\max}=\sum_{i,j}|c_{ij}|\,u_{\max}^{i}z_{\max}^{j},
+\qquad
+u_{\max}=x_{\max}+X_{0},\quad
+z_{\max}=y_{\max}+Y_{0},
+\]
+where \(x_{\max}=\sqrt{c+\varrho_{2}}\), \(y_{\max}=\pi e^{4x_{\max}}\)
+(and \(a_{\max}=\pi(2y_{\max}+3)\) for \(k=0\)). The remainder of the
+Taylor model on \(D_{2}\) is bounded by
+\begin{equation}
+\label{eq:model-remainder}
+a_{\max}\frac{(\varrho/\varrho_{2})^{J+1}}{1-\varrho/\varrho_{2}},
+\qquad \varrho=0.002.
+\end{equation}
+Evaluating the model on \(30\) arcs that cover the circle
+\(|t-c|=\varrho\) gives upper bounds for \(|N_{k}|\). By the maximum
+modulus principle these bounds control \(N_{k}\) on the disk
+\(D=\{t:|t-c|\le\varrho\}\).
+
+For the lower bound, the code evaluates the shifted polynomial for
+\(N_{k+1}\) on the same arcs in polar form. Writing
+\(u=|u|e^{i\alpha}\), \(z=|z|e^{i\beta}\), it uses
+\(\Re(u^{i}z^{j})=|u|^{i}|z|^{j}\cos(i\alpha+j\beta)\) and interval
+lower bounds for the cosine. The minimum over the arcs is a positive
+lower bound for \(\Re N_{k+1}\) on the circle; by the minimum principle
+\(\Re N_{k+1}>0\) in \(D\), and \(N_{k+1}\) has no zeros there. This
+gives \eqref{eq:Mk-formula}.
+
+\subsection{The Taylor tail for \texorpdfstring{\(1/\mu_{k}\)}{1/mu}}
+
+Let \(H_{m}\) be the coefficient of \((1/\mu_{k})(t)\) at \(c\), as in
+\eqref{eq:Hj}. For \(|t-c|\le h\), the binomial expansion gives
+\[
+\left|\frac{1}{j!}\left(\frac{1}{\mu_{k}}\right)^{(j)}(t)\right|
+\le
+\sum_{m=j}^{J}\binom{m}{j}|H_{m}|h^{m-j}
++
+\binom{J+1}{j}\frac{M_{k}}{\varrho^{j}}q^{J+1-j}
+\frac{1}{1-R_{j}},
+\]
+with \(q=h/\varrho=1/4\) and
+\(R_{j}=q(J+2)/(J+2-j)\). The tail uses
+\(|H_{m}|\le M_{k}/\varrho^{m}\), valid because \(1/\mu_{k}\) is
+analytic and bounded by \(M_{k}\) on \(D\). Only \(j\le6\) enter the
+propagation; for these \(R_{j}\le R_{6}=41/152<1\). The resulting
+uniform bounds are \(\overline H_{j}(h)\).
+
+\subsection{The vector recurrence}
+
+The majorant recurrence for the components is
+\begin{align}
+e_{k+1}(r)
+&=
+2e_{k}(r)
++\sum_{i=0}^{r}e_{k}(i)e_{k}(r-i)
+\notag\\
+&\quad
++\sum_{i+j\le r}(i+1)(j+1)e_{k}(i+1)e_{k}(j+1)\overline H_{r-i-j}
+\notag\\
+&\quad
++\sum_{j=0}^{r}(j+2)(j+1)e_{k}(j+2)\overline H_{r-j}
+\notag\\
+&\quad
++\sum_{i+j\le r}e_{k}(i)(j+2)(j+1)e_{k}(j+2)\overline H_{r-i-j}.
+\label{eq:vector-propagate}
+\end{align}
+The five terms bound \(2\delta_{k}\), \(\delta_{k}^{2}\),
+\((\delta_{k}')^{2}/\mu_{k}\), \(\delta_{k}''/\mu_{k}\) and
+\(\delta_{k}\delta_{k}''/\mu_{k}\) in absolute value; all signs are
+absorbed in the majorant. The recurrence is applied for
+\(k=0,\dots,3\) with \(r=0,\dots,6-2k\).
+
+The initial vector is obtained from the theta series of \(\delta_{0}\)
+on the cell. The truncated series gives interval coefficients
+\(c_{r}(\delta_{0})\) of \(\delta_{0}^{(r)}/r!\); the theta tail
+\(T_{i}\ge\sup|\rho^{(i)}|\) and the normalized derivatives of
+\(1/s_{1}\) give, by Leibniz,
+\[
+e_{0}(r)
+\le
+|c_{r}(\delta_{0})|
++
+\sum_{i=0}^{r}\frac{T_{i}}{i!}
+\left|\left(\frac{1}{s_{1}}\right)_{r-i}\right|,
+\]
+where \((\cdot)_{j}\) denotes the normalized \(j\)-th derivative. The
+certificate computes the right side with Arb series on the cell, using
+\(N_{\theta}=40\) and the tail bound of \cref{app:theta}.
+
+\subsection{Parameters and code map}
+
+The parameters are \(\varrho=0.002\), \(\varrho_{2}=0.004\), \(J=80\),
+\(30\) arcs, \(h=5\cdot10^{-4}\), \(N_{\theta}=40\), \(220\)-digit
+arithmetic, and \(X_{0}=3/10\). The generator is
+\texttt{certify\_vector\_cover.py}; the checker is
+\texttt{check\_f4\_vector.py}. The certificate
+\texttt{f4\_vector\_02\_1.json} stores, per cell, the endpoints, the
+upper bound and radius of \(E_{4}\), and the bounds \(M_{k}\). The
+checker verifies the schema, hashes, provenance, geometry, shift hash
+and coverage, and re-executes the cells; \texttt{--full} re-executes
+all \(800\). The residual condition---the full-cell interval bound was
+not independently reimplemented---is stated in
+\cref{sec:provenance}.

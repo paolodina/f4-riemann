@@ -1,5 +1,82 @@
 \section{Reproduction}
 \label{app:reproduction}
 
-% TODO (outline): commands, environment, expected outputs.
+\subsection{Environment}
 
+The computations use Python with \texttt{python-flint} 0.9.0 (Arb/acb)
+and, for the symbolic parts, SymPy 1.14.0. The repository pins the
+environment with \texttt{uv}:
+\begin{verbatim}
+uv sync
+\end{verbatim}
+The certificates were generated with the code at the commits listed in
+\cref{tab:certificates}; the checkers verify the code hashes at those
+commits. Running the generators at a different commit reproduces the
+numerical payloads but changes the provenance fields and hence the
+canonical hashes.
+
+\subsection{Generation}
+
+From the repository root, in the order of the chain:
+\begin{verbatim}
+.venv/bin/python scripts/export_shift_all.py --x0 3/10
+.venv/bin/python scripts/verify_shift_all.py
+.venv/bin/python scripts/certify_f4_near_zero_cover.py
+.venv/bin/python scripts/certify_f4_compact.py
+.venv/bin/python scripts/certify_vector_cover.py
+.venv/bin/python scripts/certify_dominance_constants.py
+.venv/bin/python scripts/certify_dominance_t.py
+.venv/bin/python scripts/build_manifest.py
+\end{verbatim}
+The generators refuse to run on uncommitted or modified code, write
+their certificate and log to the default paths, and record the current
+commit. The compact generator accepts the region as positional
+arguments (defaults \(0.01\), \(0.2\)) and the parameters
+\(h=5\cdot10^{-4}\), \(r_{c}=2\cdot10^{-3}\), \(N_{\mathrm{Tay}}=160\),
+\(N_{\theta}=40\). The dominance generators read the constants
+certificate and the shift certificate.
+
+\subsection{Checking}
+
+The check commands are:
+\begin{verbatim}
+.venv/bin/python scripts/check_f4_near_zero_cover.py --tamper
+.venv/bin/python scripts/check_f4_compact.py --full
+.venv/bin/python scripts/check_f4_vector.py --full
+.venv/bin/python scripts/check_dominance.py --tamper
+.venv/bin/python scripts/verify_shift_all.py
+.venv/bin/python scripts/verify_operator_coefficients.py
+.venv/bin/python scripts/build_manifest.py
+\end{verbatim}
+Expected outcomes:
+\begin{itemize}
+\item shift: all shifted coefficients positive, identity
+  \(N_{k}=d_{k}x^{m_{k}}P_{k}\) verified;
+\item near zero: \(8\) leaves covering \([0,0.01]\), positive lower
+  bounds, minimum \(9.8905673426\ldots\cdot10^{27}\);
+\item compact: \(190/190\) cells with positive guaranteed lower bounds,
+  minimum \(5.0427829037\ldots\cdot10^{-46}\);
+\item vector: \(800/800\) cells with \(E_{4}<1\), maximum
+  \(1.9892010244\ldots\cdot10^{-13}\);
+\item dominance: \(109\) intervals, maximum product
+  \(2.5239348418\ldots\cdot10^{-67}\), tail
+  \(4.7273098688\ldots\cdot10^{-766}\);
+\item manifest: canonical hash \texttt{852649a3\ldots}.
+\end{itemize}
+The generators used for these values are recorded in
+\cref{tab:certificates}; the full hashes and file hashes are in
+\texttt{MANIFEST.json}. The manifest \texttt{generated} field uses the
+generation date, so byte-identical reproduction of the manifest is
+conditional on reproducing on the same date (finding D2).
+
+\subsection{Paper build}
+
+The manuscript is built with
+\begin{verbatim}
+make          # latexmk -pdf
+make arxiv    # latexpand flattening
+\end{verbatim}
+from \texttt{docs/paper/manuscript/}; it requires \texttt{pdflatex},
+\texttt{bibtex} and \texttt{latexpand}. The audit reports and the
+independent scripts are archived in \texttt{docs/audit/}, and the
+release notes are in \texttt{docs/RELEASE\_NOTES\_v0.1.1.md}.

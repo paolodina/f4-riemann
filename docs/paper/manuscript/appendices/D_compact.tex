@@ -1,5 +1,118 @@
 \section{Compact method details}
 \label{app:compact}
 
-% TODO (outline): rectangle M, interval AD, theta-tail propagation, parameters.
+\subsection{Parameters}
 
+The compact region \(I_{1}=[0.01,0.2]\) is covered by \(190\) cells
+\([t_{0}-h,t_{0}+h]\), \(t_{0}=0.0105+k\cdot0.001\), with
+\[
+h=5\cdot10^{-4},\qquad
+r_{c}=2\cdot10^{-3},\qquad
+N_{\mathrm{Tay}}=160,\qquad
+N_{\theta}=40,
+\]
+and \(220\)-digit arithmetic. The cell grid is stored in
+\texttt{f4\_compact\_001\_02.json} with the lower endpoint and the
+outward radius of each cell; the guaranteed bound is
+\(\text{lower}-\text{rad}\), and it is positive on all \(190\) cells.
+The minimum is
+\[
+5.0427829037\ldots\cdot10^{-46},
+\]
+on the last cell \([0.199,0.200]\).
+
+\subsection{The local Taylor model}
+
+Fix a cell \(I=[t_{0}-h,t_{0}+h]\) and let \(s_{N}\) be the theta
+series truncated at \(N=N_{\theta}\), with \(\rho_{N}=s-s_{N}\). The
+code builds the Taylor coefficients of \(f_{4}(s_{N})\) at \(t_{0}\) by
+formal series arithmetic in \(t\): it forms the series of \(s_{N}\),
+applies \(L[g]=(g')^{2}-gg''\) four times, and retains the coefficients
+up to degree \(N_{\mathrm{Tay}}\). The result is the polynomial
+\[
+P(\delta)=\sum_{k=0}^{N_{\mathrm{Tay}}}b_{k}(t_{0})\delta^{k},
+\qquad \delta=t-t_{0}.
+\]
+The interval Horner evaluation of \(P\) on \(\delta\in[-h,h]\) encloses
+\(f_{4}(s_{N})\) on the cell.
+
+\subsection{The rectangle majorant and the Cauchy remainder}
+
+Let \(M_{\mathrm{rect}}\) be an upper bound for \(|f_{4}(s_{N})|\) on
+the rectangle
+\[
+[t_{0}-r_{c},t_{0}+r_{c}]\times[-r_{c},r_{c}]
+\]
+in the complex \(t\)-plane, which contains the disk
+\(|t-t_{0}|\le r_{c}\). The code evaluates the series of \(f_{4}(s_{N})\)
+on that rectangle with acb arithmetic and takes the resulting upper
+bound. By Cauchy's estimates,
+\begin{equation}
+\label{eq:app-compact-remainder}
+\left|f_{4}(s_{N})(t)-P(t-t_{0})\right|
+\le
+M_{\mathrm{rect}}
+\frac{(h/r_{c})^{N_{\mathrm{Tay}}+1}}{1-h/r_{c}}.
+\end{equation}
+Here \(h/r_{c}=1/4\) and \(N_{\mathrm{Tay}}+1=161\), so the factor
+\((1/4)^{161}\) makes the rectangle majorant harmless even when it is
+far from sharp.
+
+\subsection{The theta tail}
+
+For \(r=0,\dots,8\), let \(T_{r}\) be a uniform bound for
+\(|\rho_{N}^{(r)}|\) on \([0.01,0.2]\), obtained from the theta
+recurrence and the geometric tail of \cref{app:theta} at
+\(N_{\theta}=40\). On the cell, the code builds an interval box for the
+truncated jet,
+\[
+s_{N}^{(r)}(I)\pm T_{r},
+\qquad r=0,\dots,8,
+\]
+and evaluates the interval gradient of \(f_{4}\) on that box by
+applying \(L\) four times with interval automatic differentiation. This
+gives
+\begin{equation}
+\label{eq:app-compact-tail}
+\left|f_{4}(s)(t)-f_{4}(s_{N})(t)\right|
+\le
+\sum_{r=0}^{8}
+\sup_{B_{I}}\left|\frac{\partial f_{4}}{\partial s^{(r)}}\right|T_{r},
+\qquad t\in I.
+\end{equation}
+The contribution is below \(10^{-3335}\) on every cell; it is not a
+source of slack.
+
+\subsection{The cell lower bound}
+
+Combining the polynomial enclosure, the Cauchy remainder and the theta
+tail, the guaranteed lower bound on the cell is the lower endpoint of
+\begin{equation}
+\label{eq:app-compact-lower}
+P([-h,h])
+-
+M_{\mathrm{rect}}
+\frac{(h/r_{c})^{N_{\mathrm{Tay}}+1}}{1-h/r_{c}}
+-
+\sum_{r=0}^{8}
+\sup_{B_{I}}\left|\frac{\partial f_{4}}{\partial s^{(r)}}\right|T_{r}.
+\end{equation}
+The certificate stores the lower endpoint and an outward allowance
+\(\text{rad}\) (relative size about \(10^{-50}\)); the guaranteed bound
+\(\text{lower}-\text{rad}\) is positive for all cells. The checker
+\texttt{check\_f4\_compact.py} verifies the schema, hashes, provenance,
+parameters, geometry and coverage, and re-executes the cells with the
+generator; the default checks a sample, \texttt{--full} re-executes all
+\(190\). The independent audits ran \texttt{--full} on all \(190\)
+cells and evaluated \(f_{4}\) directly at the cell centres (all \(190\)
+in the delta audit), but did not reimplement the full-cell interval
+bound; this is one of the residual conditions of
+\cref{sec:provenance}.
+
+The generator is \texttt{certify\_f4\_compact.py}; it imports the
+series arithmetic (\texttt{f4\_series}, \texttt{complex\_bound}) from
+\texttt{certify\_f4\_local.py}, which in turn uses \texttt{Series} and
+\texttt{laguerre} from \texttt{certify\_local.py}. The near-zero
+generator is a separate instrumented copy and does not share this
+code. The theta-tail bound is \texttt{tail\_derivative\_bounds} in
+\texttt{certify\_f4\_local.py}.

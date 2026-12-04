@@ -1,5 +1,143 @@
-\section{The M4 majorant}
+\section{The \texorpdfstring{\(\mathcal{M}_{4}\)}{M4} majorant}
 \label{app:m4}
 
-% TODO (outline): full derivation, code map, assumptions (see docs/M4_DERIVATION.md).
+\subsection{What \texorpdfstring{\(\mathcal{M}_{4}\)}{M4} is used for}
 
+The near-zero certifier expands \(f_{4}\) in Taylor series at \(0\) of
+degree \(N_{\mathrm{Tay}}=160\) and bounds the remainder by
+\[
+\left|f_{4}(t)-\sum_{k=0}^{N_{\mathrm{Tay}}}b_{k}t^{k}\right|
+\le
+\mathcal{M}_{4}
+\frac{(T_{\mathrm{nz}}/R_{\mathrm{in}})^{N_{\mathrm{Tay}}+1}}
+{1-T_{\mathrm{nz}}/R_{\mathrm{in}}},
+\qquad 0\le t\le T_{\mathrm{nz}}=0.01,
+\]
+with \(R_{\mathrm{in}}=0.04\). The derivation has four steps.
+
+\subsection{Step 1: \texorpdfstring{\(\Phi\)}{Phi} on a complex disk}
+
+With \(\rho_{x}=0.30\), \cref{lem:theta-disk} gives, for
+\(|x|\le\rho_{x}\),
+\[
+|\Phi(x)|\le
+\sum_{n\ge1}\pi n^{2}\left(2\pi n^{2}e^{4\rho_{x}}+3\right)
+e^{5\rho_{x}-An^{2}},
+\qquad
+A=\pi e^{-4\rho_{x}}\cos(4\rho_{x}),
+\]
+and the tail \(n>N_{\mathrm{Cauchy}}=100\) is bounded geometrically by
+the ratio \eqref{eq:theta-ratio}. The numerical value is
+\[
+\mathcal{M}_{\Phi}=2929.156422384\ldots
+\]
+(the certificate calls it \texttt{M\_s}). Since \(\Phi\) is even and
+analytic in the strip \(|\Im x|<\pi/8\), \(s(t)=\Phi(\sqrt t)\) is
+analytic in \(|t|<\pi^{2}/64\), with the nearest singularity at
+\(t=-\pi^{2}/64\). These are classical theta facts; they are assumed,
+not formalized.
+
+\subsection{Step 2: Cauchy estimates on the \texorpdfstring{\(t\)}{t}-disk}
+
+Since \(R_{\mathrm{out}}=0.09<\pi^{2}/64\), \(s\) is analytic and
+bounded by \(\mathcal{M}_{\Phi}\) on \(|t|\le R_{\mathrm{out}}\). For
+\(|t|\le R_{\mathrm{in}}=0.04\), the circle of radius
+\(R_{\mathrm{out}}-R_{\mathrm{in}}=0.05\) centered at \(t\) lies in the
+disk, so \cref{lem:cauchy} gives
+\[
+|s^{(r)}(t)|\le\frac{r!\,\mathcal{M}_{\Phi}}{0.05^{r}},
+\qquad r=0,\dots,8.
+\]
+
+\subsection{Step 3: propagation through \texorpdfstring{\(L\)}{L}}
+
+Starting from this jet, apply \cref{lem:L-propagation} four times. The
+jet length goes \(9\to7\to5\to3\to1\), and the final bound is
+\(\mathcal{M}_{4}\). \Cref{tab:M4-stages} lists the four stages.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+Stage & Bound \\
+\midrule
+1 & \(1.0295948816\ldots\cdot10^{10}\) \\
+2 & \(1.5264944931\ldots\cdot10^{24}\) \\
+3 & \(1.9573557676\ldots\cdot10^{53}\) \\
+4 & \(1.5171716740070136\ldots\cdot10^{112}\) \\
+\bottomrule
+\end{tabular}
+\caption{The four stages of the \(\mathcal{M}_{4}\) propagation.}
+\label{tab:M4-stages}
+\end{table}
+
+\subsection{Step 4: Taylor coefficients and remainder}
+
+The coefficients \(a_{j}=\Phi^{(2j)}(0)/(2j)!\) are computed from the
+theta series at \(0\) with the recurrence \(\mathcal{Q}_{k}\) and the
+tail \(\Gamma_{k}q^{k+1}\) of \cref{app:theta}, at
+\(N_{\theta}=50\). Applying \(L\) four times to the series of \(s\)
+gives the coefficients \(b_{k}\) of \(f_{4}\) at \(0\); the first
+\(N_{\mathrm{Tay}}+1=161\) coefficients are retained. By Cauchy's
+estimates, \(|b_{k}|\le\mathcal{M}_{4}/R_{\mathrm{in}}^{k}\), so the
+remainder on \([0,T_{\mathrm{nz}}]\) is
+\[
+\mathcal{M}_{4}
+\frac{(T_{\mathrm{nz}}/R_{\mathrm{in}})^{N_{\mathrm{Tay}}+1}}
+{1-T_{\mathrm{nz}}/R_{\mathrm{in}}}
+=
+2.3676355840\ldots\cdot10^{15}.
+\]
+
+\subsection{Adaptive leaves}
+
+For a cell \([A,B]\), let \(c=(A+B)/2\), \(h=(B-A)/2\), and let
+\(b_{k}^{(c)}\) be the Taylor coefficients shifted to \(c\). Define
+\[
+L(A,B)=
+b_{0}^{(c)}
+-
+\sum_{k=1}^{N_{\mathrm{Tay}}}|b_{k}^{(c)}|h^{k}
+-
+\mathcal{M}_{4}
+\frac{(T_{\mathrm{nz}}/R_{\mathrm{in}})^{N_{\mathrm{Tay}}+1}}
+{1-T_{\mathrm{nz}}/R_{\mathrm{in}}}.
+\]
+If \(L(A,B)>0\), then \(f_{4}>0\) on \([A,B]\). Starting from
+\([0,T_{\mathrm{nz}}]\), a cell is certified when its lower bound is
+positive and is bisected otherwise, up to depth \(20\). The run
+processes \(15\) cells and certifies \(8\) leaves, all at depth \(3\),
+with no failures. The minimum guaranteed lower bound is
+\[
+9.8905673426\ldots\cdot10^{27}.
+\]
+The leaves are exported with decimal endpoints; the lower bounds are
+recomputed on the same exported endpoints, using outward rounding
+\(\text{down}(A)\), \(\text{up}(B)\), so that the data and the proof
+use the same intervals. The difference with respect to the original
+endpoints is at most \(3.9\cdot10^{-20}\) in absolute value (relative
+size about \(10^{-50}\)); it does not affect positivity. The eight
+leaves cover \([0,0.01]\).
+
+\subsection{Code map and assumptions}
+
+The derivation is implemented in
+\texttt{certify\_f4\_near\_zero\_cover.py}: \texttt{cauchy\_bound\_s}
+implements Step 1, \texttt{initial\_derivative\_bounds} Step 2,
+\texttt{laguerre\_derivative\_bounds} Step 3, and the remainder and
+adaptive bisection Step 4. The checker
+\texttt{check\_f4\_near\_zero\_cover.py} verifies the schema, the
+canonical hash, the provenance, the leaf ordering and coverage, and the
+positivity and stage consistency of \(\mathcal{M}_{\Phi}\) and
+\(\mathcal{M}_{4}\). It does not recompute \(\mathcal{M}_{4}\).
+
+The analytic inputs (evenness of \(\Phi\), analyticity in the strip,
+and the location of the singularity) are classical theta facts and are
+assumed. This is the part of the proof with the largest trusted
+analytic input; it is flagged as a residual condition in
+\cref{sec:provenance}. The independent audit reimplemented the
+majorant, the Taylor remainder and the leaves, and verified the
+corrected leaf endpoints (difference \(3.9\cdot10^{-20}\)); the
+independent values of \(\mathcal{M}_{4}\) and of the leaf lower bounds
+agree with the certificate.

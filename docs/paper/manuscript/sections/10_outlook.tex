@@ -1,6 +1,107 @@
 \section{Limitations and outlook}
 \label{sec:outlook}
 
-% TODO (outline): computer-assisted nature, trusted core, open mathematical questions,
-% RH as separate programme.
+\subsection{The nature of the result}
 
+\Cref{thm:main} is a computer-assisted theorem. Its proof is a chain of
+explicit inequalities, each enclosed in Arb/acb arithmetic and checked
+against a stored certificate; it is not a formal verification in a proof
+assistant. The trusted computing base is stated in
+\cref{app:trusted-core}: Arb/acb, SymPy for the symbolic identities,
+the generator formulas, and the checker logic. The classical theta
+facts used by the near-zero majorant---evenness, analyticity in the
+strip, and the location of the singularity---are assumed, not
+formalized; they are identified in \cref{app:m4}. The independent audit
+of the v1 artifacts returned the verdict ``proof survives with
+conditions'', and the delta audit of the post-audit fixes closed with
+the same verdict; the post-audit fixes and residual conditions are
+documented in \cref{sec:provenance}. The theorem should be read with
+those conditions in mind.
+
+The result is also quantitative only in a weak sense. The certificates
+give positive lower bounds, but they are far from sharp: the minimum
+near-zero lower bound is of order \(10^{27}\), the minimum compact
+lower bound is of order \(10^{-46}\), and the vector and dominance
+margins are exponentially small in their regions. The proof is designed
+to be checkable, not to locate the zeros or the size of \(f_{4}\).
+
+\subsection{Open mathematical questions}
+
+The immediate mathematical question is whether the positivity persists
+under further Laguerre iterations:
+\[
+f_{k}(t)>0\quad\text{for all }t\ge0,\ k\ge0?
+\]
+The present proof is specific to \(k=4\): the dominance argument
+compares \(s\) with \(s_{1}\) through \(\delta_{0}\), and the vector
+argument propagates four steps of the logarithmic recurrence. A general
+\(k\) would require new bounds and a different propagation; no claim is
+made here.
+
+A second question is structural. The kernel \(\Phi\) and its Laguerre
+iterates belong to the circle of ideas around the Laguerre--Pólya
+class, total positivity \citep{karlin1968,levin1964}, and the sign
+regularity of theta kernels \citep{sra2026}. Sra's sign-regularity
+statements motivate the positivity of the first iterates;
+\cref{thm:main} is consistent with them, but it is not deduced from a
+general sign-regularity theorem. Whether \(f_{4}>0\) reflects a
+structural property of the kernel, rather than a numerical accident of
+the fourth iterate, is open. Related questions are the Turán
+inequalities and the Jensen polynomials for the Riemann \(\xi\)-function
+\citep{csordas1986,griffin2019}, but those are statements about
+different sequences and do not imply the positivity of \(f_{4}\).
+
+A third question is sharpness. The proof gives no information about the
+size of \(f_{4}\) or about the location of its possible zeros; it only
+certifies positivity. A structural proof, if it exists, would likely
+also explain the exponential smallness of the margins in the vector and
+dominance regions.
+
+\subsection{Relation to the Riemann Hypothesis}
+
+The kernel is connected to the Riemann \(\xi\)-function, and the
+Laguerre--Pólya class is a classical framework for the zeros of
+\(\Xi\); see \citet{titchmarsh1986,edwards1974,levin1964,polya1926}.
+These connections motivate the study of positivity properties of \(s\)
+and its iterates. They do not provide an implication from
+\cref{thm:main} to the Riemann Hypothesis, and no such implication is
+known or claimed. A programme towards RH would need a separate
+theoretical step: for example, a characterization of kernel properties
+that are equivalent to RH, and a proof of those properties. This paper
+does neither; it proves a standalone positivity result for \(f_{4}\).
+
+\subsection{Reproducibility and formalization}
+
+The computational artifacts are archived with the manuscript and can be
+reproduced with the commands of \cref{app:reproduction}. The independent
+audits reimplemented the dominance constants, the \(\mathcal{M}_{4}\)
+majorant and the near-zero leaves; they re-executed the compact checker
+on all \(190\) cells and, in the delta audit, the vector checker on all
+\(800\) cells; and they evaluated \(f_{4}\) directly at representative
+points in the v1 audit and at the centres of all \(190\) and \(800\)
+cells in the delta audit. The residual conditions are the trust in
+Arb/acb, the unformalized theta facts, the libm-dependent \(PR\) grid,
+and the fact that the compact and vector cell bounds were not
+independently reimplemented cell by cell. A
+second audit by a human or by a different provider, and a formalization
+in a proof assistant, would further strengthen the claim; neither is
+part of this paper.
+
+Two practical improvements are natural: replacing the binary
+floating-point \(PR\) grid of the dominance constants by an Arb grid,
+and making the manifest reproducible independently of the generation
+date. Neither affects the logical chain; they are portability and
+provenance improvements.
+
+\subsection{Conclusion}
+
+The paper proves that \(f_{4}(t)>0\) for every \(t\ge0\). The proof is
+computer-assisted and rests on four regional arguments---near-zero
+Taylor expansion, compact Taylor--Cauchy cells, vector propagation of
+the logarithmic recurrence, and dominance of the \(n=1\) theta
+term---each with an explicit certificate and a checker, assembled over
+a cover of \([0,\infty)\) without gaps. The result is a standalone
+positivity theorem for a Laguerre iterate of the Riemann theta kernel.
+It is offered as a checkable mathematical statement and as a data point
+for the structural study of theta kernels, not as a step towards the
+Riemann Hypothesis.

@@ -1,5 +1,223 @@
 \section{Dominance details}
 \label{app:dominance}
 
-% TODO (outline): C_r, PR_r, B_r, K, U_S, 109-interval table, uniform tail proof.
+This appendix collects the constants and the tail estimates of
+\cref{sec:dominance}. All numbers are taken from
+\texttt{dominance\_constants.json} and \texttt{dominance\_cover.json};
+the checkers recompute them from the code and from the shifted
+polynomial.
 
+\subsection{The constants \texorpdfstring{\(C_{r}\)}{Cr}}
+
+For \(r=0\), the ratio
+\(\delta_{0}=\sum_{n\ge2}\tau_{n}/\tau_{1}\) is bounded directly:
+with \(\lambda_{0}=1-3/(2Y_{1})\),
+\begin{equation}
+\label{eq:app-C0}
+C_{0}=
+\sum_{n=2}^{20}\frac{n^{4}}{\lambda_{0}}e^{-(n^{2}-4)Y_{1}}
++
+2\,\frac{21^{4}}{\lambda_{0}}e^{-437Y_{1}}.
+\end{equation}
+For \(r\ge1\), the code applies the operator
+\(L_{0}=2y\,d/dy-2(n^{2}-1)y\) of \eqref{eq:dominance-L0} to
+\(R_{n}\), bounds each resulting rational function on \(y\ge Y_{1}\),
+and multiplies by \(e^{3Y_{1}}\):
+\begin{equation}
+\label{eq:app-Cr}
+C_{r}=e^{3Y_{1}}
+\left(
+\sum_{n=2}^{7}B_{n,r}
++
+\sum_{n=8}^{20}B_{n,r}
++
+2B_{21,r}
+\right),
+\end{equation}
+where \(B_{n,r}\) is the bound for the \(n\)-th term. The three sums
+correspond to the three ranges of \cref{sec:dominance}: exact rational
+separation for \(n\le7\), explicit derivatives and monotonicity for
+\(8\le n\le20\), and the geometric majorant
+\(\sum_{n\ge21}\Theta_{n}\le2\Theta_{21}\) for the tail. The
+monotonicity check uses the effective \(y\)-degree of each term; for
+the \(m=0\) term the degree is \(j\), not \(0\) (this was corrected
+after the audit, finding F1).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\(r\) & \(C_{r}\) & \(PR_{r}\) \\
+\midrule
+0 & \(1.6141155\ldots\cdot10^{1}\) & \(1.6237131\ldots\cdot10^{1}\) \\
+1 & \(1.6944598\ldots\cdot10^{4}\) & \(8.8615290\ldots\cdot10^{1}\) \\
+2 & \(8.8975178\ldots\cdot10^{6}\) & \(4.8525521\ldots\cdot10^{2}\) \\
+3 & \(3.1227118\ldots\cdot10^{9}\) & \(2.6823937\ldots\cdot10^{3}\) \\
+4 & \(8.2408191\ldots\cdot10^{11}\) & \(1.4983562\ldots\cdot10^{4}\) \\
+5 & \(1.7442573\ldots\cdot10^{14}\) & \(8.4698737\ldots\cdot10^{4}\) \\
+6 & \(3.0844581\ldots\cdot10^{16}\) & \(4.8594838\ldots\cdot10^{5}\) \\
+7 & \(4.6871367\ldots\cdot10^{18}\) & \(2.8515561\ldots\cdot10^{6}\) \\
+8 & \(6.2481228\ldots\cdot10^{20}\) & \(1.7536694\ldots\cdot10^{7}\) \\
+\bottomrule
+\end{tabular}
+\caption{The constants \(C_{r}\) of \eqref{eq:dominance-C} and
+\(PR_{r}\) of \eqref{eq:dominance-PR}.}
+\label{tab:C-PR}
+\end{table}
+
+\Cref{tab:C-PR} lists \(C_{r}\) and \(PR_{r}\). The largest values are
+\[
+C_{\max}=C_{8}=6.2481228\ldots\cdot10^{20},
+\qquad
+PR_{\max}=PR_{8}=1.7536694\ldots\cdot10^{7}.
+\]
+The finite-region maximum is
+\(PR_{\mathrm{finite},\max}=1.3448353\ldots\cdot10^{7}\); the value
+\(PR_{\max}\) includes the bound at \(y=1000\) from the tail estimate.
+Since \(PR_{\max}<C_{\max}\), the cover uses the single constant
+\(C_{\max}\) in \(\varepsilon=C_{\max}e^{-3y}\).
+
+\subsection{The constants \texorpdfstring{\(A_{\max}\)}{Amax},
+\texorpdfstring{\(U_{S}\)}{US} and \texorpdfstring{\(K\)}{K}}
+
+For \(0\le j\le8\), the code computes \(A_{j}\) with
+\[
+|P_{j}(y)|\le A_{j}y^{j+1}\qquad(y\ge Y_{1}),
+\]
+and
+\[
+A_{\max}=\max_{j}A_{j}=2102.3307899\ldots.
+\]
+The quantities \(S_{r}=\sum_{j=1}^{r}|c_{r,j}(1)|\) (\(S_{0}=1\)) are
+propagated through four applications of the majorant recurrence for
+\(L\). The computed value is
+\[
+U_{S,\mathrm{computed}}=2.7317933672\ldots\cdot10^{15};
+\]
+the certificate uses the conservative value
+\[
+U_{S}=2.7317936817\ldots\cdot10^{15},
+\]
+which exceeds the computed value by \(1.15\cdot10^{-7}\) relative.
+Then
+\[
+K=U_{S}A_{\max}^{16}=3.9779993710\ldots\cdot10^{68}.
+\]
+The lower bound for the shifted numerator is
+\[
+N_{4,00}=1.5566019901\ldots\cdot10^{45},
+\]
+rounded downward. These values enter
+\eqref{eq:dominance-lower} and \eqref{eq:dominance-A}.
+
+\subsection{The uniform tail}
+
+For \(y\ge1000\), the polynomial majorants are
+\[
+|\widehat Q_{m}(y)|\le x^{-m}U_{m}y^{m+1},
+\qquad
+|\widehat Q_{r}(y)|\ge x^{-r}L_{r}y^{r+1},
+\]
+with
+\[
+U_{m}=A_{m}+\sum_{j=1}^{m-1}
+\frac{(2m-j-1)!}{(m-j)!(j-1)!\,4^{m-j}}
+x_{0}^{-(m-j)}A_{j},
+\qquad
+x_{0}=x(1000),
+\]
+and \(L_{r}\) equal to the leading coefficient \(\pi2^{r+1}\) minus
+the lower-order terms evaluated at \(y=1000\) (with a positive
+lower-endpoint check). Hence
+\[
+B_{r}=
+\sum_{k=0}^{r}\binom rk k!\,C_{k}\frac{U_{r-k}}{L_{r}},
+\qquad
+B_{\max}=\max_{r}B_{r}=1.1494396451\ldots\cdot10^{23},
+\]
+which is \eqref{eq:dominance-B}.
+
+The tail of \eqref{eq:dominance-tail} is evaluated at \(y=1000\). The
+function \(y^{144}(\log y)^{60}e^{-3y}\) has logarithmic derivative
+\(144/y+60/(y\log y)-3\), which is decreasing and negative at
+\(y=1000\):
+\[
+\frac{144}{1000}+\frac{60}{1000\log1000}-3
+\approx-2.847<0.
+\]
+Thus the bound is decreasing on \([1000,\infty)\), and its value at
+\(y=1000\) is
+\[
+\frac{16K2^{25}}{N_{4,00}}\,
+B_{\max}e^{-3000}(\log1000)^{60}1000^{144}
+(1+\varepsilon_{\max})^{15}
+=
+4.7273098688\ldots\cdot10^{-766}.
+\]
+
+\subsection{The 109 intervals}
+
+The partition of \([Y_{1},1000]\) has \(29\) intervals of width \(1\)
+on \([Y_{1},200]\), with the last truncated at \(200\), and \(80\)
+intervals of width \(10\) on \([200,1000]\). \Cref{tab:dominance-groups} summarizes the computed
+products
+\(16\varepsilon(1+\varepsilon)^{15}\mathcal A/f_{4}(s_{1})\) by group;
+the full table of the \(109\) intervals is in
+\texttt{dominance\_cover.json}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Group & Intervals & Smallest product & Largest product \\
+\midrule
+\([Y_{1},200]\) & 29 & \(3.90\cdot10^{-134}\) & \(2.49\cdot10^{-97}\) \\
+\([200,500]\) & 30 & \(5.26\cdot10^{-426}\) & \(2.52\cdot10^{-67}\) \\
+\([500,1000]\) & 50 & \(2.34\cdot10^{-1062}\) & \(1.34\cdot10^{-438}\) \\
+\bottomrule
+\end{tabular}
+\caption{Products on the three groups of the dominance partition.}
+\label{tab:dominance-groups}
+\end{table}
+
+The overall maximum is
+\(2.5239348418\ldots\cdot10^{-67}\), on \([200,210]\). The jump with
+respect to the previous group is due to the change of cell width from
+\(1\) to \(10\): the majorant \(\mathcal A\) is evaluated at the centre
+of the larger interval, while the lower bound for \(f_{4}(s_{1})\) is
+evaluated at its upper endpoint; both choices are safe, and the
+resulting overestimate is harmless.
+
+\subsection{Code map and audit notes}
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Object & Code \\
+\midrule
+\(C_{r}\), \(A_{j}\), \(U_{S}\), \(K\), \(N_{4,00}\) &
+  \texttt{certify\_dominance\_constants.py} \\
+\(PR_{r}\), \(B_{r}\), \(B_{\max}\) &
+  \texttt{certify\_dominance\_constants.py} \\
+Products, tail, partition &
+  \texttt{certify\_dominance\_t.py} \\
+Recomputation and tamper tests &
+  \texttt{check\_dominance.py} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Three audit findings concern this appendix. F1 corrected the
+monotonicity check for the \(m=0\) term, as noted above. F2 made the
+generator use \(\varepsilon_{\max}=B_{\max}e^{-3000}(\log1000)^{8}\) in
+the factor \((1+\varepsilon)^{15}\), matching the checker; the stored
+tail dominates the recomputation and the numerical difference is
+\(\sim10^{-1272}\) relative. F4 notes that the \(PR\) grid uses binary
+floating point and is not bit-portable across \texttt{libm}
+implementations; the independent audit recomputed \(PR_{r}\) on a
+linear Arb grid and on the certificate grid, obtaining values below the
+stored ones. None of these findings affects the logical chain; the
+residual conditions are summarized in \cref{sec:provenance}.
