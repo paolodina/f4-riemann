@@ -101,25 +101,66 @@ def tail_derivative_bounds(n_theta, t_min="0.01", t_max="0.2"):
     return out
 
 
-def tail_f4_bound(t0, n_theta, T):
-    """Maggiorante di |f4(s_trunc+rho)-f4(s_trunc)| sulla cella.
+def complex_s_bound(t0, r, n_theta):
+    """sup |s| sul disco |t-t0|<=r, con la serie complessa."""
+    t = Series([acb(t0, r), acb(1)])
+    x = t.sqrt()
+    s = Series([acb(0)])
+    pic = acb.pi()
+    for n in range(1, n_theta + 1):
+        q = pic * n**2 * (4 * x).exp()
+        s = s + Series([pic * n**2]) * (2 * q - 3) * (5 * x - q).exp()
+    return s.c[0].abs_upper()
 
-    Usa la box s_r +/- T_r e il gradiente intervallare di f4 rispetto
-    alle 9 derivate iniziali: |Delta f4| <= sum_r |df4/ds_r| T_r.
+
+def s_interval(t0, h, r, k, n_theta, M_s, R):
+    """Enclosure di s_N^(r)(t) per t in [t0-h,t0+h].
+
+    Horner intervallare della serie di Taylor di s^(r) (ordine k+8),
+    piu' resto di Cauchy del troncamento della serie.
     """
-    f = s_series(t0, 8, n_theta)
+    f = s_series(t0, k + 8, n_theta)
     cs = f.coeffs()
-    sd = [
-        (cs[r] if r < len(cs) else arb(0)) * factorial(r)
-        for r in range(9)
-    ]
+    cs = [cs[j] if j < len(cs) else arb(0) for j in range(k + 9)]
+
+    delta = arb(0, h)
+    poly = arb(0)
+    for j in range(k + 8 - r, -1, -1):
+        coef = cs[r + j] * arb(factorial(r + j)) / arb(factorial(j))
+        poly = poly * delta + coef
+
+    j0 = k + 9 - r
+    first = (
+        M_s
+        * arb(factorial(r + j0))
+        / arb(factorial(j0))
+        / R ** (r + j0)
+        * h**j0
+    )
+    ratio = (arb(r + j0 + 1) / arb(j0 + 1)) * (h / R)
+    if not (ratio < 1):
+        raise ArithmeticError("resto della serie di s non convergente")
+    tail = first / (1 - ratio)
+    return poly + arb(0, tail)
+
+
+def tail_f4_bound(t0, h, r, n_theta, T, k):
+    """Maggiorante uniforme di |f4(s_trunc+rho)-f4(s_trunc)| sulla cella.
+
+    Costruisce S_r(I) per le derivate troncate su tutta la cella, allarga
+    di T_r e valuta il gradiente di f4 sulla box con l'AD intervallare:
+        |Delta f4| <= sum_r sup_{B_I} |df4/ds_r| T_r.
+    """
+    M_s = complex_s_bound(t0, r, n_theta)
+    box = []
+    for j in range(9):
+        box.append(s_interval(t0, h, j, k, n_theta, M_s, r) + arb(0, T[j]))
     n = 9
     J = [[arb(1) if i == j else arb(0) for j in range(n)] for i in range(n)]
     H = [[[arb(0)] * n for _ in range(n)] for _ in range(n)]
-    box = [sd[r] + arb(0, T[r]) for r in range(n)]
     _, Jg, _ = laguerre_ad(box, J, H)
     grad = Jg[0]
-    return sum(grad[r].abs_upper() * T[r] for r in range(n))
+    return sum(grad[j].abs_upper() * T[j] for j in range(n))
 
 
 def main():
@@ -151,8 +192,8 @@ def main():
     for tr in T:
         if not (tr < arb("1e-1000")):
             raise ArithmeticError("coda derivata non trascurabile")
-    # fattore 100 per la variazione della coda sulla cella
-    tail = arb(100) * tail_f4_bound(t0, args.n_theta, T)
+    # gradiente uniforme sulla box che copre la cella, senza fattore
+    tail = tail_f4_bound(t0, h, r, args.n_theta, T, args.k)
 
     lower = lower_poly - remainder - tail
     print(f"t0={t0}  h={h}  r={r}  K={args.k}  N_theta={args.n_theta}")
@@ -161,7 +202,7 @@ def main():
     print(f"M disco = {M}")
     print(f"resto Cauchy = {remainder}")
     print(f"T_r < 1e-1000 per r<=8")
-    print(f"coda theta propagata (x100) = {tail}")
+    print(f"coda theta propagata (gradiente uniforme) = {tail}")
     print(f"lower finale = {lower}")
     if not (lower > 0):
         raise SystemExit("f4 non certificato positivo")
