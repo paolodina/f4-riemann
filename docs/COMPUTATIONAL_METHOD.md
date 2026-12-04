@@ -645,6 +645,7 @@ verify_tail_recurrence.py
 tail_e0_bound.py
 certify_tail_e0.py
 verify_operator_coefficients.py
+check_m0_s6.py
 ```
 
 Lo scan storico e i prototipi sono in `scripts/archive/` (vedi il README della

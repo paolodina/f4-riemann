@@ -402,7 +402,21 @@ S_2^{(2)}\approx0.026,\quad S_0^{(3)}\approx0.0013,
 \qquad
 S_r^{(k)}=\sum_i(i+2)(i+1)|H_{r-i}^{(k)}|.
 \]
-L'amplificazione lineare è quindi
+Per il primo passo \(E_0\to E_1\), le costanti \(S_r^{(0)}\) misurate da
+`scripts/check_m0_s6.py` decrescono da \(S_6=8.70\), \(S_4=0.74\) a
+\(t=0.2\) fino a \(S_6=0.27\), \(S_4=0.13\) a \(t=1\). Con
+\(E_0\le1.53\cdot10^{-6}\), i termini lineari danno
+\[
+E_1\le(2+S_6^{(0)})E_0\approx1.64\cdot10^{-5},
+\]
+e i quadratici
+\[
+7E_0^2+\frac{(84+168(1+E_0))E_0^2}{M_0}\approx1.9\cdot10^{-11}.
+\]
+Il passo è quindi molto favorevole; resta da rendere uniforme
+\(S_6^{(0)}\) su \([0.2,1]\).
+
+L'amplificazione lineare complessiva è quindi
 \[
 (2+S_6^{(0)})(2+S_4^{(1)})(2+S_2^{(2)})(2+S_0^{(3)})\approx 95,
 \]

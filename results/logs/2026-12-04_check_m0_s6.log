@@ -1,0 +1,11 @@
+warning: `VIRTUAL_ENV=/tmp/fa/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+# M_0 e S_r^(0), r=4,6
+t	M0	S4	S6
+0.2	 1.937749e+02	 7.398721e-01	 8.701280e+00
+0.25	 2.054416e+02	 4.675394e-01	 3.528279e+00
+0.3	 2.184558e+02	 3.701496e-01	 1.835875e+00
+0.36	 2.356080e+02	 3.076674e-01	 1.061913e+00
+0.5	 2.815650e+02	 2.424997e-01	 5.723410e-01
+0.7	 3.615532e+02	 1.875028e-01	 4.018255e-01
+1	 5.168699e+02	 1.263591e-01	 2.680824e-01
+tempo: 0:00.03

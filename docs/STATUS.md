@@ -91,6 +91,7 @@ obiettivo.
 | `scripts/tail_e0_bound.py` | bound uniforme di `E_0` su `[0.2,1]` con operatore esatto e coda theta | SymPy + mpmath, `dps=80` | **[V]** 2026-12-04; `E_0≤1.53e-6`; controllo operatore/serie `1.3e-18` |
 | `scripts/verify_operator_coefficients.py` | verifica simbolica esatta della forma chiusa di `c_{r,j}` | SymPy, `r≤8` | **[V]** 2026-12-04; forma chiusa e ricorrenza verificate |
 | `scripts/certify_tail_e0.py` | certificato Arb del bound uniforme `E_0` su `[0.2,1]`, con assert di grado e `b>0` | `dps=250`, `N_MAX=7`, coda esatta | **[V]** 2026-12-04; `E_0≤1.532e-6`, coda `n>7 <1e-485` |
+| `scripts/check_m0_s6.py` | diagnostica di `M_0` e delle costanti `S_r^(0)` | `dps=300`, `PREC=14` | **[V]** 2026-12-04; `S_6` da `8.70` (`t=0.2`) a `0.27` (`t=1`) |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
 | `scripts/archive/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** archiviato |
@@ -409,8 +410,12 @@ per concludere `f4(s)>0`.
   e assert di monotonia per ogni `(j,m,n)`). Verifica grado relativo `j`,
   `b_{n,j}>0` e
   costruzione algebrica del maggiorante.
-- Restano: costanti **uniformi** della ricorrenza logaritmica (`S_r`) e
-  propagazione intervallare fino a `E_4<1`. La stima dà `E_4≲1.5e-4`
+- `scripts/check_m0_s6.py` (diagnostica): con la formula esplicita di `M_0`,
+  `S_6^(0)` scende da `8.70` (`t=0.2`) a `0.27` (`t=1`); `S_4^(0)` da `0.74`
+  a `0.13`. Primo passo `E_0→E_1`: lineare `≤1.64e-5`, quadratico
+  `≈1.9e-11`.
+- Restano: costanti **uniformi** `S_r` su `[0.2,1]` e propagazione
+  intervallare fino a `E_4<1`. La stima dà `E_4≲1.5e-4`
   (amplificazione `≈95`). La via AD non è un certificato (resto di ordine
   ≥3, copertura uniforme in `x`).
 
@@ -522,6 +527,9 @@ per concludere `f4(s)>0`.
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
+- **2026-12-04** — primo passo `E_0→E_1`: `S_6^(0)` misurato decrescente da
+  `8.70` a `0.27`; stima lineare `E_1≤1.64e-5`, quadratica `≈1.9e-11`
+  (`check_m0_s6.py`).
 - **2026-12-04** — certificato Arb del bound uniforme `E_0`:
   `E_0≤1.532129398e-6` su `[0.2,1]`, coda `n>7 <1e-485` (derivate
   esplicite, espansione `L_0^j` verificata su `y^k`, assert di monotonia
