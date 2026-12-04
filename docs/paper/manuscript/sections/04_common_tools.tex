@@ -1,6 +1,305 @@
 \section{Common analytic tools}
 \label{sec:tools}
 
-% TODO (outline): theta bounds, Cauchy estimates, propagation of L, logarithmic
-% recurrence, product rule, absolute-monomial majorants.
+The four regions use different numerical methods, but they share a small
+set of analytic tools. This section collects them once: theta bounds,
+Cauchy estimates, the propagation of \(L\), the logarithmic recurrence,
+the product rule, and the absolute-monomial majorant. Full constants and
+computational details are in the appendices.
 
+\subsection{Theta bounds on complex disks}
+
+The first tool is a bound for \(\Phi\) on a complex disk in the theta
+variable \(x\). It is the starting point of the near-zero majorant
+\(\mathcal{M}_{4}\).
+
+\begin{lemma}[Theta disk bound]
+\label{lem:theta-disk}
+Let \(0<\rho<\pi/8\) and
+\begin{equation}
+\label{eq:A-rho}
+A=\pi e^{-4\rho}\cos(4\rho).
+\end{equation}
+For \(|x|\le\rho\),
+\begin{equation}
+\label{eq:Phi-bound}
+|\Phi(x)|
+\le
+\sum_{n=1}^{\infty}
+\pi n^{2}\left(2\pi n^{2}e^{4\rho}+3\right)
+e^{5\rho-A n^{2}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(q_{n}=\pi n^{2}e^{4x}\). For \(|x|\le\rho\),
+\[
+|q_{n}|\le\pi n^{2}e^{4\rho},
+\qquad
+\Re q_{n}
+=\pi n^{2}e^{4\Re x}\cos(4\Im x)
+\ge A n^{2},
+\]
+because \(\Re x\ge-\rho\), \(|\Im x|\le\rho\), and
+\(4\rho<\pi/2\). Hence
+\[
+\left|e^{5x-q_{n}}\right|
+=e^{5\Re x-\Re q_{n}}
+\le e^{5\rho-A n^{2}},
+\]
+and \(|2q_{n}-3|\le2|q_{n}|+3\le2\pi n^{2}e^{4\rho}+3\). Summing gives
+\eqref{eq:Phi-bound}.
+\end{proof}
+
+For the tail \(n>N\) one uses
+\(\pi n^{2}(2\pi n^{2}e^{4\rho}+3)\le C n^{4}\) with
+\(C=\pi(2\pi e^{4\rho}+3)\), and the geometric ratio
+\begin{equation}
+\label{eq:theta-ratio}
+r=\left(\frac{n_{0}+1}{n_{0}}\right)^{4}e^{-A(2n_{0}+1)},
+\qquad n_{0}=N+1.
+\end{equation}
+If \(r<1\), the tail is at most
+\(C n_{0}^{4}e^{5\rho-A n_{0}^{2}}/(1-r)\). The code checks these
+conditions and returns \(\mathcal{M}_{\Phi}\) (called \texttt{M\_s} in
+the certificates); see \cref{app:m4} for the numerical values.
+
+For the Taylor coefficients of \(s\) and for the theta-tail bounds in
+the compact and vector regions, we use the derivative polynomials
+\(\mathcal{Q}_{k}\) defined by
+\begin{equation}
+\label{eq:theta-Q}
+\Phi^{(k)}(x)=\sum_{n\ge1}\pi n^{2}\mathcal{Q}_{k}(q_{n})e^{5x-q_{n}},
+\qquad
+\mathcal{Q}_{k+1}=4q\mathcal{Q}_{k}'+(5-4q)\mathcal{Q}_{k},
+\end{equation}
+with \(\mathcal{Q}_{0}(q)=2q-3\). If
+\(\Gamma_{k}=\sum|\text{coefficients of }\mathcal{Q}_{k}|\), then for
+\(q\ge1\),
+\begin{equation}
+\label{eq:Q-bound}
+|\mathcal{Q}_{k}(q)|\le \Gamma_{k}q^{k+1}.
+\end{equation}
+The recurrence and the resulting tail bounds are collected in
+\cref{app:theta}; they are used to build the Taylor coefficients
+\(a_{j}=\Phi^{(2j)}(0)/(2j)!\) of \(s\) and the propagated theta tails
+of \cref{app:compact}.
+
+\subsection{Cauchy estimates and Taylor remainders}
+
+\begin{lemma}[Cauchy estimates]
+\label{lem:cauchy}
+Let \(g\) be analytic on the disk \(|t-t_{0}|\le R\), and suppose
+\(|g(t)|\le M\) there. Then
+\begin{equation}
+\label{eq:cauchy}
+|g^{(r)}(t_{0})|\le\frac{r!\,M}{R^{r}},
+\qquad r\ge0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is the standard Cauchy integral formula for the derivatives on the
+circle of radius \(R\) centered at \(t_{0}\).
+\end{proof}
+
+The near-zero region applies \cref{lem:cauchy} to \(s\), with
+\(M=\mathcal{M}_{\Phi}\), \(R=R_{\mathrm{out}}-R_{\mathrm{in}}\), and
+then propagates the jet through \(L\); see \cref{sec:near-zero} and
+\cref{app:m4}. The compact region applies the same estimate to a local
+Taylor expansion on each cell, with a rectangle majorant
+\(M_{\mathrm{rect}}\); see \cref{sec:compact} and \cref{app:compact}.
+
+The Taylor remainder is controlled by the same majorant. If \(f\) is
+analytic on \(|t|\le R\) with \(|f|\le M\), and \(0\le T<R\), then for
+\(|t|\le T\),
+\begin{equation}
+\label{eq:taylor-remainder}
+\left|f(t)-\sum_{k=0}^{N}\frac{f^{(k)}(0)}{k!}t^{k}\right|
+\le
+M\frac{(T/R)^{N+1}}{1-T/R}.
+\end{equation}
+This is the form used in the near-zero region with \(T=0.01\),
+\(R=R_{\mathrm{in}}=0.04\), \(N=N_{\mathrm{Tay}}=160\), and
+\(M=\mathcal{M}_{4}\); the compact region uses the analogous local
+form on each cell.
+
+\subsection{Propagation through the Laguerre operator}
+
+\begin{lemma}[Jet propagation]
+\label{lem:L-propagation}
+Let \(g\) be analytic on a disk and suppose
+\(|g^{(j)}|\le G_{j}\) there for \(j=0,\dots,m\). Then
+\begin{equation}
+\label{eq:L-propagation}
+\left|(Lg)^{(n)}\right|
+\le
+\sum_{i=0}^{n}\binom ni
+\left(G_{i+1}G_{n-i+1}+G_{i}G_{n-i+2}\right),
+\qquad n=0,\dots,m-2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Leibniz,
+\[
+(g'g')^{(n)}=\sum_{i=0}^{n}\binom ni g^{(i+1)}g^{(n-i+1)},
+\qquad
+(gg'')^{(n)}=\sum_{i=0}^{n}\binom ni g^{(i)}g^{(n-i+2)},
+\]
+and \(L[g]=(g')^{2}-gg''\). The triangle inequality and
+\(|a-b|\le|a|+|b|\) give \eqref{eq:L-propagation}.
+\end{proof}
+
+The new jet has length \(m-1\). Four iterations take
+\(9\to7\to5\to3\to1\), and the final \(G_{0}\) bounds \(|f_{4}|\) on the
+chosen disk. This is the mechanism behind the near-zero majorant
+\(\mathcal{M}_{4}\); the same binomial majorant is used, with different
+jets, in the vector region.
+
+\subsection{The logarithmic recurrence}
+
+Let \(G_{k}=f_{k}(s_{1})\), \(\delta_{k}=f_{k}(s)/G_{k}-1\), and
+\begin{equation}
+\label{eq:mu}
+\mu_{k}=-(\log G_{k})''.
+\end{equation}
+Whenever \(G_{k}>0\) and \(\mu_{k}>0\), the iterates satisfy
+\begin{equation}
+\label{eq:log-recurrence}
+\delta_{k+1}
+=
+2\delta_{k}+\delta_{k}^{2}
++
+\frac{(\delta_{k}')^{2}-(1+\delta_{k})\delta_{k}''}{\mu_{k}}.
+\end{equation}
+
+\begin{proof}
+Write \(g=f_{k}(s)=G_{k}(1+\delta_{k})\). Since
+\(G_{k}^{2}\mu_{k}=G_{k}'^{2}-G_{k}G_{k}''=L[G_{k}]\), a direct
+computation gives
+\[
+L[g]=L[G_{k}](1+\delta_{k})^{2}
++G_{k}^{2}\left((\delta_{k}')^{2}-(1+\delta_{k})\delta_{k}''\right).
+\]
+Dividing by \(L[G_{k}]=G_{k}^{2}\mu_{k}\) and subtracting \(1\) yields
+\eqref{eq:log-recurrence}.
+\end{proof}
+
+The vector region propagates \eqref{eq:log-recurrence} in the jet of
+derivatives, bounding \(\mu_{k}\) from below and the Taylor coefficients
+of \(1/\mu_{k}\) from above; see \cref{sec:vector} and
+\cref{app:vector}. The dominance region controls \(\delta_{0}\) and uses
+the product rule below to bound the higher derivative ratios.
+
+\subsection{The product rule}
+
+Let \(\rho=s-s_{1}\) and \(\delta_{0}=\rho/s_{1}\). The Leibniz rule
+gives
+\begin{equation}
+\label{eq:product-rule}
+\frac{\rho^{(r)}}{s_{1}^{(r)}}
+=
+\sum_{k=0}^{r}\binom rk
+\frac{s_{1}^{(r-k)}}{s_{1}^{(r)}}\,\delta_{0}^{(k)}.
+\end{equation}
+Suppose that, for \(y=\pi e^{4x}\ge Y_{1}=\pi e^{4}\),
+\begin{equation}
+\label{eq:Ck}
+\frac{|\delta_{0}^{(k)}(y)|}{k!}
+\le C_{k}e^{-3y}\left(\frac{y}{Y_{1}}\right)^{k}.
+\end{equation}
+Then
+\begin{equation}
+\label{eq:PR}
+\left|\frac{\rho^{(r)}(y)}{s_{1}^{(r)}(y)}\right|
+\le e^{-3y}PR_{r}(y),
+\qquad
+PR_{r}(y)=
+\sum_{k=0}^{r}\binom rk k!\,C_{k}
+\left(\frac{y}{Y_{1}}\right)^{k}
+\left|\frac{\widehat Q_{r-k}(y)}{\widehat Q_{r}(y)}\right|.
+\end{equation}
+The exponential factors cancel in the ratios
+\(s_{1}^{(r-k)}/s_{1}^{(r)}=\widehat Q_{r-k}/\widehat Q_{r}\).
+
+On the finite region \([Y_{1},1000]\), \(PR_{r}\) is evaluated with
+interval arithmetic on a logarithmic grid; on \([1000,\infty)\), one
+uses the polynomial majorants
+\begin{equation}
+\label{eq:Aj-Bj}
+|\widehat Q_{m}(y)|\le x^{-m}U_{m}y^{m+1},
+\qquad
+|\widehat Q_{r}(y)|\ge x^{-r}L_{r}y^{r+1},
+\end{equation}
+which give
+\begin{equation}
+\label{eq:PR-tail}
+PR_{r}(y)\le
+\sum_{k=0}^{r}\binom rk k!\,C_{k}
+\frac{U_{r-k}}{L_{r}}\left(\frac{x}{Y_{1}}\right)^{k}
+\le B_{r}(\log y)^{8},
+\end{equation}
+with \(B_{r}=\sum_{k}\binom rk k!C_{k}U_{r-k}/L_{r}\). Thus
+\begin{equation}
+\label{eq:delta-tail}
+\left|\frac{\rho^{(r)}(y)}{s_{1}^{(r)}(y)}\right|
+\le B_{\max}e^{-3y}(\log y)^{8},
+\qquad B_{\max}=\max_{r}B_{r},
+\end{equation}
+on \([1000,\infty)\). The constants \(C_{r}\), \(PR_{r}\), \(B_{r}\),
+the \(109\) intervals, and the tail value are in \cref{app:dominance}.
+
+\subsection{Absolute-monomial majorants}
+
+The positivity of \(f_{4}(s)\) is reduced to the positivity of
+\(f_{4}(s_{1})\) plus a perturbation. Since \(f_{4}\) is a homogeneous
+polynomial of degree \(16\) in the jet
+\((s,s',\dots,s^{(8)})\), write
+\begin{equation}
+\label{eq:f4-monomials}
+f_{4}(s)=\sum_{\alpha}c_{\alpha}\prod_{r=0}^{8}(s^{(r)})^{\alpha_{r}},
+\qquad
+\sum_{r}\alpha_{r}=16.
+\end{equation}
+Let \(\mathcal{A}\) be the absolute-monomial majorant obtained by
+replacing each factor \(s^{(r)}\) by a majorant \(M_{r}\) of
+\(|s_{1}^{(r)}|\) on the region, and summing
+\(|c_{\alpha}|\prod M_{r}^{\alpha_{r}}\). If
+\begin{equation}
+\label{eq:delta-bound}
+|s^{(r)}-s_{1}^{(r)}|\le\varepsilon\,|s_{1}^{(r)}|
+\qquad(0\le r\le8),
+\end{equation}
+then
+\begin{equation}
+\label{eq:perturbation}
+|f_{4}(s)-f_{4}(s_{1})|
+\le
+16\,\varepsilon(1+\varepsilon)^{15}\,\mathcal{A}.
+\end{equation}
+Indeed, each of the \(16\) factors contributes a factor
+\((1+\delta_{r})\) with \(|\delta_{r}|\le\varepsilon\), and
+\[
+\prod_{r}(1+\delta_{r})^{\alpha_{r}}-1
+\le (1+\varepsilon)^{16}-1
+\le 16\varepsilon(1+\varepsilon)^{15}.
+\]
+Consequently, if
+\begin{equation}
+\label{eq:positivity-criterion}
+16\,\varepsilon(1+\varepsilon)^{15}\,\mathcal{A}
+<
+f_{4}(s_{1}),
+\end{equation}
+then \(f_{4}(s)>0\).
+
+The certificates provide the two sides of \eqref{eq:positivity-criterion}:
+a lower bound for \(f_{4}(s_{1})\), from the shifted numerator
+\(N_{4}>0\), and an upper bound for the perturbation, from the local
+bounds on \(\varepsilon\) and \(\mathcal{A}\). The near-zero region uses
+the Taylor remainder instead of \eqref{eq:perturbation}; the compact
+region uses interval automatic differentiation; the vector and
+dominance regions use \eqref{eq:positivity-criterion} with different
+bounds on \(\varepsilon\). The details are in
+\cref{sec:near-zero,sec:compact,sec:vector,sec:dominance}.
