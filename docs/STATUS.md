@@ -96,6 +96,8 @@ obiettivo.
 | `scripts/certify_local.py` | catena locale `E_0→…→E_4` su una cella, con serie complessa e dischi `acb` | `dps=120`, ordine 8, 11 dischi su `[0.5,1]` | **[V]** 2026-12-04; `E_4≤1.74e-45` su `[0.5,1]` |
 | `scripts/check_tail_cover.py` | assemblatore d'integrità della copertura `[0.2,1]` | JSON con 31 celle | **[V]** 2026-12-04; copertura senza lacune, massimo `E_4=2.986903e-2` |
 | `scripts/check_p4_shift_local.py` | shift locale di `N` e verifica di coefficienti positivi | `X0=27/100`, Arb `dps=200` | **[V]** 2026-12-04; 736 coefficienti positivi, minimo `1492` |
+| `scripts/export_p4_shift_local.py` | esporta lo shift locale in JSON (`p4-shift-local` v1.0) | `--x0 27/100` | **[V]** 2026-12-04; SHA-256 `5a2bb709…` |
+| `scripts/verify_p4_shift_local.py` | verifica da JSON lo shift locale con soli Arb | `dps=200` | **[V]** 2026-12-04; 0 non positivi in 0,08 s |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
 | `scripts/archive/fa.py` | prototipo: singolo intervallo, Taylor e bound della derivata quinta via `T_interval` | `N=4` | **[R]** archiviato, fuori dalla catena |
 | `scripts/archive/f4_foo.py` | predecessore di `certify_f4_full_interval.py` | `dps=800`, `K=160`, `N_THETA=20` | **[R]** archiviato |
@@ -450,8 +452,13 @@ indipendente, con SymPy:
 
 Uno shift locale a \(X_0=0.27\) ha tutti i 736 coefficienti positivi
 (minimo lower bound \(\approx1492\)): quindi \(N>0\), e `f4(s1)>0`, per
-\(x\ge0.27\) (\(t\ge0.0729\)). A \(X_0=0.26\) restano 7 coefficienti
-negativi, a \(0.25\) ne restano 14; \(0.27\) è la soglia semplice scelta.
+\(x\ge0.27\) (\(t\ge0.0729\)). Lo scan \(0.22\)–\(0.26\) dà
+\(170,96,61,14,7\) coefficienti non positivi: \(0.27\) è la soglia
+semplice minima. Il certificato è esportato in
+`results/certificates/p4_shift_local_027.json` (schema
+`p4-shift-local` v1.0, SHA-256
+`5a2bb709a615470d9b75863d2c7522a482e1db4c15d5b446e58213438d6beda2`);
+il verificatore Arb lo riproduce in 0,08 s.
 Quindi `f4(s1)` è **negativa** su \(t\in(0.01369,0.04339)\). La
 propagazione logaritmica non può partire da `f4(s1)>0` su tutto
 `[0.01,0.2]`; il compatto richiede un certificato diretto di `f4(s)` in
@@ -575,6 +582,9 @@ uniforme in `x`).
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
+- **2026-12-04** — shift locale `X0=0.27` esportato in JSON
+  (`p4-shift-local` v1.0, SHA-256 `5a2bb709…`) e verificato in Arb;
+  scan `0.22`–`0.26`: `170,96,61,14,7` coefficienti non positivi.
 - **2026-12-04** — shift locale `X0=0.27`: tutti i 736 coefficienti di
   `N(X0+u,Y0+z)` positivi (minimo `1492`), quindi `f4(s1)>0` certificato
   per `x≥0.27` (`t≥0.0729`); a `0.26` fallisce con 7 negativi.
