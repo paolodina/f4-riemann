@@ -1,5 +1,167 @@
 \section{The near-zero region}
 \label{sec:near-zero}
 
-% TODO (outline): M4 lemma chain, Taylor at 0, remainder, adaptive leaves.
+\subsection{Strategy}
 
+On \(I_{0}=[0,0.01]\) we expand \(f_{4}\) in Taylor series at \(0\). The
+series of \(s\) is built from the exact theta derivatives
+\begin{equation}
+\label{eq:aj}
+a_{j}=\frac{\Phi^{(2j)}(0)}{(2j)!},
+\qquad j=0,\dots,J,
+\end{equation}
+where each derivative is evaluated with the theta recurrence and a
+geometric tail at \(N_{\theta}=50\) terms; see \cref{app:theta}. The
+series of \(s\) is then propagated through four applications of \(L\),
+yielding the Taylor coefficients \(b_{k}\) of \(f_{4}\) at \(0\) up to
+the degree \(N_{\mathrm{Tay}}=160\). The shift
+\(\mathcal{M}_{4}\) bounds the remainder.
+
+The section is organized as follows. \Cref{sec:near-zero-M4} states the
+majorant \(\mathcal{M}_{4}\); \cref{sec:near-zero-remainder} gives the
+Taylor remainder and the adaptive leaf algorithm;
+\cref{sec:near-zero-certificate} describes the certificate and the
+checker.
+
+\subsection{The majorant \(\mathcal{M}_{4}\)}
+\label{sec:near-zero-M4}
+
+The majorant is built in four steps.
+
+\paragraph{Step 1: a bound for \(\Phi\) on a complex disk.}
+By \cref{lem:theta-disk} with \(\rho_{x}=0.30\),
+\begin{equation}
+\label{eq:Ms}
+|\Phi(x)|\le\mathcal{M}_{\Phi}
+=
+\sum_{n\ge1}\pi n^{2}
+\left(2\pi n^{2}e^{4\rho_{x}}+3\right)
+e^{5\rho_{x}-A n^{2}},
+\qquad
+A=\pi e^{-4\rho_{x}}\cos(4\rho_{x}),
+\end{equation}
+with the tail \(n>N_{\mathrm{Cauchy}}=100\) bounded geometrically; the
+numerical value is
+\(\mathcal{M}_{\Phi}=2929.156422384\ldots\).
+
+\paragraph{Step 2: Cauchy estimates on the \(t\)-disk.}
+Since \(R_{\mathrm{out}}=0.09<\pi^{2}/64\), \(s\) is analytic and bounded
+by \(\mathcal{M}_{\Phi}\) on \(|t|\le R_{\mathrm{out}}\). For
+\(|t|\le R_{\mathrm{in}}=0.04\), the circle of radius
+\(R_{\mathrm{out}}-R_{\mathrm{in}}=0.05\) centered at \(t\) lies in the
+disk, so \cref{lem:cauchy} gives
+\begin{equation}
+\label{eq:initial-jet}
+|s^{(r)}(t)|\le
+\frac{r!\,\mathcal{M}_{\Phi}}{0.05^{r}},
+\qquad r=0,\dots,8.
+\end{equation}
+
+\paragraph{Step 3: propagation through \(L\).}
+Starting from the jet \eqref{eq:initial-jet}, apply
+\cref{lem:L-propagation} four times. The jet length goes
+\(9\to7\to5\to3\to1\), and the final bound \(G_{0}\) is the majorant
+\begin{equation}
+\label{eq:M4}
+\mathcal{M}_{4}=1.5171716740070136\ldots\cdot10^{112}
+\end{equation}
+for \(|f_{4}|\) on \(|t|\le R_{\mathrm{in}}\). The intermediate stages
+are \(1.0295948816\ldots\cdot10^{10}\),
+\(1.5264944931\ldots\cdot10^{24}\), and
+\(1.9573557676\ldots\cdot10^{53}\).
+
+\paragraph{Step 4: the Taylor coefficients.}
+The coefficients \(a_{j}\) in \eqref{eq:aj} are computed from the theta
+series at \(0\) with the recurrence \(\mathcal{Q}_{k}\) and the tail
+\(\Gamma_{k}q^{k+1}\) of \cref{app:theta}, at \(N_{\theta}=50\). The
+coefficients \(b_{k}\) of \(f_{4}\) are obtained by applying \(L\) four
+times to the series of \(s\); the first \(N_{\mathrm{Tay}}+1=161\)
+coefficients are retained.
+
+The numerical value of \(\mathcal{M}_{4}\) is the one used by the
+certificate; the derivation and the code map are in
+\cref{app:m4}. The two analytic inputs, the evenness of \(\Phi\) and the
+location of the singularity at \(t=-\pi^{2}/64\), are classical theta
+facts and are assumed, not formalized; see the audit conditions in
+\cref{sec:provenance}.
+
+\subsection{Taylor remainder and adaptive leaves}
+\label{sec:near-zero-remainder}
+
+By Cauchy's estimates, the Taylor coefficients of \(f_{4}\) at \(0\)
+satisfy \(|b_{k}|\le\mathcal{M}_{4}/R_{\mathrm{in}}^{k}\). Hence, for
+\(0\le t\le T_{\mathrm{nz}}=0.01\),
+\begin{equation}
+\label{eq:near-zero-remainder}
+\left|f_{4}(t)-\sum_{k=0}^{N_{\mathrm{Tay}}}b_{k}t^{k}\right|
+\le
+\mathcal{M}_{4}
+\frac{(T_{\mathrm{nz}}/R_{\mathrm{in}})^{N_{\mathrm{Tay}}+1}}
+{1-T_{\mathrm{nz}}/R_{\mathrm{in}}}
+=
+2.3676355840\ldots\cdot10^{15}.
+\end{equation}
+
+The interval \([0,T_{\mathrm{nz}}]\) is covered by an adaptive
+bisection. For a cell \([A,B]\), let \(c=(A+B)/2\) and \(h=(B-A)/2\),
+and let \(b_{k}^{(c)}\) be the coefficients of the Taylor polynomial
+shifted to \(c\). Define
+\begin{equation}
+\label{eq:cell-lower}
+L(A,B)
+=
+b_{0}^{(c)}
+-
+\sum_{k=1}^{N_{\mathrm{Tay}}}|b_{k}^{(c)}|h^{k}
+-
+\mathcal{M}_{4}
+\frac{(T_{\mathrm{nz}}/R_{\mathrm{in}})^{N_{\mathrm{Tay}}+1}}
+{1-T_{\mathrm{nz}}/R_{\mathrm{in}}}.
+\end{equation}
+If \(L(A,B)>0\), then \(f_{4}>0\) on \([A,B]\). Starting from
+\([0,T_{\mathrm{nz}}]\), a cell is certified when its lower bound is
+positive; otherwise it is bisected, up to a maximum depth. The run
+processes \(15\) cells, certifies \(8\) leaves, and has no failures.
+The minimum guaranteed lower bound is
+\begin{equation}
+\label{eq:near-zero-min}
+9.8905673426\ldots\cdot10^{27}.
+\end{equation}
+The leaves are exported with their decimal endpoints and lower bounds;
+the exported lower bounds are recomputed on the same decimal endpoints
+that are stored, so the data and the proof use the same intervals. The
+difference between the lower bound on the original endpoints and on the
+exported endpoints is at most \(3.9\cdot10^{-20}\) in absolute value
+(relative size \(\sim10^{-50}\) with respect to the lower bounds); it
+does not affect the conclusion. The eight leaves cover
+\([0,0.01]\) without gaps.
+
+\subsection{Certificate and checker}
+\label{sec:near-zero-certificate}
+
+The certificate is
+\texttt{f4\_near\_zero\_cover.json}. It records:
+\begin{itemize}
+\item the parameters \(T_{\mathrm{nz}}\), \(R_{\mathrm{in}}\),
+  \(R_{\mathrm{out}}\), \(\rho_{x}\), \(N_{\theta}\),
+  \(N_{\mathrm{Cauchy}}\), \(N_{\mathrm{Tay}}\), and the maximum depth;
+\item the eight leaves with endpoints, lower bounds and depths;
+\item \(\mathcal{M}_{\Phi}\), \(\mathcal{M}_{4}\) and the four
+  stages;
+\item the code commit, the artifact commit, the canonical and file
+  hashes, and the generating log.
+\end{itemize}
+The checker \texttt{check\_f4\_near\_zero\_cover.py} verifies the
+schema, the canonical hash, the provenance, the leaf ordering and
+coverage, the positivity of the lower bounds, and the consistency of
+\(\mathcal{M}_{\Phi}\) and \(\mathcal{M}_{4}\). It does not recompute
+\(\mathcal{M}_{4}\); the majorant is tied to the code by the
+provenance and by the derivation in \cref{app:m4}, and the trusted-core
+taxonomy in \cref{app:trusted-core} states what is verified and what is
+assumed.
+
+The certificate depends on the majorant \(\mathcal{M}_{4}\); if the
+analytic facts behind \eqref{eq:M4} are accepted, the eight leaves
+give \(f_{4}>0\) on \([0,0.01]\). This is the part of the proof with the
+largest trusted analytic input, and it is flagged as such in the
+audit.
