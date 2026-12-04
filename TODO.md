@@ -7,18 +7,23 @@ hash-bound files, certificates, manifest, logs, or audit reports.
 `v0.1.1` remains the audited target.
 
 **Operational reference:** `docs/i18n/TRANSLATION_PLAN.md`.
-**Project plan:** `docs/i18n/ROADMAP.md`.
+**Project plan:** `ROADMAP.md`.
 
 ## Done
 
 - [x] Added the neutral language note to `README.md`.
 - [x] Created `docs/i18n/TRANSLATION_PLAN.md` with scope, priorities,
       and order.
-- [x] Moved `ROADMAP.md` and `TODO.md` to `docs/i18n/` and wrote them
-      in English.
+- [x] Moved `ROADMAP.md` and `TODO.md` to the project root and wrote
+      them in English.
 - [x] Decided not to mention code-comment language in the paper's
       provenance section.
 - [x] Decided that `v0.1.1` and its certificates are not regenerated.
+- [x] Added `LICENSE`, `LICENSE-docs`, `LICENSE-data`, `NOTICE`, and
+      `CITATION.cff` with the author name “Paolo E Basta”.
+- [x] Added author and license information to `README.md`.
+- [x] Decided that the GitHub repository will be public, so Zenodo can
+      archive its releases.
 - [x] Reviewed the plan for consistency: corrected the review file count,
       kept the log summary as evidence, and flagged the already-English
       but stale status sections of `TRUSTED_CORE.md` and
@@ -64,7 +69,8 @@ hash-bound files, certificates, manifest, logs, or audit reports.
 - [ ] `README.md` contains the note:
       “Source comments and historical development records are in Italian;
       the paper, certificates, and audit reports are in English.”
-- [ ] No new audit or release is required for this operation.
+- [ ] No new audit or certificate regeneration is required for this
+      operation.
 
 ## Open decisions
 
@@ -72,6 +78,8 @@ hash-bound files, certificates, manifest, logs, or audit reports.
    translated?
 2. Should a documentation-only release be made, or are commits enough?
 3. Should the concrete audit prompt be translated or kept as evidence?
+4. Publication route: GitHub release + Zenodo DOI is the default; is
+   arXiv or journal submission wanted later?
 
 ## Not applicable in this plan
 
@@ -84,4 +92,4 @@ The following belong to the full code translation, now deferred:
 - a new `v0.1.2` release.
 
 If the option is revived, see the “Deferred option” section of
-`docs/i18n/ROADMAP.md`.
+`ROADMAP.md`.

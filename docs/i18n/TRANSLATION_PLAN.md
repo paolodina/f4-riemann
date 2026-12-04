@@ -55,7 +55,7 @@ not a translation: `docs/TRUSTED_CORE.md` and `docs/M4_DERIVATION.md`.
 - `docs/paper/NOTATION.md`, `docs/paper/OUTLINE.md`,
   `docs/paper/BIBLIOGRAPHY.md`
 - `docs/paper/manuscript/**`
-- `docs/i18n/ROADMAP.md`, `docs/i18n/TODO.md`, and this file.
+- `ROADMAP.md`, `TODO.md`, and this file.
 
 ## Historical material — recommend keeping it in Italian
 

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Positivity of the fourth Laguerre iterate of the Riemann theta kernel"
+abstract: >-
+  Computer-assisted proof that f_4(t) > 0 for every t >= 0, where
+  s(t) = Phi(sqrt(t)) is the Riemann theta kernel, f_0 = s, and
+  f_{k+1} = L[f_k] with L[g] = (g')^2 - g g''. The repository contains
+  the paper, the Arb/acb certificates, the checkers, and the audit
+  reports. The source code is licensed under Apache-2.0; the paper,
+  documentation, certificates, and data are licensed under CC BY 4.0.
+authors:
+  - name: "Paolo E Basta"
+date-released: 2026-12-04
+version: "0.1.1"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/paolodina/f4-riemann"
+keywords:
+  - Riemann theta kernel
+  - Laguerre iterate
+  - computer-assisted proof
+  - interval arithmetic
+  - Arb
+  - acb

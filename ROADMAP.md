@@ -1,4 +1,4 @@
-# ROADMAP — paper, documentation, and submission
+# ROADMAP — paper, documentation, and publication
 
 **Date:** 2026-12-04
 **Status:** paper complete (40 pages, English), v1 and delta audits
@@ -55,30 +55,42 @@ no changes to code, certificates, or manifest.
 
 ### M2 — Paper finalization
 
-**Goal:** remove “Draft” and prepare the submission.
+**Goal:** remove “Draft” and prepare a clean, citable version.
 
 - Bibliographic check of the `[S]` and `[C]` entries in
   `docs/paper/BIBLIOGRAPHY.md`.
-- Metadata: date/version, affiliation, email, MSC/keywords,
-  acknowledgments, funding/conflict, data/code availability.
+- Metadata: author name `Paolo E Basta`, date/version, affiliation,
+  email, MSC/keywords, acknowledgments, funding/conflict, data/code
+  availability.
 - Remove `Draft ---` from `main.tex`.
 - Final abstract/conclusion; verified `make arxiv`.
 - Hash/commit/target references remain those of `v0.1.1`: they do not
   change with documentation translation.
 
-**Gate:** non-draft paper ready for submission.
+**Gate:** non-draft PDF ready for a GitHub/Zenodo release; arXiv or
+journal submission is optional.
 
-### M3 — Archiving and submission
+### M3 — Archiving and publication
 
-**Goal:** a citable and submitted version.
+**Goal:** a citable, archived version. arXiv and journal submission are
+optional.
 
-- Manuscript tag (e.g. `paper-v1.0`).
-- Zenodo DOI for code, certificates, and audit reports.
-- arXiv submission; then journal.
+- Tag the manuscript (e.g. `paper-v1.0`).
+- The GitHub repository is public, so Zenodo can archive its releases.
+- Create a GitHub release containing `main.pdf`, `main-arxiv.tex`, the
+  code, the certificates, and the audit reports.
+- Connect Zenodo to the repository and mint a DOI for the release.
+- Include `LICENSE` (Apache-2.0 for code), `LICENSE-docs` and
+  `LICENSE-data` (CC BY 4.0), `NOTICE`, and `CITATION.cff`; keep the
+  author name `Paolo E Basta` in all of them.
+- Optionally add GitHub Pages for a readable HTML/PDF entry point.
+- Optional: arXiv submission and/or journal submission, if academic
+  credit or peer review is wanted.
 - Optional second audit by a human or another provider, if required by
-  the venue or the reviewer.
+  a venue or reviewer.
 
-**Gate:** preprint online with DOI/arXiv ID.
+**Gate:** tagged GitHub release with a Zenodo DOI; the result is
+citable without arXiv.
 
 ### M4 — RH programme (separate)
 
@@ -131,3 +143,5 @@ decision, but remains valid if the option is revived.
 - Translate the concrete audit prompt
   `docs/AUDIT_PROMPT_2026-12-04.md`, or keep it as historical evidence?
 - Is a documentation-only release needed, or are commits sufficient?
+- Is the GitHub + Zenodo route sufficient, or is arXiv/journal
+  submission wanted later for credit and peer review?

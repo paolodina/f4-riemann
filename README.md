@@ -44,6 +44,12 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 > **Language note.** Source comments and historical development records are
 > in Italian; the paper, certificates, and audit reports are in English.
 
+**Author:** Paolo E Basta.
+
+**License:** code is Apache-2.0; paper and documentation are CC BY 4.0;
+certificates and data are CC BY 4.0. See `LICENSE`, `LICENSE-docs`,
+`LICENSE-data`, and `CITATION.cff`.
+
 ## Stato in breve
 
 | Dominio | Metodo | Esito riportato | Stato |
