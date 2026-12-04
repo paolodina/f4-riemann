@@ -363,12 +363,20 @@ Poiché \(j/(n^2-1)\le8/3<Y\) (il massimo è \(n=2\), \(j=8\)), la funzione
 E_0\le1.532129398\ldots\cdot10^{-6}\qquad\text{su }[0.2,1],
 \]
 con intervallo di ampiezza \(2.9\cdot10^{-256}\). La coda \(n>7\) è
-maggiorata via Cauchy su un disco \(|z-y|\le1\) (il polo \(z=3/2\) è
-escluso): con \(M_n=\max_{|z-y|\le1}|R_n(z)|\),
-\(|L_0^jR_n|\le[2(y+1)(1+\lambda)]^jM_n\), e poiché
-\(j/\lambda\le8/3<Y\) il massimo di \((y+1)^je^{-\lambda y}\) è a \(Y\).
-Il risultato è \(<10^{-485}\) per \(n=8,\dots,20\), con coda geometrica
-\(n\ge21\). I tre assert sono verificati
+maggiorata usando
+\[
+R_n(y)=n^4+\frac{3n^2(n^2-1)}{2y-3},
+\qquad
+R_n^{(m)}(y)=(-1)^m\frac{3n^2(n^2-1)2^mm!}{(2y-3)^{m+1}}
+\quad(m\ge1).
+\]
+L'operatore \(L_0=2y\,d/dy-2\lambda y\) si espande in derivate ordinarie,
+\(L_0^j=\sum_m a_{j,m}(y)d^m/dy^m\), con
+\(a_{j+1,m}=2ya'_{j,m}-2\lambda ya_{j,m}+2ya_{j,m-1}\). Ogni termine
+\(|a_{j,m}||R_n^{(m)}|e^{-\lambda y}\) è decrescente su \(y\ge Y\)
+(\(\lambda\ge63\) per \(n\ge8\)), quindi il massimo è a \(Y\). Il risultato
+è \(<10^{-485}\) per \(n=8,\dots,20\), con coda geometrica \(n\ge21\).
+I tre assert sono verificati
 termine per termine: grado relativo \(j\), \(b_{n,j}>0\), costruzione
 algebrica del maggiorante. La stima precedente
 (`scripts/tail_e0_bound.py`, SymPy + mpmath) dà lo stesso valore; il

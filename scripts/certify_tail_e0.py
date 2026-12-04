@@ -23,10 +23,28 @@ import sympy as sp
 ctx.dps = 250
 
 y, x = sp.symbols("y x", positive=True)
+LAM = sp.symbols("lam", positive=True)
 X = (arb(1) / arb(5)).sqrt()
 Y = arb.pi() * (4 * X).exp()
 N_MAX = 7
 R_MAX = 8
+
+# L_0^j = sum_m a_{j,m}(y, lambda) d^m/dy^m, L_0=2y d/dy - 2 lambda y.
+# Ricorrenza: a_{j+1,m}=2y a'_{j,m} - 2 lambda y a_{j,m} + 2y a_{j,m-1}.
+L0_COEFF = {0: {0: sp.Integer(1)}}
+for _j in range(0, R_MAX):
+    _new = {}
+    for _m in range(0, _j + 2):
+        _term = sp.Integer(0)
+        if _m in L0_COEFF[_j]:
+            _term += (
+                2 * y * sp.diff(L0_COEFF[_j][_m], y)
+                - 2 * LAM * y * L0_COEFF[_j][_m]
+            )
+        if _m - 1 in L0_COEFF[_j] and _m - 1 >= 0:
+            _term += 2 * y * L0_COEFF[_j][_m - 1]
+        _new[_m] = sp.expand(_term)
+    L0_COEFF[_j + 1] = _new
 
 
 def to_arb(q):
@@ -89,25 +107,49 @@ def term_bound(n, r):
     return total
 
 
-def n_tail_bound(n, r):
-    """Maggiorante di |T_n^r R_n| per y>=Y (n grande), via Cauchy.
+def poly_abs_sum(poly, lam):
+    """Somma dei valori assoluti dei coefficienti di poly(y) a y=Y."""
+    p = sp.Poly(sp.expand(poly), y)
+    total = arb(0)
+    for i, co in enumerate(reversed(p.all_coeffs())):
+        cl = co.subs(LAM, lam)
+        total += abs(to_arb(cl)) * Y**i
+    return total
 
-    Sul disco |z-y|<=1 il polo z=3/2 e' escluso. Con
-    M_n = max |R_n| sul disco, |L_0^j R_n| <= [2(y+1)(1+lambda)]^j M_n.
-    Poiche' j/lambda <= 8/3 < Y, il massimo di (y+1)^j e^{-lambda y}
-    su y>=Y e' a Y. Il bound e' uniforme in y e in n.
+
+def R_deriv_bound(n, m):
+    """Bound di |R_n^(m)(Y)|, con R_n=n^4+3n^2(n^2-1)/(2y-3)."""
+    lam = n**2 - 1
+    den = 2 * Y - 3
+    if m == 0:
+        value = arb(n) ** 4 + 3 * arb(n) ** 2 * arb(lam) / den
+    else:
+        value = (
+            3
+            * arb(n) ** 2
+            * arb(lam)
+            * arb(2) ** m
+            * arb(int(sp.factorial(m)))
+            / den ** (m + 1)
+        )
+    return value.upper()
+
+
+def n_tail_bound(n, r):
+    """Maggiorante di |T_n^r R_n| per y>=Y (n grande).
+
+    Usa l'espansione esatta L_0^j = sum_m a_{j,m} d^m/dy^m e le derivate
+    esplicite di R_n. Ogni termine |a_{j,m}| |R_n^(m)| e' decrescente su
+    y>=Y dopo la moltiplicazione per e^{-lambda y} (lambda>=63 per n>=8),
+    quindi il massimo e' a Y.
     """
     lam = n**2 - 1
-    M = (
-        arb(n) ** 2
-        * (arb(2) * arb(n) ** 2 * (Y + 1) + 3)
-        / (arb(2) * Y - 5)
-    )
-    M = M.upper()
-    base = (arb(2) * (Y + 1) * (1 + lam)).upper()
     total = arb(0)
     for j in range(1, r + 1):
-        total += c_abs_upper(r, j) * (base**j) * M
+        inner = arb(0)
+        for m in range(0, j + 1):
+            inner += poly_abs_sum(L0_COEFF[j][m], lam) * R_deriv_bound(n, m)
+        total += c_abs_upper(r, j) * inner
     total = total / arb(int(sp.factorial(r)))
     total *= (-lam * Y).exp().upper()
     return total
