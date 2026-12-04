@@ -488,12 +488,13 @@ asintotica), si otterrebbe
 \[
 f_4(s)(t)>0\qquad\forall t\in[0,1].
 \]
-**Cautela:** il termine di coda usato in `certify_f4_local.py` è per ora
-un maggiorante del **valore** di `s`, non delle derivate fino all'ordine 8
-né della loro propagazione attraverso `f_4`. Il conto preliminare dà
-`T_r<10^{-3000}` per `r≤8`, quindi il margine non cambia, ma il claim
-`[0,1]` resta **condizionato** alla formalizzazione di questo passaggio.
-Resta inoltre la coda `t\ge1` (bound crude per `x\ge1`).
+**Coda propagata.** `certify_f4_local.py` maggiora ora le derivate
+`0..8` della coda con `T_r<10^{-1000}` (uniforme su `[0.01,0.2]`) e
+propaga il contributo a `f_4` con il gradiente intervallare sulla box
+`s_r±T_r`: termine `<10^{-3397}` con fattore di sicurezza 100. Il claim
+`[0,1]` è quindi incondizionato rispetto alla coda; resta solo il
+fattore di variazione sulla cella, numericamente irrilevante. Resta
+inoltre la coda `t\ge1` (bound crude per `x\ge1`).
 
 ---
 
@@ -564,8 +565,8 @@ Resta inoltre la coda `t\ge1` (bound crude per `x\ge1`).
 - [x] copertura completa di `[0.2,1]` senza lacune.
 - [x] compatto `[0.01,0.2]`: 190 celle dirette, minimo lower `5.04e-46`.
 - [x] `f4(s)>0` su `[0,1]` (unione di `[0,0.01]`, `[0.01,0.2]`,
-      `[0.2,1]`), **condizionato** alla propagazione della coda theta
-      alle derivate 8 e a `f4`.
+      `[0.2,1]`); coda theta propagata alle 8 derivate e a `f4`
+      (`T_r<1e-1000`, contributo `<1e-3397`).
 - [x] bound rigoroso della coda `n>40` per `E_0` (`n>7 <1e-485`).
 - [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.

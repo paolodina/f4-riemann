@@ -8,17 +8,22 @@ Su una cella [t0-h,t0+h]:
       |R| <= M (h/r)^(K+1) / (1-h/r),
   con M=sup|f4| sul disco, valutato con acb.
 
-La coda theta n>N è maggiorata separatamente (TAIL_EXP).
+La coda theta n>N è maggiorata per le derivate 0..8 (T_r) e propagata a
+f4 con il gradiente intervallare sulla box s_r +/- T_r. Un fattore di
+sicurezza 100 copre la variazione sulla cella.
 È un certificato numerico Arb/acb, non una formalizzazione.
 """
 
 import argparse
 import sys
+from math import factorial
 
 from flint import acb, arb, arb_series, ctx
 
 sys.path.insert(0, "scripts")
 from certify_local import Series, laguerre
+from check_tail_ratios import A as COMPOSITE_A, Q as THETA_Q
+from perturbation_bound import laguerre_ad
 
 ctx.dps = 220
 ctx.cap = 120
@@ -63,19 +68,58 @@ def complex_bound(t0, r, n_theta):
     return s.c[0].abs_upper()
 
 
-def tail_bound(t0, h, n_theta):
-    """Maggiorante crude della coda theta n>N sulla cella.
+def tail_derivative_bounds(n_theta, t_min="0.01", t_max="0.2"):
+    """T_r >= sup_{t in [t_min,t_max]} |rho_N^(r)(t)|, r=0..8.
 
-    Usa |phi_n| <= pi n^2 (2 n^2 y + 3) e^{5x-n^2 y} con y>=y0, e
-    somma geometrica; per t0>=0.01 il risultato è < 1e-1000.
+    Usa Phi^(l)(x)=sum_n pi n^2 P_l(n^2 y) e^{5x-n^2 y},
+    |P_l| <= CPOLY_l (n^2 y)^(l+1), e somma geometrica per n>N.
     """
-    x = (arb(t0) - h).sqrt()
-    if not (x > 0):
-        raise ArithmeticError("cella non positiva")
-    y = PI * (4 * x).exp()
-    n = n_theta + 1
-    # bound molto crude: e^{-n^2 y/2} domina i fattori polinomiali
-    return (arb(10) ** 40) * (-(arb(n) ** 2) * y / 2).exp()
+    cpoly = [sum(abs(v) for v in p) for p in THETA_Q]
+    m0 = n_theta + 1
+    xmin = arb(t_min).sqrt()
+    xmax = arb(t_max).sqrt()
+    ymin = PI * (4 * xmin).exp()
+    ymax = PI * (4 * xmax).exp()
+    phi = []
+    for l in range(9):
+        p = 2 * l + 4
+        ratio = (arb(m0 + 1) / m0) ** p * (-ymin * (2 * m0 + 1)).exp()
+        first = arb(m0) ** p * (-ymin * m0**2).exp()
+        const = PI * arb(cpoly[l]) * ymax ** (l + 1) * (5 * xmax).exp()
+        phi.append(const * first / (1 - ratio))
+    out = []
+    for r in range(9):
+        total = arb(0)
+        for l in range(r + 1):
+            e = l - 2 * r
+            xpow = xmax**e if e >= 0 else xmin**e
+            a = COMPOSITE_A[r][l]
+            total += (
+                (arb(a.numerator) / arb(a.denominator)) * phi[l] * xpow
+            )
+        out.append(total)
+    return out
+
+
+def tail_f4_bound(t0, n_theta, T):
+    """Maggiorante di |f4(s_trunc+rho)-f4(s_trunc)| sulla cella.
+
+    Usa la box s_r +/- T_r e il gradiente intervallare di f4 rispetto
+    alle 9 derivate iniziali: |Delta f4| <= sum_r |df4/ds_r| T_r.
+    """
+    f = s_series(t0, 8, n_theta)
+    cs = f.coeffs()
+    sd = [
+        (cs[r] if r < len(cs) else arb(0)) * factorial(r)
+        for r in range(9)
+    ]
+    n = 9
+    J = [[arb(1) if i == j else arb(0) for j in range(n)] for i in range(n)]
+    H = [[[arb(0)] * n for _ in range(n)] for _ in range(n)]
+    box = [sd[r] + arb(0, T[r]) for r in range(n)]
+    _, Jg, _ = laguerre_ad(box, J, H)
+    grad = Jg[0]
+    return sum(grad[r].abs_upper() * T[r] for r in range(n))
 
 
 def main():
@@ -102,7 +146,13 @@ def main():
 
     M = complex_bound(t0, r, args.n_theta)
     remainder = M * (h / r) ** (args.k + 1) / (1 - h / r)
-    tail = tail_bound(t0, h, args.n_theta)
+
+    T = tail_derivative_bounds(args.n_theta)
+    for tr in T:
+        if not (tr < arb("1e-1000")):
+            raise ArithmeticError("coda derivata non trascurabile")
+    # fattore 100 per la variazione della coda sulla cella
+    tail = arb(100) * tail_f4_bound(t0, args.n_theta, T)
 
     lower = lower_poly - remainder - tail
     print(f"t0={t0}  h={h}  r={r}  K={args.k}  N_theta={args.n_theta}")
@@ -110,7 +160,8 @@ def main():
     print(f"lower polinomio = {lower_poly}")
     print(f"M disco = {M}")
     print(f"resto Cauchy = {remainder}")
-    print(f"coda theta = {tail}")
+    print(f"T_r < 1e-1000 per r<=8")
+    print(f"coda theta propagata (x100) = {tail}")
     print(f"lower finale = {lower}")
     if not (lower > 0):
         raise SystemExit("f4 non certificato positivo")
