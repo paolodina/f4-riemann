@@ -303,7 +303,14 @@ c_{r,j}=(-1)^{r-j}
 4^{-(r-j)}x^{-(2r-j)},
 \]
 verificata simbolicamente per \(r\le8\) da
-`scripts/verify_operator_coefficients.py`. Dunque
+`scripts/verify_operator_coefficients.py`. La forma chiusa si dimostra
+anche per induzione: posto \(c_{r,j}=A_{r,j}x^{-(2r-j)}\), la ricorrenza
+dà
+\[
+A_{r+1,j}=-\frac{2r-j}{2}A_{r,j}+A_{r,j-1},
+\]
+e la formula fattoriale la soddisfa per l'identità di Pascal, con
+\(A_{r,r}=1\), \(A_{r,0}=0\). Dunque
 \[
 s_1^{(r)}=\sum_j c_{r,j}(x)(T_1^jP_0)(y)e^{5x-y},
 \qquad
