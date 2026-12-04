@@ -14,10 +14,10 @@ REVIEW_04 aveva individuato tre gap matematici nella dominanza
 \([1,\infty)\). I fix di verifica sono nel commit `4b9aafc`; i fix
 matematici di REVIEW_04 nei commit `881823b`, `fc61fc2`, `fce5b6e`.
 REVIEW_05 ha corretto il fattore \((y/Y_1)^k\) e la coda: i fix sono
-nei commit `753a5dc`, `1a90095` e `a30282e`; i certificati sono stati
-rigenerati nel commit `64a7d5d`. La catena \([0,\infty)\) resta
-coperta; l'audit indipendente complessivo non è ancora stato fatto e
-`v0.1.1` non è taggato.
+nei commit `753a5dc`, `1a90095`, `a30282e` e `064011b`; i certificati
+sono stati rigenerati nei commit `64a7d5d` e `3c0e48b`. La catena
+\([0,\infty)\) resta coperta; l'audit indipendente complessivo non è
+ancora stato fatto e `v0.1.1` non è taggato.
 
 ## 1. \(C_r\) e regola del prodotto
 
@@ -149,7 +149,7 @@ da cui la serie geometrica è \(<2\). Non serve il solo ratio test
 | `f4_compact_001_02.json` | `bc8280f6…` | `40c5dcd` | `971680b` |
 | `f4_vector_02_1.json` | `88df53c6…` | `881823b` | `a0c32ff` |
 | `dominance_constants.json` | `bd8cbcec…` | `a30282e` | `64a7d5d` |
-| `dominance_cover.json` | `d1d92ee6…` | `a30282e` | `64a7d5d` |
+| `dominance_cover.json` | `8ec8e74d…` | `064011b` | `3c0e48b` |
 
 Il manifest (`MANIFEST.json`) e il checker `check_dominance.py`
 devono essere aggiornati dal revisore (M1–M3, artifact commit,
