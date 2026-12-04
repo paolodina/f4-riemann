@@ -155,6 +155,7 @@ matematica delle derivazioni resta da auditare.
 | `docs/TRUSTED_CORE.md` | TCB, tassonomia dei checker, cosa l'audit deve rifare |
 | `docs/AUDIT_PROMPT_TEMPLATE.md` | template riutilizzabile del prompt operativo di audit |
 | `docs/AUDIT_PROMPT_2026-12-04.md` | istanza concreta del prompt per il target `audit-target-2026-12-04` |
+| `docs/paper/` | outline e preparazione del paper (pre-audit, non definitivo) |
 | `docs/ASYMPTOTIC.md` | derivazione asintotica storica per `t≥0.2`; stato attuale nei certificati |
 | `docs/checkpoints/` | aggiornamenti numerati passati all'LLM esterno, con indice |
 | `docs/COMPUTATIONAL_METHOD.md` | metodo di certificazione, parametri, maggioranti |
