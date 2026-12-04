@@ -120,6 +120,46 @@ def A_r_bounds():
     return max(out)
 
 
+def tail_polynomial_degree():
+    """D: ogni termine di n_tail_bound e' <= n^D e^{-lambda Y}.
+
+    I coefficienti di L0_COEFF[j][m] sono polinomi in lam=n^2-1 di
+    grado <= 8; R_deriv_bound ha grado <= 4 in n. Quindi il grado
+    complessivo in n e' al piu' 2*8+4 = 20 (24 con margine).
+    """
+    max_deg = 0
+    for j in range(1, E.R_MAX + 1):
+        for m in range(0, j + 1):
+            p = sp.Poly(sp.expand(E.L0_COEFF[j][m]), E.y)
+            for c in p.all_coeffs():
+                c = sp.expand(c)
+                d = sp.Poly(c, E.LAM).degree() if c.has(E.LAM) else 0
+                max_deg = max(max_deg, d)
+    return 2 * max_deg + 4
+
+
+def verify_global_tail_ratio():
+    """Prova sum_{n>=21} T_n <= 2 T_21 per ogni r<=8.
+
+    Ogni termine e' un polinomio in n di grado <= D per
+    e^{-(n^2-1)Y}. Per n>=22 vale
+      (n^2-1)-440 = 43(n-21) + (n-21)(n-22) >= 43(n-21),
+    e (n/21)^D <= exp(D(n-21)/21). Quindi
+      T_n/T_21 <= exp((D/21 - 43Y)(n-21)),
+    e con 43Y-D/21 >= 1 la serie geometrica e' < 2.
+    """
+    D = tail_polynomial_degree()
+    if D > 24:
+        raise ArithmeticError(f"grado polinomiale troppo alto: {D}")
+    n = sp.symbols("n", positive=True)
+    lhs = sp.expand((n**2 - 1 - 440) - 43 * (n - 21))
+    if sp.factor(lhs) != (n - 21) * (n - 22):
+        raise ArithmeticError("disuguaglianza degli esponenti fallita")
+    if not (43 * E.Y - arb(D) / 21 > 1):
+        raise ArithmeticError("rapporto geometrico non piccolo")
+    return 2
+
+
 def C_values():
     """C_r per r=0..8, con l'operatore completo per r>=1.
 
@@ -128,7 +168,7 @@ def C_values():
     """
     E.X = arb(1)
     E.Y = Y1
-    E.verify_global_tail_ratio()
+    verify_global_tail_ratio()
     values = []
     C0 = arb(0)
     lam0 = arb(1) - arb(3) / (2 * Y1)
@@ -144,9 +184,9 @@ def C_values():
             total += E.term_bound(n, r)
         for n in range(8, 21):
             total += E.n_tail_bound(n, r)
-        # La coda n>=21 e' <= 2*T_21: vedi
-        # E.verify_global_tail_ratio (grado polinomiale + rapporto
-        # geometrico), non solo il ratio test n=21..30.
+        # La coda n>=21 e' <= 2*T_21: vedi verify_global_tail_ratio
+        # (grado polinomiale + rapporto geometrico), non solo il
+        # ratio test n=21..30.
         total += E.n_tail_bound(21, r) * 2
         values.append((total * (3 * Y1).exp()).upper())
     return values

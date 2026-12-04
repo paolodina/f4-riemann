@@ -221,46 +221,6 @@ def verify_tail_ratio():
                 )
 
 
-def polynomial_degree_bound():
-    """D: ogni termine di n_tail_bound e' <= n^D e^{-lambda Y}.
-
-    I coefficienti di L0_COEFF[j][m] sono polinomi in lam=n^2-1 di
-    grado <= 8; R_deriv_bound ha grado <= 4 in n. Quindi il grado
-    complessivo in n e' al piu' 2*8+4 = 20 (si usa 24 per margine).
-    """
-    max_deg = 0
-    for j in range(1, R_MAX + 1):
-        for m in range(0, j + 1):
-            p = sp.Poly(sp.expand(L0_COEFF[j][m]), y)
-            for c in p.all_coeffs():
-                c = sp.expand(c)
-                d = sp.Poly(c, LAM).degree() if c.has(LAM) else 0
-                max_deg = max(max_deg, d)
-    return 2 * max_deg + 4
-
-
-def verify_global_tail_ratio():
-    """Prova sum_{n>=21} T_n <= 2 T_21 per ogni r<=8.
-
-    Ogni termine e' un polinomio in n di grado <= D per
-    e^{-(n^2-1)Y}. Per n>=22 vale
-      (n^2-1)-440 = 43(n-21) + (n-21)(n-22) >= 43(n-21),
-    e (n/21)^D <= exp(D(n-21)/21). Quindi
-      T_n/T_21 <= exp((D/21 - 43Y)(n-21)),
-    e con 43Y-D/21 >= 1 la serie geometrica e' < 2.
-    """
-    D = polynomial_degree_bound()
-    if D > 24:
-        raise ArithmeticError(f"grado polinomiale troppo alto: {D}")
-    n = sp.symbols("n", positive=True)
-    lhs = sp.expand((n**2 - 1 - 440) - 43 * (n - 21))
-    if sp.factor(lhs) != (n - 21) * (n - 22):
-        raise ArithmeticError("disuguaglianza degli esponenti fallita")
-    if not (43 * Y - arb(D) / 21 > 1):
-        raise ArithmeticError("rapporto geometrico non piccolo")
-    return 2
-
-
 def e0_bound(t_min, verbose=False):
     """Bound uniforme di E_0 su [t_min,1]."""
     global X, Y
@@ -270,7 +230,6 @@ def e0_bound(t_min, verbose=False):
     verify_expansion()
     verify_monotonicity()
     verify_tail_ratio()
-    verify_global_tail_ratio()
 
     if verbose:
         print(f"X = {X}")
