@@ -10,10 +10,10 @@
   "r": "0.001",
   "K": 20,
   "N_theta": 40,
-  "tail": "T_r<1e-1000, gradient box s_r +/- T_r, safety 100"
+  "tail": "T_r<1e-1000, uniform gradient on S_r(I)+/-T_r, no factor"
  },
  "source": "results/logs/2026-12-04_certify_f4_compact_001_02.log",
- "commit": "2c941f3",
+ "commit": "3bbbc87",
  "cells": [
   {
    "a": "0.0100",
@@ -1346,5 +1346,5 @@
    "rad": "1.86e-266"
   }
  ],
- "sha256": "742d0bb124b4dd80712df2f40d629a36c02fcd66665845cdb8cf2d3a2165bdd6"
+ "sha256": "c1625f5fcb07d818983d38e7909b2eb38927cd6b5572962e39c72ef2e4c117ec"
 }
