@@ -77,8 +77,9 @@ results/    CSV prodotti dagli scan
   `OPEN_ISSUES.md`, `PROOF_STRUCTURE.md`.
 - `scripts/`: `certify_f4_full_interval.py`, `certify_f4_near_zero.py`,
   `certify_m0_complex_bound.py`, `audit_direct_eval.py`,
-  `verify_p4_shift.py`, `asymptotic_p4.py`, `check_tail_ratios.py`,
-  `verify_tail_ratios.py`, `perturbation_bound.py`.
+  `export_p4_shift.py`, `verify_p4_shift.py`, `asymptotic_p4.py`,
+  `check_tail_ratios.py`, `verify_tail_ratios.py`,
+  `perturbation_bound.py`.
 - `scripts/archive/`: prototipi storici (`scan_f4_positive.py`, `fa.py`,
   `f4_foo.py`, `f4_0.py`, `check_asymptotic_constants.py`), con README di
   provenienza; non fanno parte della catena attuale.
@@ -89,9 +90,10 @@ results/    CSV prodotti dagli scan
 ## Esecuzione
 
 Il progetto è **virtuale**: `uv sync` installa le dipendenze
-(`python-flint`; `sympy` è nel gruppo `dev`, richiesto dagli script P4/AD), non
-un pacchetto locale. L'ambiente `.venv` è già pronto (Python 3.14,
-`python-flint` 0.9.0, `sympy` 1.14.0).
+(`python-flint`; `sympy` è nel gruppo `dev`, richiesto da
+`export_p4_shift.py`, `asymptotic_p4.py` e `perturbation_bound.py`), non un
+pacchetto locale. `verify_p4_shift.py` usa solo `python-flint`. L'ambiente
+`.venv` è già pronto (Python 3.14, `python-flint` 0.9.0, `sympy` 1.14.0).
 
 ```bash
 uv sync  # opzionale: riallinea .venv a uv.lock

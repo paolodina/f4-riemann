@@ -8,7 +8,8 @@
 >
 > **Aggiornamento 2026-12-04.** `P4>0` per `x≥√0.2` è certificato in Arb:
 > 736 coefficienti shiftati, tutti positivi (minimo lower bound `4.135e19`),
-> `scripts/verify_p4_shift.py`. Restano la coda `s-s_1` e il compatto
+> `scripts/export_p4_shift.py` (generatore) e `scripts/verify_p4_shift.py`
+> (verificatore). Restano la coda `s-s_1` e il compatto
 > `[0.01,0.2]`.
 
 ## 0. Aggiornamento 2026-12-03: via diretta con `P4`
@@ -57,7 +58,8 @@ N(X+u,\,Y+z),\qquad X=\sqrt{1/5},\quad Y=\pi e^{4X},
 \]
 
 ha 736 coefficienti in `u,z`; tutti i lower bound Arb sono strettamente
-positivi, con minimo `4.135e19` (`scripts/verify_p4_shift.py`). Quindi
+positivi, con minimo `4.135e19` (`scripts/export_p4_shift.py`, verificato da
+`scripts/verify_p4_shift.py`). Quindi
 `N(x,y)>0` per ogni `x≥X`, `y≥Y`. Poiché `y(x)=πe^{4x}≥Y` per `x≥X`, segue
 
 \[
@@ -71,7 +73,7 @@ Il certificato è riproducibile: i 736 coefficienti shiftati esatti sono in
 `p4-shift-coefficients` v1.0 e SHA-256
 `be8f64d4a5b5a2e9bd354257fd7e20b2e2561f5d032cc6726f58ebc2181f95d2`.
 Il verificatore controlla schema e hash **prima** di Arb; la verifica da file
-dà gli stessi 736 coefficienti, 0 non positivi, minimo `4.135e19` in 0,6 s
+dà gli stessi 736 coefficienti, 0 non positivi, minimo `4.135e19` in 0,41 s
 (`results/logs/2026-12-04_verify_p4_shift_from_file.log`).
 
 Quindi:
@@ -220,7 +222,7 @@ a \(t=0.36\) si scende a \(1.1\cdot10^{-35}\), a \(t=1\) a
 \(1.4\cdot10^{-211}\). Il certificato \(P_4\) dà positività; il margine
 rispetto alla perturbazione va ancora quantificato esplicitamente.
 
-**Bound perturbativo (AD, 2026-12-04).** `scripts/perturbation_bound.py`
+**Stima perturbativa (AD, 2026-12-04).** `scripts/perturbation_bound.py`
 calcola gradiente e Hessiana di \(f_4\) rispetto a \(s^{(0)},\dots,s^{(8)}\)
 su una **box intervallare** \(s_1^{(j)}(1\pm\varepsilon)\), che copre tutto il
 segmento \(s_1+\theta\rho\), \(\theta\in[0,1]\), non solo gli estremi.

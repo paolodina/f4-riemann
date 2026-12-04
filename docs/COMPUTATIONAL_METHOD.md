@@ -504,31 +504,29 @@ La sua utilità consiste nel fornire un controllo del resto e delle derivate.
 
 Per certificare la positività su un intervallo reale non è sufficiente valutare la serie soltanto attorno a zero.
 
-Si utilizzano quindi sviluppi di Taylor traslati:
+Il codice calcola una volta il polinomio di Taylor \(P_K\) di \(f_4\) in 0.
+Per ogni intervallo \([A,B]\) lo riscrive nel centro \(c=(A+B)/2\) mediante
+traslazione algebrica:
 
 \[
-f_4(c+h)=
-\sum_{k=0}^{K}
-b_kh^k+R_K(h),
+P_K(c+h)=\sum_{k=0}^{K}d_kh^k,
 \]
 
-dove:
+e maggiora la variazione \(\sum_{k=1}^{K}|d_k|r^k\) su \(|h|\le r=(B-A)/2\).
+Il resto è quello globale
 
 \[
-b_k=\frac{f_4^{(k)}(c)}{k!}.
+|f_4(t)-P_K(t)|\le
+M_4\left(\frac{T}{R_{\mathrm{IN}}}\right)^{K+1}
+\frac{1}{1-T/R_{\mathrm{IN}}},
 \]
 
-I coefficienti vengono calcolati mediante operazioni Arb.
+valido su \([0,T]\) e quindi su ogni foglia. I coefficienti \(d_k\) **non**
+sono \(f_4^{(k)}(c)/k!\): sono i coefficienti del polinomio globale \(P_K\)
+riscritto nel centro.
 
-Il resto viene controllato mediante maggioranti di Cauchy.
-
-La positività viene certificata se il limite inferiore dell'espressione:
-
-\[
-\sum_{k=0}^{K}b_kh^k+R_K(h)
-\]
-
-rimane strettamente positivo sull'intero intervallo considerato.
+La positività è certificata se il limite inferiore di
+\(P_K(c+h)+R_K(h)\) resta strettamente positivo su tutto l'intervallo.
 
 La suddivisione adattiva permette di ridurre il raggio locale quando il limite inferiore non è sufficientemente netto.
 
@@ -636,6 +634,7 @@ certify_f4_full_interval.py
 certify_f4_near_zero.py
 certify_m0_complex_bound.py
 audit_direct_eval.py
+export_p4_shift.py
 verify_p4_shift.py
 asymptotic_p4.py
 check_tail_ratios.py

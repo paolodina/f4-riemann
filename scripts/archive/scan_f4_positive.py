@@ -251,6 +251,9 @@ def certify_interval(A, B):
     if not (radius < R_TAYLOR):
         raise ValueError("Il semintervallo supera il raggio di Cauchy.")
 
+    if not (abs(center) + R_TAYLOR <= arb("0.04")):
+        raise ArithmeticError("Disco di Taylor fuori dal dominio di M4.")
+
     # --------------------------------------------------------
     # Serie di s centrata in center
     # --------------------------------------------------------

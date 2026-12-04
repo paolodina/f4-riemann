@@ -20,5 +20,6 @@ Note:
   corrente: non eseguirlo da `results/` senza backup.
 - `scan_f4_positive.py` usa `M4_BOUND` valido per `|z|≤0.04`; i centri sono
   `≤0.01` e `R_TAYLOR=0.02`, quindi il disco locale è contenuto in
-  `|z|≤0.03<0.04`. Il codice non lo verifica; va aggiunto un assert se riusato.
+  `|z|≤0.03<0.04`. Dal 2026-12-04 il codice lo verifica con un assert in
+  `certify_interval` (2026-12-04).
 - Per nuovi certificati usare gli script in `scripts/`, non questi.

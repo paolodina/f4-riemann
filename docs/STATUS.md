@@ -80,9 +80,10 @@ obiettivo.
 | `scripts/certify_m0_complex_bound.py` | `M0` su `|t|≤0.08` e propagazione `0.08→0.04` con `d=0.01` | `dps=120`, 50 termini | **[V]** eseguito 2026-12-03; `M4=4.45215307477032e117` |
 | `scripts/audit_direct_eval.py` | valutazione diretta di `f1..f4` e `W1..W5` in un punto `t` dalla serie theta | `dps=300`, `N_THETA=30`, `MAX_DERIV=8` | **[V]** nuovo 2026-12-03; controllo numerico, non certificato |
 | `scripts/archive/check_asymptotic_constants.py` | costanti di base del lemma asintotico a `T=0.2` (alternativa storica) | `dps=120` | **[V]** nuovo 2026-12-03; archiviato |
-| `scripts/verify_p4_shift.py` | certificato `P4>0` per `x≥√0.2` con shift positivo | `dps=220` | **[V]** 2026-12-04; 736 coefficienti, minimo `4.135e19` |
+| `scripts/export_p4_shift.py` | genera i coefficienti shiftati di `P4` (SymPy) | — | **[V]** 2026-12-04; stesso hash `be8f64d4…` |
+| `scripts/verify_p4_shift.py` | verifica il certificato dai coefficienti JSON (solo Arb) | `dps=220` | **[V]** 2026-12-04; 736 coefficienti, minimo `4.135e19` |
 | `scripts/asymptotic_p4.py` | calcolo simbolico di `f4(s1)` e tabella diagnostica | SymPy | **[V]** riproduce il log 2026-12-03 |
-| `scripts/check_tail_ratios.py` | rapporti `|ρ^(r)|/|s1^(r)|` dalla serie theta | `dps=300`, `N_THETA=40` | **[V]** 2026-12-04; max `3.489e-18` a `t=0.2` |
+| `scripts/check_tail_ratios.py` | rapporti `|ρ^(r)|/|s1^(r)|` dalla serie theta | `dps=300`, `N_THETA=40` | **[V]** 2026-12-04; max `2.556e-18` a `t=0.2` |
 | `scripts/verify_tail_ratios.py` | bound intervallare dei rapporti su `[0.2,1]` | target `1e-15` | **[V]** 553 intervalli, max `3.489e-18` |
 | `scripts/perturbation_bound.py` | AD gradiente/Hessiana di `f4` su box; stima perturbativa | `EPS=1e-15` | **[V]** primo ordine `≤9.51e-6` |
 | `scripts/archive/scan_f4_positive.py` | scan `[0.0005,0.01]`, passo `1e-6`, 9500 intervalli; scrive CSV | `dps=150`, `N_TAYLOR=50`, `M_TERMS=12`, `R_TAYLOR=0.02`, `M4_BOUND=4.453e117` | **[A]** archiviato; dipende da `M4_BOUND`; bug `rlo` |
@@ -108,7 +109,7 @@ I 736 coefficienti shiftati esatti sono in
 `results/certificates/p4_shift_coefficients.json` (schema
 `p4-shift-coefficients` v1.0, SHA-256
 `be8f64d4a5b5a2e9bd354257fd7e20b2e2561f5d032cc6726f58ebc2181f95d2`);
-la verifica da file (0,6 s) è in
+la verifica da file (0,41 s) è in
 `results/logs/2026-12-04_verify_p4_shift_from_file.log`.
 
 ### 2.4 Mancanti
@@ -246,8 +247,9 @@ sufficiente; le diagnostiche dettagliate restano da formalizzare.
 `uv.lock` rigenerato (`source = { virtual = "." }`) e `.venv` riallineata con
 `uv sync`, che ha rimosso il pacchetto `fa` residuo. Gli script si eseguono con
 `.venv/bin/python`; gli script principali dipendono da `python-flint`, mentre
-`verify_p4_shift.py`, `asymptotic_p4.py` e `perturbation_bound.py` richiedono
-anche SymPy (dipendenza di sviluppo).
+`export_p4_shift.py`, `asymptotic_p4.py` e `perturbation_bound.py` richiedono
+anche SymPy (dipendenza di sviluppo); `verify_p4_shift.py` usa solo
+`python-flint`.
 
 Nota: nella shell corrente `VIRTUAL_ENV` può puntare a `/tmp/fa/.venv`; uv lo
 ignora. Per eseguire gli script usare il percorso esplicito `.venv/bin/python`.
@@ -357,7 +359,8 @@ include una maggiorazione rigorosa della coda theta.
 ### 4.14 Certificato `P4` (2026-12-04) [V: computer-assisted]
 
 Il numeratore `N` di `P4`, shiftato in `x=X+u`, `y=Y+z` con `X=√0.2`,
-`Y=πe^{4X}`, ha 736 coefficienti in `u,z`. `scripts/verify_p4_shift.py`
+`Y=πe^{4X}`, ha 736 coefficienti in `u,z`. `scripts/export_p4_shift.py`
+genera il file; `scripts/verify_p4_shift.py`
 (`dps=220`) verifica che tutti i lower bound Arb siano strettamente positivi;
 il minimo è `4.135e19`. Quindi `N>0` per `x≥X`, `y≥Y`; poiché
 `y(x)=πe^{4x}≥Y`, si ha `P4(x,y(x))>0` per ogni `x≥X`. Segue
@@ -367,7 +370,7 @@ Riproducibilità: i 736 coefficienti shiftati sono esportati in
 `results/certificates/p4_shift_coefficients.json` (6,5 MB, schema
 `p4-shift-coefficients` v1.0, SHA-256 `be8f64d4…`).
 `scripts/verify_p4_shift.py --coefficients` controlla schema e hash prima di
-Arb e riproduce il certificato in 0,6 s (log
+Arb e riproduce il certificato in 0,41 s (log
 `results/logs/2026-12-04_verify_p4_shift_from_file.log`).
 
 Resta la coda `s−s_1`: le derivate di `ε` fino all'ordine 8 vanno maggiorate
@@ -489,3 +492,7 @@ per concludere `f4(s)>0`.
   `|Im x|<π/8` e raggio `π²/64`; guardia `4ρ<π/2` in `cauchy_bound_s`;
   esponenti della tabella e magnitudine del CSV fallito; dipendenze SymPy,
   inventari, fonti RH; overlap nella copertura del bound della coda.
+- **2026-12-04** — chiusura della review 00: separato il generatore SymPy
+  `export_p4_shift.py` dal verificatore Arb `verify_p4_shift.py`; overlap
+  portato a `1e-12`; assert sul disco di Taylor nello scan archiviato;
+  etichette AD da "bound" a "stima"; tempi e inventari allineati.

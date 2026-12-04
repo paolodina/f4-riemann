@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bound perturbativo di f4 sotto s = s1 + rho, con |rho^(j)| <= eps |s1^(j)|.
+"""Stima perturbativa di f4 sotto s = s1 + rho, con |rho^(j)| <= eps |s1^(j)|.
 
 Calcola f4(s1), il gradiente e la Hessiana di f4 rispetto alle derivate
 iniziali s^(0),...,s^(8), tramite differenziazione automatica delle iterazioni
@@ -137,5 +137,5 @@ if __name__ == "__main__":
         f4, first, second = result
         print(f"t={t}")
         print(f"  f4(s1) = {f4}")
-        print(f"  bound primo ordine relativo:  {first}")
-        print(f"  bound secondo ordine relativo: {second}")
+        print(f"  stima primo ordine relativo:  {first}")
+        print(f"  stima secondo ordine relativo: {second}")
