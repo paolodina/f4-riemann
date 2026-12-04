@@ -188,12 +188,17 @@ def main():
         product = arb(16) * eps * (1 + eps) ** 15 * A / base
         if not (product < 1):
             raise SystemExit(f"prodotto >= 1 in [{a},{b}]: {product}")
+        # arrotonda verso l'alto: il decimale memorizzato deve superare
+        # l'upper endpoint, non solo approssimarlo al più vicino.
+        product_upper = (product.upper() * (1 + arb("1e-25"))).str(
+            30, radius=False
+        )
         intervals.append(
             {
                 "a": a.str(60, radius=False),
                 "b": b.str(60, radius=False),
                 "product": product.mid().str(30, radius=False),
-                "product_upper": product.upper().str(30, radius=False),
+                "product_upper": product_upper,
             }
         )
         if worst is None or product > worst[0]:
@@ -218,6 +223,9 @@ def main():
     )
     if not (tail < 1):
         raise SystemExit(f"coda y>=1000 non dominata: {tail}")
+    tail_upper = (tail.upper() * (1 + arb("1e-25"))).str(
+        30, radius=False
+    )
     log(f"coda y>=1000 <= {tail}")
 
     payload = {
@@ -229,6 +237,7 @@ def main():
         "source": args.log,
         "constants": args.constants,
         "constants_sha256": const["sha256"],
+        "shift": const.get("shift"),
         "shift_sha256": const.get("shift_sha256"),
         "parameters": {
             "dps": 200,
@@ -239,8 +248,10 @@ def main():
         "Y1": Y1.str(60, radius=False),
         "intervals": intervals,
         "tail": tail.mid().str(30, radius=False),
-        "tail_upper": tail.upper().str(30, radius=False),
-        "max_product": worst[0].upper().str(30, radius=False),
+        "tail_upper": tail_upper,
+        "max_product": (
+            worst[0].upper() * (1 + arb("1e-25"))
+        ).str(30, radius=False),
     }
     payload["sha256"] = canonical_hash(payload)
     with open(args.out, "w", encoding="utf-8") as fh:

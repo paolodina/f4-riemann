@@ -142,6 +142,8 @@ def validate_dominance(payload, const, shift_hash, Cmax, N400):
         raise SystemExit("versione dominanza inattesa")
     if payload.get("constants_sha256") != const["sha256"]:
         raise SystemExit("constants_sha256 non corrisponde")
+    if payload.get("shift") != const.get("shift"):
+        raise SystemExit("path dello shift non corrisponde")
     if payload.get("shift_sha256") != shift_hash:
         raise SystemExit("shift_sha256 non corrisponde")
 
