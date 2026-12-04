@@ -14,9 +14,10 @@ REVIEW_04 aveva individuato tre gap matematici nella dominanza
 \([1,\infty)\). I fix di verifica sono nel commit `4b9aafc`; i fix
 matematici di REVIEW_04 nei commit `881823b`, `fc61fc2`, `fce5b6e`.
 REVIEW_05 ha corretto il fattore \((y/Y_1)^k\) e la coda: i fix sono
-nel commit `753a5dc`, i certificati rigenerati nel commit `6bbba71`.
-La catena \([0,\infty)\) resta coperta; l'audit indipendente
-complessivo non è ancora stato fatto e `v0.1.1` non è taggato.
+nei commit `753a5dc` e `1a90095`; i certificati sono stati rigenerati
+nel commit `fc9c66f`. La catena \([0,\infty)\) resta coperta; l'audit
+indipendente complessivo non è ancora stato fatto e `v0.1.1` non è
+taggato.
 
 ## 1. \(C_r\) e regola del prodotto
 
@@ -139,8 +140,8 @@ e la serie geometrica è \(<2\). Non serve il solo ratio test
 | `f_shift_all_030.json` | `10419755…` | `40c5dcd` | `971680b` |
 | `f4_compact_001_02.json` | `bc8280f6…` | `40c5dcd` | `971680b` |
 | `f4_vector_02_1.json` | `88df53c6…` | `881823b` | `a0c32ff` |
-| `dominance_constants.json` | `7dc9d416…` | `753a5dc` | `6bbba71` |
-| `dominance_cover.json` | `00e11ebd…` | `753a5dc` | `6bbba71` |
+| `dominance_constants.json` | `a8d21f54…` | `1a90095` | `fc9c66f` |
+| `dominance_cover.json` | `881fe529…` | `1a90095` | `fc9c66f` |
 
 Il manifest (`MANIFEST.json`) e il checker `check_dominance.py`
 devono essere aggiornati dal revisore (M1–M3, artifact commit,
@@ -162,7 +163,10 @@ Risultati numerici:
 - `check_dominance.py` **non** è stato aggiornato: il checker
   attuale confronta ancora i vecchi campi e va portato a M1–M3 dal
   revisore.
-- `check_f4_vector.py --full`, `verify_shift_all.py` e il compatto
+- `check_f4_vector.py` (default) conferma che il certificato vettoriale
+  è ancora valido: `certify_tail_e0.py` è stato ripristinato ai byte
+  certificati, quindi `code_sha256` coincide. Il `--full` era già
+  passato sulle stesse 800 celle. `verify_shift_all.py` e il compatto
   restano validi; non sono stati toccati.
 
 ## 8. Cosa resta
