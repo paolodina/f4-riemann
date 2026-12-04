@@ -6,9 +6,9 @@
 audit; the old tag `audit-target-2026-12-04` remains frozen and
 historical. See `docs/AUDIT_DELTA_V2.md` for the changes. The delta
 audit was completed on 2026-12-04 with verdict 2 (report:
-`docs/audit/2026-12-04_delta_audit_report.md`). The tag is **not** a
-release: `v0.1.1` will be created only after the release decision, and
-`v0.1.0` is historical.
+`docs/audit/2026-12-04_delta_audit_report.md`). The release tag
+`v0.1.1` points to `499323a`, which contains the audited certificates
+and code plus the audit reports; `v0.1.0` is historical.
 
 ## Claim
 
@@ -91,4 +91,4 @@ bounds, especially:
    part).
 2. Audit of \(M_4\) and the adaptive leaves.
 3. Full audit against this target.
-4. Only then: release tag `v0.1.1`.
+4. Release tag `v0.1.1` created on `499323a`; `v0.1.0` historical.

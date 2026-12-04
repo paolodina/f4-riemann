@@ -28,7 +28,8 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 > (`git log -1 -- README.md`), congelato dal tag annotato
 > `audit-target-2026-12-04-v2` e descritto in `docs/AUDIT_TARGET.md`.
 > Il tag `v0.1.0` è storico e non contiene i certificati attuali;
-> `v0.1.1` sarà creato solo dopo l'audit. **Non** è noto un teorema
+> `v0.1.1` è il tag della release corrente (certificati v2, audit
+> chiusi; vedi `docs/RELEASE_NOTES_v0.1.1.md`). **Non** è noto un teorema
 > che deduca RH da \(f_4>0\): il progetto non va presentato come
 > dimostrazione dell'ipotesi di Riemann.
 >
