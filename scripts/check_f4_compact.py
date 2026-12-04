@@ -47,7 +47,8 @@ def main():
             raise SystemExit(f"cella non valida: {cell}")
         if i and Fraction(cells[i - 1]["b"]) != a:
             raise SystemExit(f"lacuna tra {cells[i-1]} e {cell}")
-        # lower = midpoint - raggio; i valori sono lontanissimi da zero
+        # lower e' un endpoint inferiore decimale; rad e' il margine di
+        # conversione. Il bound garantito e' lower - rad.
         if not (float(cell["lower"]) - float(cell["rad"]) > 0):
             raise SystemExit(f"lower non positivo: {cell}")
         if minlower is None or float(cell["lower"]) < minlower:

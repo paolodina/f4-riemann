@@ -6,11 +6,15 @@ Su una cella [t0-h,t0+h]:
 - Horner intervallare del polinomio su delta in [-h,h];
 - resto di Cauchy su un disco complesso di raggio r>h:
       |R| <= M (h/r)^(K+1) / (1-h/r),
-  con M=sup|f4| sul disco, valutato con acb.
+  con M maggiorante di |f4| sul disco. M si ottiene valutando la serie
+  a coefficienti acb sul *rettangolo* [t0-r,t0+r] x [-r,r], che contiene
+  il disco: acb(arb(t0,r), arb(0,r)) e' un rettangolo, non un punto.
+  Il rettangolo e' grossolano (a t=0.2 vale ~6.5e-4 contro un vero sup
+  ~7e-45), ma con K=160 il fattore (h/r)^(K+1) lo rende innocuo.
 
 La coda theta n>N è maggiorata per le derivate 0..8 (T_r) e propagata a
-f4 con il gradiente intervallare sulla box s_r +/- T_r. Un fattore di
-sicurezza 100 copre la variazione sulla cella.
+f4 con il gradiente intervallare della *quarta* iterata di Laguerre
+sulla box s_r +/- T_r.
 È un certificato numerico Arb/acb, non una formalizzazione.
 """
 
@@ -26,7 +30,7 @@ from check_tail_ratios import A as COMPOSITE_A, Q as THETA_Q
 from perturbation_bound import laguerre_ad
 
 ctx.dps = 220
-ctx.cap = 120
+ctx.cap = 400
 
 PI = arb.pi()
 
@@ -55,8 +59,12 @@ def f4_series(t0, k, n_theta):
 
 
 def complex_bound(t0, r, n_theta):
-    """sup |f4| sul disco |t-t0|<=r, con la serie complessa di ordine 8."""
-    t = Series([acb(t0, r), acb(1)])
+    """Maggiorante di |f4| sul disco |t-t0|<=r.
+
+    Il rettangolo [t0-r,t0+r] + i[-r,r] contiene il disco; la valutazione
+    intervallare della serie su quel rettangolo ne maggiora il sup.
+    """
+    t = Series([acb(arb(t0, r), arb(0, r)), acb(1)])
     x = t.sqrt()
     s = Series([acb(0)])
     pic = acb.pi()
@@ -95,15 +103,17 @@ def tail_derivative_bounds(n_theta, t_min="0.01", t_max="0.2"):
             xpow = xmax**e if e >= 0 else xmin**e
             a = COMPOSITE_A[r][l]
             total += (
-                (arb(a.numerator) / arb(a.denominator)) * phi[l] * xpow
+                (arb(abs(a.numerator)) / arb(a.denominator))
+                * phi[l]
+                * xpow
             )
         out.append(total)
     return out
 
 
 def complex_s_bound(t0, r, n_theta):
-    """sup |s| sul disco |t-t0|<=r, con la serie complessa."""
-    t = Series([acb(t0, r), acb(1)])
+    """Maggiorante di |s| sul disco |t-t0|<=r, via il rettangolo."""
+    t = Series([acb(arb(t0, r), arb(0, r)), acb(1)])
     x = t.sqrt()
     s = Series([acb(0)])
     pic = acb.pi()
@@ -158,17 +168,19 @@ def tail_f4_bound(t0, h, r, n_theta, T, k):
     n = 9
     J = [[arb(1) if i == j else arb(0) for j in range(n)] for i in range(n)]
     H = [[[arb(0)] * n for _ in range(n)] for _ in range(n)]
-    _, Jg, _ = laguerre_ad(box, J, H)
+    gd, Jg, Hg = box, J, H
+    for _ in range(4):
+        gd, Jg, Hg = laguerre_ad(gd, Jg, Hg)
     grad = Jg[0]
     return sum(grad[j].abs_upper() * T[j] for j in range(n))
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("t0", nargs="?", default="0.02")
-    parser.add_argument("h", nargs="?", default="0.001")
-    parser.add_argument("--r", default="0.002")
-    parser.add_argument("--k", type=int, default=20)
+    parser.add_argument("t0", nargs="?", default="0.1995")
+    parser.add_argument("h", nargs="?", default="0.0005")
+    parser.add_argument("--r", default="0.001")
+    parser.add_argument("--k", type=int, default=160)
     parser.add_argument("--n-theta", type=int, default=40)
     args = parser.parse_args()
 
