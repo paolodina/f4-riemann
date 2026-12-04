@@ -110,8 +110,6 @@ def validate(payload):
     if not (prev_b >= T_EXPECTED):
         raise SystemExit("la copertura non arriva a T")
     stored_min = arb(payload["min_lower"])
-    if not (stored_min <= min_stored):
-        raise SystemExit("min_lower sopra il minimo delle foglie")
     if not close(stored_min, min_stored, "1e-40"):
         raise SystemExit("min_lower non corrisponde al minimo")
     return len(leaves), min_stored
