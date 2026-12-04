@@ -41,6 +41,9 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 > [Wikipedia](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis),
 > [Lean community blog](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
 
+> **Language note.** Source comments and historical development records are
+> in Italian; the paper, certificates, and audit reports are in English.
+
 ## Stato in breve
 
 | Dominio | Metodo | Esito riportato | Stato |
