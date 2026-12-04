@@ -1,6 +1,152 @@
-\section{Introduction and context}
+\section{Introduction}
 \label{sec:intro}
 
-% TODO (outline): theta kernel, sign regularity, Sra's f1,f2,f3, why order four is open,
-% statement of the result, related work, RH disclaimer.
+\subsection{The theta kernel and sign regularity}
 
+Let \(\Phi\) be the Riemann theta kernel
+\begin{equation}
+\label{eq:Phi}
+\Phi(x)
+=
+\sum_{n=1}^{\infty}
+\pi n^{2}
+\left(2\pi n^{2}e^{4x}-3\right)
+e^{5x-\pi n^{2}e^{4x}},
+\qquad x\in\mathbb{R},
+\end{equation}
+and let
+\begin{equation}
+\label{eq:s}
+s(t)=\Phi(\sqrt t),\qquad t\ge0.
+\end{equation}
+The kernel is even, \(\Phi(-x)=\Phi(x)\), and analytic in the strip
+\(|\Im x|<\pi/8\); as a function of \(t\) it is analytic in
+\(|t|<\pi^{2}/64\), with the nearest singularity at
+\(t=-\pi^{2}/64\). It is the kernel of the cosine transform of the
+Riemann \(\xi\)-function,
+\begin{equation}
+\label{eq:H}
+H(z)=\int_{0}^{\infty}\Phi(t)\cos(zt)\,dt=\frac{\Xi(z/2)}{8},
+\qquad \Xi(z)=\xi\!\left(\tfrac12+iz\right),
+\end{equation}
+a classical identity recorded, in the form used here, in
+\citet{sra2026}; see also \citet{titchmarsh1986,edwards1974} for the
+zeta-function background.
+
+Sign regularity of the kernel \(\Phi(\sqrt{x+y})\) is the property that
+its Wronskians have prescribed signs. \citet{sra2026} proves the sharp
+order-four result
+\begin{equation}
+\label{eq:sra}
+W_{1}>0,\qquad W_{2}<0,\qquad W_{3}<0,\qquad W_{4}>0,
+\end{equation}
+while the fifth Wronskian changes sign,
+\(W_{5}[s](10^{-2})<0\); the kernel is strictly reverse-regular up to
+order four but not at order five. In the language of total positivity
+\citep{karlin1968}, this is a sharp sign-regularity statement at the
+boundary of the known range. A corollary of \eqref{eq:sra} is that the
+first three Laguerre iterates of \(s\) are positive,
+\begin{equation}
+\label{eq:f123}
+f_{1}(t)>0,\qquad f_{2}(t)>0,\qquad f_{3}(t)>0,
+\end{equation}
+where
+\begin{equation}
+\label{eq:L}
+L[g]=(g')^{2}-gg'',
+\qquad
+f_{0}=s,\qquad f_{k+1}=L[f_{k}].
+\end{equation}
+The fourth iterate \(f_{4}\) is not covered by \eqref{eq:sra}, and its
+positivity is the subject of this paper.
+
+\subsection{The fourth iterate}
+
+The operator \(L\) is the Laguerre operator associated with the kernel;
+\(f_{4}\) is a homogeneous polynomial of degree \(16\) in
+\(s,s',\dots,s^{(8)}\). The question addressed here is whether
+\begin{equation}
+\label{eq:main}
+f_{4}(t)>0\qquad\text{for every }t\ge0.
+\end{equation}
+The answer is affirmative, in a computer-assisted sense made precise
+below. The result is a standalone positivity statement for a Laguerre
+iterate of the Riemann theta kernel; it does not assert, and is not
+known to imply, the Riemann Hypothesis. We return to this point in
+\cref{sec:intro-rh}.
+
+\subsection{Results and method}
+
+\begin{theorem}[Main result]
+\label{thm:main}
+For every \(t\ge0\),
+\[
+f_{4}(t)>0.
+\]
+\end{theorem}
+
+The proof is computer-assisted and is organized as four local arguments,
+one for each numerical regime:
+\begin{enumerate}
+\item \textbf{Near zero.} On \([0,0.01]\), a Taylor expansion of
+  \(f_{4}\) at \(0\), a Cauchy bound for the remainder, and an adaptive
+  bisection into eight leaves. The argument uses a majorant
+  \(\mathcal{M}_{4}\) for \(f_{4}\) on the disk \(|t|\le R_{\mathrm{in}}\),
+  obtained from a complex theta bound, Cauchy estimates, and four
+  propagations of \(L\).
+\item \textbf{Compact region.} On \([0.01,0.2]\), a local
+  Taylor--Cauchy certificate on \(190\) cells, with interval automatic
+  differentiation for the gradient and a propagated theta-tail bound.
+\item \textbf{Vector region.} On \([0.2,1]\), shifted numerators
+  \(N_{k}>0\), a Taylor model of \(N_{k}\), a polar bound for
+  \(\operatorname{Re}N_{k}\), the harmonic minimum principle, and a
+  per-derivative propagation of the logarithmic recurrence for
+  \(\delta_{k}=f_{k}(s)/f_{k}(s_{1})-1\).
+\item \textbf{Dominance.} On \([1,\infty)\), the \(n=1\) theta term
+  \(s_{1}\) dominates the tail. The proof uses the exact derivative
+  operator \(D_{t}^{r}=\sum_{j}c_{r,j}T^{j}\), the product rule, a
+  pointwise bound \(C_{r}e^{-3y}(y/Y_{1})^{r}\), and a uniform tail
+  bound of the form \(B_{\max}e^{-3y}(\log y)^{8}\).
+\end{enumerate}
+The four regions meet at \(0.01\), \(0.2\) and \(1\), and their union
+covers \([0,\infty)\) without gaps.
+
+Each local argument follows the same pattern: a lemma with explicit
+constants, an Arb/acb certificate, a checker that verifies the
+certificate and its provenance, and an assembly step that places the
+region in the global cover. The certificates, checkers and audit report
+are archived with the manuscript; \cref{sec:architecture} describes the
+architecture and \cref{app:trusted-core} states precisely what the
+checkers verify and what is assumed. An independent audit of the
+computational artifacts was performed; its conditions are summarized in
+\cref{sec:outlook}.
+
+\subsection{Relation to the Riemann Hypothesis}
+\label{sec:intro-rh}
+
+The kernel \eqref{eq:H} is tied to the Riemann \(\xi\)-function, and the
+Laguerre--Pólya class is a classical framework for the zeros of
+\(\Xi\); see \citet{polya1926,csordas1986,levin1964} and, for modern
+Jensen-polynomial developments, \citet{griffin2019}. These connections
+motivate the study of positivity properties of \(s\) and its Laguerre
+iterates, but they do not provide an implication from \eqref{eq:main}
+to the Riemann Hypothesis. No such implication is claimed here. The
+theorem is a positivity result for \(f_{4}\); any use of it in a
+program towards RH would require a separate theoretical step, which is
+not part of this paper.
+
+\subsection{Organization of the paper}
+
+\Cref{sec:definitions} fixes definitions and notation and states the
+main theorem precisely. \Cref{sec:architecture} presents the proof
+architecture and the common lemma schema. \Cref{sec:tools} collects the
+analytic tools used in all regions: theta bounds, Cauchy estimates, the
+propagation of \(L\), the logarithmic recurrence, and the product rule.
+\Cref{sec:near-zero,sec:compact,sec:vector,sec:dominance} treat the four
+regions. \Cref{sec:assembly} assembles the cover and proves
+\cref{thm:main}; \Cref{sec:outlook} discusses limitations, the audit
+conditions, and open questions. The appendices contain the theta
+recurrence, the full dominance constants, the vector and compact
+details, the \(\mathcal{M}_{4}\) derivation, the certificate and
+manifest schemas, the trusted-core taxonomy, and reproduction
+instructions.
