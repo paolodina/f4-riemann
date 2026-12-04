@@ -43,8 +43,10 @@ are computed from these arrays.
 The disk bound of \cref{lem:theta-disk} controls the whole series on a
 complex \(x\)-disk. For the truncated series in the compact and vector
 regions we use the tail \(n>N\) of \eqref{eq:phi-derivative}. Let
-\(m_{0}=N+1\), \(x_{\min}\le x\le x_{\max}\),
-\(y_{\min}=\pi e^{4x_{\min}}\), \(y_{\max}=\pi e^{4x_{\max}}\), and
+\(m_{0}=N+1\) and assume \(0\le x_{\min}\le x\le x_{\max}\); set
+\(y_{\min}=\pi e^{4x_{\min}}\) and
+\(y_{\max}=\pi e^{4x_{\max}}\). Since \(y=\pi e^{4x}\) is increasing,
+these are the minimum and maximum of \(y\) on the interval. Define
 \begin{equation}
 \label{eq:theta-tail}
 r_{l}=\left(\frac{m_{0}+1}{m_{0}}\right)^{2l+4}
@@ -59,15 +61,19 @@ If \(r_{l}<1\), then
 \frac{m_{0}^{2l+4}e^{-y_{\min}m_{0}^{2}}}{1-r_{l}}.
 \end{equation}
 Indeed, \(|\mathcal Q_{l}(q_{n})|\le\Gamma_{l}(n^{2}y)^{l+1}\), the
-factor \(e^{5x}\) is bounded by \(e^{5x_{\max}}\), and the remaining
-sum is geometric with ratio bounded by \(r_{l}\). The code checks
+polynomial factor is bounded by \(y_{\max}^{l+1}\), the factor
+\(e^{5x}\) is bounded by \(e^{5x_{\max}}\), and the exponential decay
+uses \(y_{\min}\); the remaining sum is geometric with ratio bounded by
+\(r_{l}\). The code checks
 \(r_{l}<1\) and returns the right side of
 \eqref{eq:theta-tail-bound}.
 
-For the near-zero region the same estimate is applied at \(x=0\), where
-\(q_{n}=\pi n^{2}\) and \(y_{\min}=\pi\); the tail is evaluated with
-\(N=N_{\theta}=50\) terms, and the tail of each derivative is stored
-with the Taylor coefficients.
+For the near-zero region the same estimate is applied at \(x=0\), with
+\(x_{\min}=x_{\max}=0\), so \(y_{\min}=y_{\max}=\pi\) and
+\(q_{n}=\pi n^{2}\). The bound is applied separately to each derivative
+\(\Phi^{(2j)}(0)\) used below, not only to \(\Phi(0)\); the tail is
+evaluated with \(N=N_{\theta}=50\) terms, and the tail of each
+derivative is stored with the Taylor coefficients.
 
 \subsection{Derivatives in \texorpdfstring{\(t\)}{t}}
 
@@ -88,7 +94,11 @@ coefficient form of \(d/dt=(1/(2x))\,d/dx\). The code uses
 \eqref{eq:composite} with \(r\le8\) and the tail
 \eqref{eq:theta-tail-bound} to obtain the uniform bounds
 \(T_{r}\ge\sup|\rho_{N}^{(r)}|\) of \cref{sec:compact} and the initial
-\(e_{0}\) of \cref{sec:vector}.
+\(e_{0}\) of \cref{sec:vector}. The formula contains negative powers of
+\(x\) when \(l<2r\), so it is not evaluated at \(x=0\); it is used at
+the cell centres of the compact and vector regions, where \(x>0\). The
+coefficients at \(0\) are obtained from the even series, as described
+next.
 
 \subsection{Taylor coefficients at zero}
 
@@ -96,8 +106,9 @@ At \(x=0\), \(q_{n}=\pi n^{2}\), and \eqref{eq:phi-derivative} gives
 \[
 \Phi^{(k)}(0)=\sum_{n\ge1}\pi n^{2}\mathcal Q_{k}(\pi n^{2})e^{-\pi n^{2}}.
 \]
-The series is even, so only even derivatives are needed. The
-near-zero certificate forms
+The composite formula is not used at \(x=0\). The series is even, so
+only even derivatives are needed, and it is read directly as a power
+series in \(t=x^{2}\). The near-zero certificate forms
 \begin{equation}
 \label{eq:app-aj}
 a_{j}=\frac{\Phi^{(2j)}(0)}{(2j)!},
@@ -135,6 +146,9 @@ Object & Code & Used in \\
 \end{center}
 
 The polynomial recurrence, the \(\Gamma_{k}\) bound and the tail
-estimate are part of the trusted core as mathematical formulas; the
-code is audited through the certificates and the checkers described in
-\cref{app:certificates,app:trusted-core}.
+estimate are part of the trusted core as mathematical formulas. The
+code that implements them is audited through the certificates and the
+checkers described in \cref{app:certificates,app:trusted-core}; this
+verifies the stored data and the executions, not the formulas
+themselves, and it is not an independent verification of every
+numerical execution.

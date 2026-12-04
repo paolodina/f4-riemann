@@ -78,8 +78,12 @@ The finite-region maximum is
 Since \(PR_{\max}<C_{\max}\), the cover uses the single constant
 \(C_{\max}\) in \(\varepsilon=C_{\max}e^{-3y}\).
 
-All derivatives in \eqref{eq:product-rule} are in \(t\). Since
-\(s_{1}^{(m)}=e^{5x-y}\widehat Q_{m}(y)\), the ratio is
+All derivatives in \eqref{eq:product-rule} are in \(t\). Recall that
+\(\widehat Q_{m}\) is defined by \eqref{eq:Qhat}, from the derivative
+operator \eqref{eq:Dtr} in \(t\) and the polynomials \eqref{eq:Pj} in
+\(y\); it is not the theta polynomial \(\mathcal Q_{k}\) of
+\cref{app:theta}.
+Since \(s_{1}^{(m)}=e^{5x-y}\widehat Q_{m}(y)\), the ratio is
 \[
 \frac{s_{1}^{(r-k)}(t)}{s_{1}^{(r)}(t)}
 =
@@ -104,6 +108,10 @@ give
 \frac{U_{r-k}}{L_{r}}\left(\frac{x}{Y_{1}}\right)^{k},
 \]
 as in \eqref{eq:dominance-U-L} and \eqref{eq:dominance-Q-ratio}.
+Since \(y=\pi e^{4x}\), \(x=\frac14\log(y/\pi)\); for \(y\ge1000\),
+\(x\le\log y\), and \(Y_{1}>1\), so \(x/Y_{1}\le x\le\log y\). This is
+the step that produces the \((\log y)^{k}\) factor in
+\eqref{eq:dominance-B}.
 
 \subsection{The constants \texorpdfstring{\(A_{\max}\)}{Amax},
 \texorpdfstring{\(U_{S}\)}{US} and \texorpdfstring{\(K\)}{K}}
@@ -165,6 +173,15 @@ B_{\max}=\max_{r}B_{r}=1.1494396451\ldots\cdot10^{23},
 \]
 which is \eqref{eq:dominance-B}.
 
+Let \(\varepsilon(y)=B_{\max}e^{-3y}(\log y)^{8}\) and
+\(\varepsilon_{\max}=\varepsilon(1000)
+=B_{\max}e^{-3000}(\log1000)^{8}\). The exponent \(8\) is the maximum
+derivative order \(r\le8\) in \eqref{eq:delta-tail}; the exponent
+\(60\) in the final line is \(52+8\), from
+\(x^{52}\le(\log y)^{52}\) in \eqref{eq:dominance-A-f4} and from this
+same \(8\). Since \(e^{-3y}(\log y)^{8}\) is decreasing for
+\(y\ge1000\), \(\varepsilon(y)\le\varepsilon_{\max}\).
+
 The tail of \eqref{eq:dominance-tail} is evaluated at \(y=1000\). The
 function \(y^{144}(\log y)^{60}e^{-3y}\) has logarithmic derivative
 \(144/y+60/(y\log y)-3\), which is decreasing and negative at
@@ -215,7 +232,9 @@ respect to the previous group is due to the change of cell width from
 \(1\) to \(10\): the majorant \(\mathcal A\) is evaluated at the centre
 of the larger interval, while the lower bound for \(f_{4}(s_{1})\) is
 evaluated at its upper endpoint; both choices are safe, and the
-resulting overestimate is harmless.
+resulting overestimate is harmless. In particular every one of the
+\(109\) products is strictly less than \(1\), which is the condition
+required by \eqref{eq:dominance-goal}.
 
 \subsection{Code map and audit notes}
 
@@ -231,7 +250,7 @@ Object & Code \\
   \texttt{certify\_dominance\_constants.py} \\
 Products, tail, partition &
   \texttt{certify\_dominance\_t.py} \\
-Recomputation and tamper tests &
+Re-execution and tamper tests &
   \texttt{check\_dominance.py} \\
 \bottomrule
 \end{tabular}
@@ -246,5 +265,8 @@ tail dominates the recomputation and the numerical difference is
 floating point and is not bit-portable across \texttt{libm}
 implementations; the independent audit recomputed \(PR_{r}\) on a
 linear Arb grid and on the certificate grid, obtaining values below the
-stored ones. None of these findings affects the logical chain; the
-residual conditions are summarized in \cref{sec:provenance}.
+stored ones. The checker \texttt{check\_dominance.py} re-executes the
+generator and is not an independent reimplementation; the independent
+audit's separate \(PR_{r}\) recomputation is a distinct check. None of
+these findings affects the logical chain; the residual conditions are
+summarized in \cref{sec:provenance}.

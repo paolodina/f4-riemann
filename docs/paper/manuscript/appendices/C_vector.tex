@@ -39,7 +39,10 @@ coefficients.}
 The verifier \texttt{verify\_shift\_all.py} recomputes every
 coefficient with Arb, checks that all are positive and that the support
 is complete, and checks the identity \(N_{k}=d_{k}x^{m_{k}}P_{k}\) at
-sample points. Since every shifted coefficient is positive and
+sample points. The sample-point check is a supplementary consistency
+test; the polynomial identity itself comes from the symbolic
+construction of \(N_{k}\), and the certificate stores the exact support
+and coefficients. Since every shifted coefficient is positive and
 \(u,z\ge0\) on \(x\ge X_{0}\), \(y\ge Y_{0}\), the inequality
 \(N_{k}\ge N_{k}(X_{0},Y_{0})>0\) follows. For \(k=0\),
 \(N_{0}=P_{1}(y)=\pi(2y-3)>0\) for \(y\ge Y_{0}\).
@@ -50,8 +53,7 @@ For a cell center \(c\), the code builds the Taylor coefficients of
 \(N_{k}\) at \(c\) up to order \(J=80\). Let
 \(D_{2}=\{t:|t-c|\le\varrho_{2}\}\), with \(\varrho_{2}=0.004\), and
 let \(a_{\max}\) be the absolute sum of the shifted coefficients of
-\(N_{k}\) evaluated at the corner of the bounding rectangle in the
-shifted variables:
+\(N_{k}\), evaluated at bounds for \(|u|\) and \(|z|\) on \(D_{2}\):
 \[
 a_{\max}=\sum_{i,j}|c_{ij}|\,u_{\max}^{i}z_{\max}^{j},
 \qquad
@@ -59,7 +61,12 @@ u_{\max}=x_{\max}+X_{0},\quad
 z_{\max}=y_{\max}+Y_{0},
 \]
 where \(x_{\max}=\sqrt{c+\varrho_{2}}\), \(y_{\max}=\pi e^{4x_{\max}}\)
-(and \(a_{\max}=\pi(2y_{\max}+3)\) for \(k=0\)). The remainder of the
+(and \(a_{\max}=\pi(2y_{\max}+3)\) for \(k=0\)). On \(D_{2}\),
+\(|x|\le x_{\max}\) and \(|y|\le y_{\max}\); hence
+\(|u|=|x-X_{0}|\le|x|+X_{0}\le u_{\max}\) and, similarly,
+\(|z|\le z_{\max}\). The plus signs are therefore correct: these are
+modulus bounds, not the maximum of the real shifted coordinate. The
+remainder of the
 Taylor model on \(D_{2}\) is bounded by
 \begin{equation}
 \label{eq:model-remainder}
@@ -99,18 +106,24 @@ Let \(H_{m}\) be the coefficient of \((1/\mu_{k})(t)\) at \(c\), as in
 with \(q=h/\varrho=1/4\) and
 \(R_{j}=q(J+2)/(J+2-j)\). The tail uses
 \(|H_{m}|\le M_{k}/\varrho^{m}\), the Cauchy estimate for the analytic
-function \(1/\mu_{k}\) in a neighborhood of \(D\). Analyticity holds
-because \(D\) does not contain \(t=0\), where \(x=\sqrt t\) is
-singular, and because \(G_{k}\) and \(G_{k+1}\) are nonzero on \(D\):
-\(N_{k+1}\) has positive real part there, and \(N_{k}\) has no zeros
-in \(D\) (by the same polar argument when \(k\ge1\); for \(k=0\),
-\(P_{1}(y)\) has no zero on \(D\)). Only
+function \(1/\mu_{k}\) in a neighborhood of \(D\). Here \(M_{k}\) is an
+upper bound for \(|1/\mu_{k}|\) on all of \(D\), obtained by the
+maximum modulus principle from the boundary arcs. Since
+\(\mu_{k}=G_{k+1}/G_{k}^{2}\), we have
+\(1/\mu_{k}=G_{k}^{2}/G_{k+1}\), which is analytic and nonzero on
+\(D\): \(D\) does not contain \(t=0\), the powers of \(x\) and the
+exponentials do not vanish there, \(N_{k+1}\) has positive real part
+on the boundary and hence in \(D\) by the minimum principle, and
+\(N_{k}\) has no zeros in \(D\) (the same argument for \(k\ge1\); for
+\(k=0\), \(P_{1}(y)\) has no zero on \(D\)). Only
 \(j\le6\) enter the propagation; for these \(R_{j}\le R_{6}=41/152<1\).
 The resulting uniform bounds are \(\overline H_{j}(h)\).
 
 \subsection{The vector recurrence}
 
-The majorant recurrence for the components is
+Each \(e_{k}(r)\) is a uniform bound on the cell for
+\(|\delta_{k}^{(r)}/r!|\), not a pointwise bound at the centre. The
+majorant recurrence for the components is
 \begin{align}
 e_{k+1}(r)
 &=
@@ -147,8 +160,11 @@ e_{0}(r)
 \left|\left(\frac{1}{s_{1}}\right)_{r-i}\right|,
 \]
 where \((\cdot)_{j}\) denotes the normalized \(j\)-th derivative. The
-certificate computes the right side with Arb series on the cell, using
-\(N_{\theta}=40\) and the tail bound of \cref{app:theta}.
+first term is the contribution of the truncated series, the second the
+contribution of the theta tail propagated through \(1/s_{1}\); the two
+are kept separate. The certificate computes the right side with Arb
+series on the cell, using \(N_{\theta}=40\) and the tail bound of
+\cref{app:theta}.
 
 \subsection{Parameters and code map}
 

@@ -11,9 +11,11 @@ uv sync
 \end{verbatim}
 The certificates were generated with the code at the commits listed in
 \cref{tab:certificates}; the checkers verify the code hashes at those
-commits. Running the generators at a different commit reproduces the
-numerical payloads but changes the provenance fields and hence the
-canonical hashes.
+commits. When run from a different commit, with unchanged mathematical
+implementations and a compatible numerical environment, the generators
+are expected to reproduce the numerical payloads; the provenance
+fields, and hence the canonical hashes, may differ. The generators
+still refuse to run on modified code and record the current commit.
 
 \subsection{Generation}
 
@@ -46,28 +48,35 @@ The check commands are:
 .venv/bin/python scripts/check_dominance.py --tamper
 .venv/bin/python scripts/verify_shift_all.py
 .venv/bin/python scripts/verify_operator_coefficients.py
-.venv/bin/python scripts/build_manifest.py
 \end{verbatim}
 Expected outcomes:
 \begin{itemize}
-\item shift: all shifted coefficients positive, identity
-  \(N_{k}=d_{k}x^{m_{k}}P_{k}\) verified;
+\item shift: all shifted coefficients positive and the support
+  complete; the identity \(N_{k}=d_{k}x^{m_{k}}P_{k}\) checked at
+  sample points and at \(X_{0}\) (supplementary to the symbolic
+  derivation; see \cref{app:trusted-core});
 \item near zero: \(8\) leaves covering \([0,0.01]\), positive lower
-  bounds, minimum \(9.8905673426\ldots\cdot10^{27}\);
+  bounds, minimum \(9.8905673426\ldots\cdot10^{27}\); the checker does
+  not recompute \(\mathcal{M}_{4}\) (see \cref{app:trusted-core});
 \item compact: \(190/190\) cells with positive guaranteed lower bounds,
   minimum \(5.0427829037\ldots\cdot10^{-46}\);
 \item vector: \(800/800\) cells with \(E_{4}<1\), maximum
   \(1.9892010244\ldots\cdot10^{-13}\);
 \item dominance: \(109\) intervals, maximum product
   \(2.5239348418\ldots\cdot10^{-67}\), tail
-  \(4.7273098688\ldots\cdot10^{-766}\);
-\item manifest: canonical hash \texttt{852649a3\ldots}.
+  \(4.7273098688\ldots\cdot10^{-766}\).
 \end{itemize}
 The generators used for these values are recorded in
 \cref{tab:certificates}; the full hashes and file hashes are in
-\texttt{MANIFEST.json}. The manifest \texttt{generated} field uses the
-generation date, so byte-identical reproduction of the manifest is
-conditional on reproducing on the same date (finding D2).
+\texttt{MANIFEST.json}. The shipped manifest is the v2 manifest
+included in the release tag \texttt{v0.1.1} (commit \texttt{499323a}),
+canonical hash \texttt{852649a3\ldots}, as recorded in
+\cref{app:certificates}; it supersedes the v1 manifest
+\texttt{de60ba43\ldots}. The manifest \texttt{generated} field uses the
+generation date, so rerunning \texttt{build\_manifest.py} regenerates
+the manifest and byte-identical reproduction is conditional on
+reproducing on the same date (finding D2). There is no separate
+verifier that checks a pre-existing manifest without rewriting it.
 
 \subsection{Paper build}
 
@@ -77,6 +86,7 @@ make          # latexmk -pdf
 make arxiv    # latexpand flattening
 \end{verbatim}
 from \texttt{docs/paper/manuscript/}; it requires \texttt{pdflatex},
-\texttt{bibtex} and \texttt{latexpand}. The audit reports and the
-independent scripts are archived in \texttt{docs/audit/}, and the
+\texttt{bibtex} and \texttt{latexpand}. The audit reports for the v1
+target \texttt{3cc32ad} and the v2 target \texttt{aaaf04c}, with their
+independent scripts, are archived in \texttt{docs/audit/}, and the
 release notes are in \texttt{docs/RELEASE\_NOTES\_v0.1.1.md}.

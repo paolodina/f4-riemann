@@ -15,10 +15,14 @@ The trusted computing base (TCB) consists of:
 \item the checker logic and the coverage assembly.
 \end{itemize}
 The JSON numbers are data, not trusted: the checkers compare them with
-recomputations and, where applicable, with outward margins. The TCB
-does not include the correctness of the mathematical lemmas, the
-independence of a reimplementation, or the portability of
-floating-point constructions outside Arb.
+recomputations and, where applicable, with outward margins. The
+generator formulas and majorants are mathematical claims to be
+justified, not trusted software; their numerical implementation falls
+under the Arb/acb assumption. The TCB does not include the correctness
+of the mathematical lemmas, the independence of a reimplementation, or
+the portability of floating-point constructions outside Arb. It does
+not replace the mathematical assumptions: both are needed for the
+conclusion.
 
 \subsection{The checkers}
 
@@ -55,10 +59,12 @@ Checker (kind) & What it does \\
   margins, monotonicity, provenance; \texttt{--tamper} \\
 \texttt{\seqsplit{verify\_shift\_all.py}}
   (arithmetic; partly independent) &
-  recomputes coefficients and \(N_{k}=d_{k}x^{m_{k}}P_{k}\) with Arb;
-  checks positivity at \(X_{0}\) \\
+  recomputes the coefficients with Arb; checks that every shifted
+  coefficient is positive and the support is complete; checks
+  \(N_{k}=d_{k}x^{m_{k}}P_{k}\) at sample points and at \(X_{0}\)
+  (supplementary to the symbolic derivation) \\
 \texttt{\seqsplit{verify\_operator\_coefficients.py}}
-  (symbolic; independent for the identity) &
+  (symbolic; independent implementation of the identity) &
   checks the closed form of \(c_{r,j}\) and the recurrence with SymPy \\
 \texttt{\seqsplit{build\_manifest.py}} (provenance) &
   artifact commits, file hashes, manifest scope \\
@@ -70,11 +76,13 @@ Checker (kind) & What it does \\
 
 The checkers verify schema, canonical hashes, code hashes and commits,
 the presence of the generating logs, coverage and partition endpoints,
-stored upper bounds against recomputations with outward direction,
 products and tails in the interval \((0,1)\), monotonicity of the
 dominance tail, and a set of tamper tests (altered products, gaps,
-midpoints, paths, parameters, and the \(X_{0}\times10\) shift). They do
-not verify that the generator's majorants are mathematically correct,
+midpoints, paths, parameters, and the \(X_{0}\times10\) shift). Where
+implemented, they compare stored bounds with recomputations using
+outward rounding; in particular, the near-zero checker does not
+recompute \(\mathcal{M}_{4}\). They do not verify that the generator's
+majorants are mathematically correct,
 that the recomputation is independent (it is not), that Arb/acb itself
 is correct, or that the written lemmas' proofs are correct. No proof
 assistant is used.
@@ -82,15 +90,27 @@ assistant is used.
 \subsection{The independent audit}
 
 The v1 artifacts were audited on the frozen target
-\texttt{audit-target-2026-12-04} (commit \texttt{3cc32ad}), with the
-verdict ``proof survives with conditions''. The audit found one Minor
-checking gap (F1) in the dominance monotonicity check, fixed in
-\texttt{a447ac4}; F2--F5 were informational. The four affected
-certificates were regenerated with identical numerical payloads, and
-the post-audit target is \texttt{audit-target-2026-12-04-v2}
-(commit \texttt{aaaf04c}); the delta audit closed on 2026-12-04 with
-the same verdict and no Critical, Major or Minor finding. The release
-tag \texttt{v0.1.1} contains the v2 certificates and the audit reports.
+\texttt{\seqsplit{audit-target-2026-12-04}} (commit \texttt{3cc32ad}),
+with the verdict ``proof survives with conditions''. The audit found
+one Minor checking gap (F1) in the dominance monotonicity check, fixed
+in \texttt{a447ac4}; F2--F5 were informational. The four affected
+certificates
+\texttt{\seqsplit{f4\_compact\_001\_02.json}},
+\texttt{\seqsplit{f4\_vector\_02\_1.json}},
+\texttt{\seqsplit{dominance\_constants.json}} and
+\texttt{\seqsplit{dominance\_cover.json}} were regenerated with
+identical numerical payloads, and the delta audit confirmed the fixes
+and re-ran the full checkers. The post-audit target is
+\texttt{\seqsplit{audit-target-2026-12-04-v2}} (commit
+\texttt{aaaf04c}); the
+delta audit closed on 2026-12-04 with the same verdict and no
+Critical, Major or Minor finding. The regenerated certificates are at
+artifact commit \texttt{9993035}, which descends from \texttt{a447ac4}
+and is an ancestor of \texttt{aaaf04c}; the v2 manifest
+\texttt{852649a3} was regenerated at \texttt{bbb772a}, the parent of
+\texttt{aaaf04c}, replacing the v1 manifest \texttt{de60ba43}. The
+release tag \texttt{v0.1.1} contains the v2 certificates and the audit
+reports.
 
 The independent audits reimplemented the dominance constants
 \(C_{r},PR_{r},B_{r},K\), the \(109\) products, the tail, the
@@ -100,10 +120,10 @@ vector checker on all \(800\) cells. They evaluated \(f_{4}\) directly
 at representative points in the v1 audit and at the centres of all
 \(190\) and \(800\) cells in the delta audit. They did not reimplement
 the compact and vector cell bounds cell by cell, and they took Arb/acb
-and the classical theta facts as assumptions. The residual conditions are:
+and the classical theta facts as assumptions. The numerical payloads
+are unchanged, so the v1 bounds carry over. The residual conditions
+are:
 \begin{enumerate}
-\item the delta audit of the fixes is closed (verdict 2), and the
-  numerical payloads are unchanged, so the v1 bounds carry over;
 \item parity and analyticity of \(\Phi\), and the resulting
   analyticity of \(s\) in \(|t|<\pi^{2}/64\), are classical facts
   assumed but not formalized;
@@ -118,7 +138,9 @@ and the classical theta facts as assumptions. The residual conditions are:
   soundness-critical because the cover uses \(C_{\max}\), and the audit
   recomputed \(PR_{r}\) on an independent grid.
 \end{enumerate}
-These conditions are stated in \cref{sec:provenance}. The audit is an
-independence of context, not of model family; it is not a formal
-verification, and it does not establish any implication for the
-Riemann Hypothesis.
+These conditions are stated in \cref{sec:provenance}. The audits were
+performed by clean-context instances of the same model family as the
+development assistant; this is an independence of context, not of
+model family, and it is not an audit by a formally distinct system or
+by a human expert. It is not a formal verification, and it does not
+establish any implication for the Riemann Hypothesis.

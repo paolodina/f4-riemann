@@ -92,8 +92,14 @@ remainder on \([0,T_{\mathrm{nz}}]\) is
 
 \subsection{Adaptive leaves}
 
-For a cell \([A,B]\), let \(c=(A+B)/2\), \(h=(B-A)/2\), and let
-\(b_{k}^{(c)}\) be the Taylor coefficients shifted to \(c\). Define
+For a cell \([A,B]\), let \(c=(A+B)/2\) and \(h=(B-A)/2\). Let
+\[
+P_{0}(t)=\sum_{k=0}^{N_{\mathrm{Tay}}}b_{k}t^{k}
+\]
+be the Taylor truncation of \(f_{4}\) at \(0\), and let
+\(b_{k}^{(c)}\) be the coefficients of the shifted truncation
+\(P_{0}(c+\delta)=\sum_{k=0}^{N_{\mathrm{Tay}}}b_{k}^{(c)}\delta^{k}\).
+These are not the Taylor coefficients of \(f_{4}\) at \(c\). Define
 \[
 L(A,B)=
 b_{0}^{(c)}
@@ -104,7 +110,10 @@ b_{0}^{(c)}
 \frac{(T_{\mathrm{nz}}/R_{\mathrm{in}})^{N_{\mathrm{Tay}}+1}}
 {1-T_{\mathrm{nz}}/R_{\mathrm{in}}}.
 \]
-If \(L(A,B)>0\), then \(f_{4}>0\) on \([A,B]\). Starting from
+The last term is the bound \eqref{eq:near-zero-remainder} for the
+zero-centered tail \(f_{4}-P_{0}\) on \(|t|\le T_{\mathrm{nz}}\);
+recentring is applied only to the polynomial, not to the remainder. If
+\(L(A,B)>0\), then \(f_{4}>0\) on \([A,B]\). Starting from
 \([0,T_{\mathrm{nz}}]\), a cell is certified when its lower bound is
 positive and is bisected otherwise, up to depth \(20\). The run
 processes \(15\) cells and certifies \(8\) leaves, all at depth \(3\),
@@ -132,9 +141,9 @@ canonical hash, the provenance, the leaf ordering and coverage, and the
 positivity and stage consistency of \(\mathcal{M}_{\Phi}\) and
 \(\mathcal{M}_{4}\). It does not recompute \(\mathcal{M}_{4}\).
 
-The analytic inputs (evenness of \(\Phi\), analyticity in the strip,
-and the location of the singularity) are classical theta facts and are
-assumed. This is the part of the proof with the largest trusted
+The analytic inputs (evenness of \(\Phi\), analyticity in the strip
+\(|\Im x|<\pi/8\), and the resulting analyticity of \(s\) in
+\(|t|<\pi^{2}/64\)) are classical theta facts and are assumed. This is the part of the proof with the largest trusted
 analytic input; it is flagged as a residual condition in
 \cref{sec:provenance}. The independent audit reimplemented the
 majorant, the Taylor remainder and the leaves, and verified the

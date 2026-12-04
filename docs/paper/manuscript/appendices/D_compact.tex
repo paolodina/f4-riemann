@@ -48,9 +48,11 @@ the rectangle
 [t_{0}-r_{c},t_{0}+r_{c}]\times[-r_{c},r_{c}]
 \]
 in the complex \(t\)-plane, which contains the disk
-\(|t-t_{0}|\le r_{c}\). The code evaluates the series of \(f_{4}(s_{N})\)
-on that rectangle with acb arithmetic and takes the resulting upper
-bound. By Cauchy's estimates,
+\(|t-t_{0}|\le r_{c}\). The rectangle stays away from \(t=0\), so
+the branch \(x=\sqrt t\) is analytic on a neighborhood of it; the
+finite sum \(s_{N}\), and hence \(f_{4}(s_{N})\), is holomorphic there.
+Thus \(M_{\mathrm{rect}}\) bounds \(f_{4}(s_{N})\) on the closed disk,
+and Cauchy's estimates give
 \begin{equation}
 \label{eq:app-compact-remainder}
 \left|f_{4}(s_{N})(t)-P(t-t_{0})\right|
@@ -87,7 +89,10 @@ differentiation certifies the supremum in
 \sup_{B_{I}}\left|\frac{\partial f_{4}}{\partial s^{(r)}}\right|T_{r},
 \qquad t\in I.
 \end{equation}
-The contribution is below \(10^{-3335}\) on every cell; it is not a
+The gradient is that of the universal polynomial
+\(F_{4}(s,s',\ldots,s^{(8)})\) obtained by expanding \(L\) recursively;
+it is taken with respect to the jet variables, not with respect to
+\(t\). The contribution is below \(10^{-3335}\) on every cell; it is not a
 source of slack.
 
 \subsection{The cell lower bound}
@@ -110,10 +115,11 @@ The certificate stores the lower endpoint and an outward allowance
 \texttt{check\_f4\_compact.py} verifies the schema, hashes, provenance,
 parameters, geometry and coverage, and re-executes the cells with the
 generator; the default checks a sample, \texttt{--full} re-executes all
-\(190\). The independent audits ran \texttt{--full} on all \(190\)
-cells and evaluated \(f_{4}\) directly at the cell centres (all \(190\)
-in the delta audit), but did not reimplement the full-cell interval
-bound; this is one of the residual conditions of
+\(190\). The independent audits (v1 target \texttt{3cc32ad}, v2 target
+\texttt{aaaf04c}; reports in \texttt{docs/audit/}) ran \texttt{--full}
+on all \(190\) cells and evaluated \(f_{4}\) directly at the cell
+centres (all \(190\) in the delta audit), but did not reimplement the
+full-cell interval bound; this is one of the residual conditions of
 \cref{sec:provenance}.
 
 The generator is \texttt{certify\_f4\_compact.py}; it imports the
