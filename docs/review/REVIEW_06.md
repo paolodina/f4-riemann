@@ -69,7 +69,9 @@ di:
 | 1–6 | \(3.1\cdot10^{-50}\) … \(1.3\cdot10^{-49}\) |
 | 7 | \(\approx 1.45\cdot10^{-49}\) |
 
-Il deficit assoluto massimo è \(\approx10^{-21}\), mentre i lower sono
+Il deficit assoluto massimo è \(\approx3.9\cdot10^{-20}\) (foglia 1,
+dal log del generatore; il confronto stored-vs-ricalcolo dà
+\(\approx2.9\cdot10^{-20}\)), mentre i lower sono
 \(\approx10^{27}\)–\(10^{30}\): la conclusione \(f_4>0\) non è in
 pericolo. È però una discrepanza tra il dato esportato e il dato
 dimostrato, che un auditor può rilevare.

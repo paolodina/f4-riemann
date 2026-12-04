@@ -15,8 +15,8 @@ Il lower esportato era calcolato su `[A,B]` ma memorizzato su
 `[down(A), up(B)]`. Ora `certify_f4_near_zero_cover.py` ricalcola
 `certify_local_interval` sugli stessi estremi decimali esportati, usa
 quel lower e stampa nel log il deficit rispetto all'intervallo
-originale (massimo \(\approx1.5\cdot10^{-20}\) assoluto, coerente con
-REVIEW_06). Il certificato è stato rigenerato:
+originale (massimo \(\approx3.9\cdot10^{-20}\) assoluto, foglia 1,
+come dal log). Il certificato è stato rigenerato:
 
 - `f4_near_zero_cover.json`: sha256 canonico `50d59ddd…`,
   code commit `0c11ff5`, artifact commit `6a1b3dc`;
