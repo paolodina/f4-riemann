@@ -517,10 +517,12 @@ print("=" * 72)
 G = initial_derivative_bounds(M_S)
 
 f = s
+stages = []
 
 for j in range(1, 5):
     f = L(f)
     G = laguerre_derivative_bounds(G)
+    stages.append((j, G[0]))
 
     actual = f.coeffs()[0].abs_upper()
     bound = G[0]
@@ -690,6 +692,11 @@ payload = {
     },
     "count": len(leaves),
     "min_lower": min_lower.str(60, radius=False),
+    "M_s": up(M_S),
+    "M4": up(M4),
+    "M4_stages": [
+        {"stage": j, "bound": up(bound)} for j, bound in stages
+    ],
     "leaves": leaves,
     "note": (
         "Copertura e foglie; la positivita' dipende dal maggiorante M4 "

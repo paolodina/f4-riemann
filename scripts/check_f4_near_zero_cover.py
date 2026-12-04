@@ -83,6 +83,21 @@ def validate(payload):
     if not close(arb(params["T"]), T_EXPECTED):
         raise SystemExit("T inatteso")
 
+    M_s = arb(payload["M_s"])
+    M4 = arb(payload["M4"])
+    if not (M_s > 0 and M4 > 0):
+        raise SystemExit("M_s o M4 non positivi")
+    stages = payload.get("M4_stages", [])
+    if len(stages) != 4:
+        raise SystemExit("numero di stadi M4 inatteso")
+    for j, item in enumerate(stages, start=1):
+        if item.get("stage") != j:
+            raise SystemExit("stadio M4 fuori ordine")
+        if not (arb(item["bound"]) > 0):
+            raise SystemExit("bound di stadio non positivo")
+    if not close(arb(stages[-1]["bound"]), M4, "1e-40"):
+        raise SystemExit("M4 non corrisponde all'ultimo stadio")
+
     leaves = payload["leaves"]
     if len(leaves) != payload["count"]:
         raise SystemExit("count non corrisponde alle foglie")
