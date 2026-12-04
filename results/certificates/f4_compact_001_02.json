@@ -9,10 +9,11 @@
   "h": "0.0005",
   "r": "0.001",
   "K": 20,
-  "N_theta": 40
+  "N_theta": 40,
+  "tail": "T_r<1e-1000, gradient box s_r +/- T_r, safety 100"
  },
  "source": "results/logs/2026-12-04_certify_f4_compact_001_02.log",
- "commit": "49391c2",
+ "commit": "2c941f3",
  "cells": [
   {
    "a": "0.0100",
@@ -1345,5 +1346,5 @@
    "rad": "1.86e-266"
   }
  ],
- "sha256": "9cc4edcf1eb904eebab69673443c9844cad4c70ed0f9b9cfafcc4522438e89ec"
+ "sha256": "742d0bb124b4dd80712df2f40d629a36c02fcd66665845cdb8cf2d3a2165bdd6"
 }
