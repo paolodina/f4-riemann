@@ -660,11 +660,28 @@ if failed:
 
 leaves = []
 for A, B, lower, depth in sorted(certified, key=lambda item: item[0]):
+    a_str = down(A)
+    b_str = up(B)
+    recheck = certify_local_interval(
+        coeff, arb(a_str), arb(b_str), remainder
+    )
+    if not recheck["positive"]:
+        raise ArithmeticError("lower ricalcolato non positivo")
+    # Il lower memorizzato deve essere quello calcolato sugli stessi
+    # estremi esportati, non quello calcolato su [A,B].
+    if not (recheck["lower"] <= lower):
+        raise ArithmeticError(
+            "lower ricalcolato sopra quello dell'intervallo originale"
+        )
+    print(
+        f"# foglia {len(leaves)}: deficit lower = "
+        f"{(lower - recheck['lower']).abs_upper()}"
+    )
     leaves.append(
         {
-            "a": down(A),
-            "b": up(B),
-            "lower": down(lower),
+            "a": a_str,
+            "b": b_str,
+            "lower": down(recheck["lower"]),
             "depth": depth,
         }
     )
@@ -699,9 +716,10 @@ payload = {
     ],
     "leaves": leaves,
     "note": (
-        "Copertura e foglie; la positivita' dipende dal maggiorante M4 "
-        "calcolato in questo script, la cui derivazione non e' ancora "
-        "formalizzata."
+        "Copertura e foglie; i lower sono ricalcolati sugli stessi "
+        "estremi decimali esportati (down(A), up(B)). La positivita' "
+        "dipende dal maggiorante M4 calcolato in questo script, la cui "
+        "derivazione non e' ancora formalizzata."
     ),
 }
 payload["sha256"] = canonical_hash(payload)
