@@ -21,9 +21,11 @@ certificata. Regole:
 |---|---|
 | `README.md` | questo file: regole e stato |
 | `OUTLINE.md` | struttura del paper, corpo/appendice, schema dei lemmi, decisioni aperte |
+| `NOTATION.md` | notazione condivisa del paper, con mappa ai nomi del codice |
+| `BIBLIOGRAPHY.md` | bibliografia di partenza, con stato di verifica |
 
-File previsti in seguito, dopo l'audit: `NOTATION.md`, `ABSTRACT.md`,
-`DRAFT_*.md` (sezioni), `BIBLIOGRAPHY.md`.
+File previsti in seguito, dopo l'audit: `ABSTRACT.md`, `DRAFT_*.md`
+(sezioni).
 
 ## Principi editoriali
 
