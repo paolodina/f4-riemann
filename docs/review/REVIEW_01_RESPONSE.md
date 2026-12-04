@@ -86,10 +86,11 @@ geometrica). Lo stesso schema si applica a \(M_s\) e a \(M_k\).
 rettangolo `acb(arb(t0,r),arb(0,r))` (maggiorante sul disco), applica
 `laguerre_ad` quattro volte (gradiente di \(f_4\)) e somma \(|A[r][l]|\).
 Con \(K=160\), \(h=0.0005\), \(r=0.002\), il resto di Cauchy sul caso
-peggiore è \(4.4\cdot10^{-52}\) sotto il lower \(5.04\cdot10^{-46}\).
+peggiore è \(1.79\cdot10^{-97}\) sotto il lower \(5.0427829\cdot10^{-46}\).
 Il generatore `scripts/certify_f4_compact.py` (prima mancante) rigenera
 le 190 celle e scrive il JSON con semantica esplicita
-`lower = endpoint, rad = margine`.
+`lower = endpoint, rad = margine`; dopo REVIEW_02 registra
+`commit`, `code_sha256`, `dirty_code` e scrive il log dello stesso run.
 
 **[0.2,1]: riparato (certificato vettoriale).** Il bound scalare era
 troppo pessimista e il punto \(M\) non era il sup: il disco grande
@@ -103,7 +104,7 @@ correzione binomiale e la coda di Cauchy, \(e_0\) vettoriale dalla
 serie theta intervallare, e la propagazione vettoriale per-derivata.
 Sono 800 celle su \([0.2,1]\); il massimo \(E_4\) è
 \(1.989201\cdot10^{-13}\) nella prima cella. Certificato
-`f4_vector_02_1.json` (sha256 `c4e373f8…b69561`); dettagli in
+`f4_vector_02_1.json` (sha256 `7f210138…76c8`); dettagli in
 `checkpoints/41_vector_02_1.md`.
 
 I vecchi certificati `tail_cover_02_1.json` e gli script

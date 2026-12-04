@@ -9601,7 +9601,9 @@
    "e4_rad": "1.1751e-401"
   }
  ],
- "commit": "1ed8e27dabebe0a5754a023e9aaa275816a09a5f",
+ "code_sha256": "19b25126e457113f304f3cfe94e0da67eef78e090809f7bc35f6f4d31b032ec5",
+ "commit": "7595f9dce9a1fae295b2a99e18c7d950519f0f84",
+ "dirty_code": false,
  "parameters": {
   "J": 80,
   "dps": 220,
@@ -9617,7 +9619,8 @@
   "1.0000"
  ],
  "schema": "f4-vector-cover",
- "sha256": "c4e373f89b17ffd33a0726ad54415496ee7bdef495d97a88789894f247b69561",
+ "sha256": "7f210138975dbc6bcdd440c3a15d7eb9e07ab8e074d2bf2b98622983834576c8",
+ "shift_sha256": "9e9391191207d17d8c9b1009decb39d7a84146b8a15555d24f836e651206db5c",
  "source": "results/logs/2026-12-04_certify_vector_02_1.log",
- "version": "1.0"
+ "version": "1.1"
 }

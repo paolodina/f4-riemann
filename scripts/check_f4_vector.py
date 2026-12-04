@@ -97,7 +97,7 @@ def main():
         narc=params["narc"],
         n_theta=params["n_theta"],
     )
-    for cell in [cells[0], worst[1]]:
+    for cell in [cells[0], cells[-1]]:
         e4, _ = cell_certificate(
             cell["a"], cell["b"], data, x0, y0, args
         )

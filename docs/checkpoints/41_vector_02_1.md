@@ -5,11 +5,25 @@
 - \([0.2,1]\) chiuso con un certificato vettoriale su 800 celle;
   massimo \(E_4=1.989201\cdot10^{-13}\) (cella \([0.2,0.201]\)).
 - Certificato `results/certificates/f4_vector_02_1.json`
-  (sha256 `c4e373f89b17ffd33a0726ad54415496ee7bdef495d97a88789894f247b69561`),
+  (sha256 `7f210138975dbc6bcdd440c3a15d7eb9e07ab8e074d2bf2b98622983834576c8`),
   checker `scripts/check_f4_vector.py`.
-- \([0.01,0.2]\) compatto riparato (commit `0039832`).
+- \([0.01,0.2]\) compatto riparato (commit `0039832`) e rigenerato con
+  provenienza (`commit`, `code_sha256`, log dello stesso run); i numeri
+  corretti a \(r=0.002\) sono nel §REVIEW_02.
 - Resta la dominanza \([1,\infty)\), poi documentazione, tag `v0.1.1`
   e nuovo audit. `v0.1.0` resta congelato.
+
+## REVIEW_02: provenienza e checker
+
+I rilievi di REVIEW_02 sono stati applicati anche al certificato
+vettoriale: il JSON registra `commit`, `dirty_code`, `code_sha256`
+(hash dei sorgenti esatti) e `shift_sha256`; il log è scritto dallo
+stesso run e contiene gli stessi hash. I checker verificano geometria
+(larghezza, centro), parametri, provenienza (hash corrente e al commit
+dichiarato) e ricalcolano un campione di celle; la positività è
+controllata in Arb, non con `float`. Per il compatto i numeri della
+documentazione sono stati corretti a \(r=0.002\): \(M=1.1473\),
+resto \(1.79\cdot10^{-97}\), lower \(5.0427829\cdot10^{-46}\).
 
 ## Perché la propagazione scalare non era riparabile
 

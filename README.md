@@ -91,8 +91,12 @@ results/    CSV prodotti dagli scan
   `check_m0_s6.py`, `certify_m0_s6.py`, `certify_local.py`,
   `check_tail_cover.py`, `check_p4_shift_local.py`,
   `export_p4_shift_local.py`, `verify_p4_shift_local.py`,
-  `certify_f4_local.py`, `check_f4_compact.py`,
+  `certify_f4_local.py`, `certify_f4_compact.py`, `check_f4_compact.py`,
+  `export_shift_all.py`, `verify_shift_all.py`,
+  `certify_vector_cover.py`, `check_f4_vector.py`, `provenance.py`,
   `certify_dominance_constants.py`, `certify_dominance_t.py`.
+  `certify_local.py`, `certify_m0_s6.py` e `check_tail_cover.py` sono
+  storici: \([0.2,1]\) è coperto da `certify_vector_cover.py`.
 - `scripts/archive/`: prototipi storici (`scan_f4_positive.py`, `fa.py`,
   `f4_foo.py`, `f4_0.py`, `check_asymptotic_constants.py`), con README di
   provenienza; non fanno parte della catena attuale.

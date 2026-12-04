@@ -15,6 +15,15 @@ Legenda:
 - **[A]** assunto, o dipendente da un maggiorante non verificato.
 - **[M]** mancante.
 
+> **Aggiornamento 2026-12-04 (dopo REVIEW_01/02).** Lo stato operativo è
+> nei certificati: \([0.01,0.2]\) in `f4_compact_001_02.json` (190 celle,
+> minimo lower \(5.0427829\cdot10^{-46}\), \(K=160\), \(r=0.002\));
+> \([0.2,1]\) in `f4_vector_02_1.json` (800 celle, massimo
+> \(E_4=1.9892\cdot10^{-13}\)). Le sezioni §4.15 e §4.17 descrivono la
+> versione `v0.1.0` e sono in parte superate; la dominanza §4.18 va
+> rigenerata con l'operatore completo \(D_t^r\) e `yi` centrato
+> (REVIEW_01). Dettagli in `checkpoints/41_vector_02_1.md`.
+
 ---
 
 ## 1. Obiettivo
@@ -475,15 +484,17 @@ uniforme in `x`).
 
 `scripts/certify_f4_local.py` certifica direttamente `f4(s)>0` su 190
 celle di ampiezza `0.001` che coprono `[0.01,0.2]`, con
-`h=0.0005`, `r=0.001`, `K=20`, `N_THETA=40`:
+`h=0.0005`, `r=0.002`, `K=160`, `N_THETA=40`:
 - Taylor di `f4(s)` in `t0` dalla serie theta;
 - Horner intervallare su `[t0-h,t0+h]`;
-- resto di Cauchy su un disco complesso di raggio `r`;
-- coda theta `n>40` maggiorata separatamente.
+- resto di Cauchy con \(M\) sul rettangolo `[t0-r,t0+r]×[-r,r]`;
+- coda theta `n>40` maggiorata separatamente, con gradiente della
+  quarta iterata di Laguerre e \(|A[r][l]|\).
 
-Minimo lower bound: `5.042761e-46` (cella `[0.199,0.2]`). Il JSON
-`results/certificates/f4_compact_001_02.json` e
-`check_f4_compact.py` verificano copertura e positività senza lacune.
+Minimo lower bound: `5.0427829e-46` (cella `[0.199,0.2]`). Il JSON
+`results/certificates/f4_compact_001_02.json` e il checker rafforzato
+`check_f4_compact.py` verificano copertura, geometria, parametri,
+provenienza (`code_sha256`, commit, log) e positività in Arb.
 
 Insieme a `[0,0.01]` (certificato principale) e `[0.2,1]` (catena
 asintotica), si otterrebbe
@@ -522,8 +533,34 @@ coda \(y\ge1000\): \(4.43\cdot10^{-748}\). Segue \(f_4(s)>0\) per
 \[
 f_4(s)(t)>0\qquad\forall t\ge0.
 \]
-Resta l'audit indipendente di codice e bound; non c'è alcuna implicazione
-nota verso RH.
+
+> **Nota (REVIEW_01).** Questo certificato usa solo il termine \(j=r\)
+> dell'operatore \(D_t^r\) e la finestra `yi` non copre `[ylo,yhi]`;
+> i valori \(8.90\cdot10^{-6}\) e \(4.43\cdot10^{-748}\) non sono
+> quindi certificati come scritti. Il target vero è comodamente
+> soddisfatto; il certificato va rigenerato con l'operatore completo e
+> `yi` centrato.
+
+### 4.19 Certificato vettoriale `[0.2,1]` (2026-12-04)
+
+`scripts/certify_vector_cover.py` copre \([0.2,1]\) con 800 celle di
+ampiezza \(0.001\). Per ogni cella:
+- i numeratori shiftati \(N_1,\dots,N_4\) (certificato
+  `f_shift_all_030.json`, \(X_0=3/10\), coefficienti positivi) danno
+  \(|G_k|\) dal basso;
+- un Taylor model di \(N_k\) e il bound polare armonico per il
+  denominatore danno \(M_k=\sup|1/M_k|\) sul disco \(\rho=0.002\),
+  senza zeri;
+- \(H_j=(1/M_k)^{(j)}/j!\), \(j\le80\), sono resi uniformi sulla cella
+  con correzione binomiale e coda di Cauchy;
+- \(e_0\) è vettoriale, dalla serie theta intervallare;
+- la ricorrenza di \(\delta_k\) è propagata per-derivata.
+
+Massimo \(E_4=1.9892\cdot10^{-13}\) (cella \([0.2,0.201]\)); ultima
+cella \(1.36\cdot10^{-207}\). Certificato
+`results/certificates/f4_vector_02_1.json` (sha256 `7f210138…`),
+checker `check_f4_vector.py`. I vecchi `tail_cover_02_1.json`,
+`certify_local.py` e `certify_m0_s6.py` sono superati.
 
 ---
 
