@@ -667,7 +667,7 @@ for A, B, lower, depth in sorted(certified, key=lambda item: item[0]):
         }
     )
 
-min_lower = min(lower for _, _, lower, _ in certified)
+min_lower = min(arb(leaf["lower"]) for leaf in leaves)
 payload = {
     "schema": "f4-near-zero-cover",
     "version": "1.0",
@@ -689,7 +689,7 @@ payload = {
         "MAX_DEPTH": MAX_DEPTH,
     },
     "count": len(leaves),
-    "min_lower": down(min_lower),
+    "min_lower": min_lower.str(60, radius=False),
     "leaves": leaves,
     "note": (
         "Copertura e foglie; la positivita' dipende dal maggiorante M4 "
