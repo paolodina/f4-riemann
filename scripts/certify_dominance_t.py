@@ -157,7 +157,11 @@ def main():
     Cmax = arb(const["C_max"])
     K = arb(const["K"])
     N400 = arb(const["N4_00"])
-    if not (Cmax > 0 and K > 0 and N400 > 0):
+    Bmax = arb(const["PR_tail_uniform"])
+    log_power = int(
+        const.get("parameters", {}).get("PR_tail_log_power", 60)
+    )
+    if not (Cmax > 0 and K > 0 and N400 > 0 and Bmax > 0):
         raise SystemExit("costanti non positive")
 
     commit = git_head()
@@ -168,6 +172,7 @@ def main():
     log(f"# code_sha256={code_hash}")
     log(f"# constants={args.constants} sha256={const['sha256']}")
     log(f"# shift_sha256={const.get('shift_sha256')}")
+    log(f"# PR_tail_uniform={Bmax}  log_power={log_power}")
     log(f"# Y1={Y1}")
 
     intervals = []
@@ -207,16 +212,16 @@ def main():
 
     y0 = arb(1000)
     logy = y0.log()
-    deriv = arb(144) / y0 + arb(52) / (y0 * logy) - 3
+    deriv = arb(144) / y0 + arb(log_power) / (y0 * logy) - 3
     if not (deriv < 0):
         raise SystemExit("il prodotto non decresce da y=1000")
-    eps0 = Cmax * (-3 * y0).exp()
+    eps0 = Bmax * (-3 * y0).exp()
     tail = (
         K
         * arb(2) ** 25
         / N400
         * y0**144
-        * logy**52
+        * logy**log_power
         * arb(16)
         * eps0
         * (1 + eps0) ** 15
@@ -244,6 +249,8 @@ def main():
             "partition": "1 on [Y1,200], 10 on [200,1000]",
             "tail_start": "1000",
             "Y1": "pi*e^4",
+            "tail_log_power": log_power,
+            "PR_tail_uniform": const.get("PR_tail_uniform"),
         },
         "Y1": Y1.str(60, radius=False),
         "intervals": intervals,

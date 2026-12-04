@@ -54,6 +54,19 @@ def canonical_hash(payload):
     return hashlib.sha256(encoded.encode()).hexdigest()
 
 
+UP_MARGIN = "1e-50"
+
+
+def up(x, digits=60):
+    """Stringa decimale sopra l'estremo superiore di x."""
+    return (x * (1 + arb(UP_MARGIN))).str(digits, radius=False)
+
+
+def down(x, digits=60):
+    """Stringa decimale sotto l'estremo inferiore di x."""
+    return (x * (1 - arb(UP_MARGIN))).str(digits, radius=False)
+
+
 def laguerre_val(gd):
     m = len(gd) - 2
     h = [arb(0)] * m
@@ -108,9 +121,14 @@ def A_r_bounds():
 
 
 def C_values():
-    """C_r per r=0..8, con l'operatore completo per r>=1."""
+    """C_r per r=0..8, con l'operatore completo per r>=1.
+
+    Vale |delta_0^(r)(y)|/r! <= C_r e^{-3y}(y/Y1)^r; il fattore
+    (y/Y1)^r e' incluso nella regola del prodotto.
+    """
     E.X = arb(1)
     E.Y = Y1
+    E.verify_global_tail_ratio()
     values = []
     C0 = arb(0)
     lam0 = arb(1) - arb(3) / (2 * Y1)
@@ -126,6 +144,9 @@ def C_values():
             total += E.term_bound(n, r)
         for n in range(8, 21):
             total += E.n_tail_bound(n, r)
+        # La coda n>=21 e' <= 2*T_21: vedi
+        # E.verify_global_tail_ratio (grado polinomiale + rapporto
+        # geometrico), non solo il ratio test n=21..30.
         total += E.n_tail_bound(21, r) * 2
         values.append((total * (3 * Y1).exp()).upper())
     return values
@@ -204,7 +225,7 @@ def Q_value(m, yv):
 
 
 def A_bounds_list():
-    """A_j: |L^j P_1(y)| <= A_j y^{j+1} per y >= Y1."""
+    """A_j: |T^j P_1(y)| <= A_j y^{j+1} per y >= Y1."""
     out = []
     for poly in poly_objects():
         d = poly.degree()
@@ -220,7 +241,7 @@ def A_bounds_list():
 
 
 def B_bounds_list():
-    """B_j: |L^j P_1(y) - lead_j y^{j+1}| <= B_j y^j per y >= Y1."""
+    """B_j: |T^j P_1(y) - lead_j y^{j+1}| <= B_j y^j per y >= Y1."""
     out = []
     for poly in poly_objects():
         d = poly.degree()
@@ -268,6 +289,7 @@ def product_rule_finite(C, intervals=300):
                     arb(comb(r, k))
                     * arb(factorial(k))
                     * C[k]
+                    * (b / Y1) ** k
                     * (Q[r - k].abs_upper() / qr.abs_lower())
                 )
             total = total.upper()
@@ -276,13 +298,12 @@ def product_rule_finite(C, intervals=300):
     return PR
 
 
-def product_rule_tail(C):
-    """PR_r per y>=1000 con bound polinomiale uniforme.
+def tail_constants():
+    """x0, U_m, L_r per il bound Q-ratio su y>=1000.
 
-    Q_m(y) = sum_j c_{m,j}(x) L^j P_1(y), x>=x0. Con
-    |L^j P_1| <= A_j y^{j+1} e
-    |L^r P_1| >= (|lead_r| - B_r/y) y^{r+1},
-    si ottiene |Q_{r-k}/Q_r| <= (U_{r-k}/L_r)(x0/1000)^k.
+    U_m: |Q_m| <= x^{-m} U_m y^{m+1};
+    L_r: |Q_r| >= x^{-r} L_r y^{r+1};
+    con x0=x(1000). L_r e' preso all'estremo inferiore.
     """
     x0 = (arb(1000) / PI).log() / 4
     A = A_bounds_list()
@@ -302,7 +323,17 @@ def product_rule_tail(C):
         lower = lead - (B[r] + S) / arb(1000)
         if not (lower > 0):
             raise ArithmeticError(f"L_{r} non positivo")
-        L.append(lower.upper())
+        L.append(lower.lower())
+    return x0, U, L
+
+
+def product_rule_tail(C):
+    """PR_r(1000) col fattore (y/Y1)^k.
+
+    |Q_{r-k}/Q_r| <= (U_{r-k}/L_r)(x0/1000)^k, quindi
+    PR_r(1000) <= sum_k binom k! C_k (U/L)(x0/Y1)^k.
+    """
+    x0, U, L = tail_constants()
     PR = [C[0]]
     for r in range(1, 9):
         total = arb(0)
@@ -312,18 +343,41 @@ def product_rule_tail(C):
                 * arb(factorial(k))
                 * C[k]
                 * (U[r - k] / L[r - 1])
-                * (x0 / arb(1000)) ** k
+                * (x0 / Y1) ** k
             )
         PR.append(total.upper())
     return PR
 
 
+def product_rule_tail_uniform(C):
+    """B_r: prefattore uniforme su y>=1000.
+
+    (y/Y1)^k |Q_{r-k}/Q_r| <= (U/L)(x/Y1)^k <= (U/L)(log y)^k,
+    quindi |delta_r(y)| <= B_r e^{-3y} (log y)^8 con
+    B_r = sum_k binom k! C_k U_{r-k}/L_r.
+    """
+    x0, U, L = tail_constants()
+    Bv = [C[0]]
+    for r in range(1, 9):
+        total = arb(0)
+        for k in range(r + 1):
+            total += (
+                arb(comb(r, k))
+                * arb(factorial(k))
+                * C[k]
+                * (U[r - k] / L[r - 1])
+            )
+        Bv.append(total.upper())
+    return Bv, max(Bv)
+
+
 def product_rule_values(C):
-    """PR_r = max(bound su [Y1,1000], bound su [1000,inf))."""
+    """PR_r = max(bound su [Y1,1000], bound a y=1000); B uniforme."""
     PR_finite = product_rule_finite(C)
     PR_tail = product_rule_tail(C)
+    _, B_max = product_rule_tail_uniform(C)
     PR = [max(a, b) for a, b in zip(PR_finite, PR_tail)]
-    return PR, max(PR), max(PR_finite), max(PR_tail)
+    return PR, max(PR), max(PR_finite), max(PR_tail), B_max
 
 
 def S_values():
@@ -333,14 +387,17 @@ def S_values():
     ]
 
 
-def U_S_bound():
+def U_S_computed():
     M = S_values()
     for _ in range(4):
         M = laguerre_majorant(M)
-    computed = M[0].upper()
-    # valore safe indicato dalla review; il computed ne differisce per
-    # meno di 1e-7 relativo, ma si prende il massimo.
-    return max(computed, arb("2.73179368174387e15"))
+    return M[0].upper()
+
+
+def U_S_bound():
+    # Il valore calcolato con quattro iterazioni e' 2.731793367256615e15;
+    # si usa il floor safe 2.73179368174387e15 indicato dalla review.
+    return max(U_S_computed(), arb("2.73179368174387e15"))
 
 
 def K_bound(A_max):
@@ -384,7 +441,13 @@ def main():
     C = C_values()
     Cmax = max(C)
     A_max = A_r_bounds()
-    PR, PR_max, PR_finite_max, PR_tail_max = product_rule_values(C)
+    (
+        PR,
+        PR_max,
+        PR_finite_max,
+        PR_tail_max,
+        PR_tail_uniform,
+    ) = product_rule_values(C)
     if PR_max > Cmax:
         Cmax = PR_max
     box = [arb(0, 1) for _ in range(9)]
@@ -392,6 +455,7 @@ def main():
     for _ in range(4):
         f = laguerre_val(f)
     U_box = f[0].abs_upper()
+    U_S_c = U_S_computed()
     U_S = U_S_bound()
     K = (U_S * A_max**16).upper()
 
@@ -411,8 +475,10 @@ def main():
     log(f"PR_max <= {PR_max}")
     log(f"PR_finite_max <= {PR_finite_max}")
     log(f"PR_tail_max <= {PR_tail_max}")
+    log(f"PR_tail_uniform <= {PR_tail_uniform}")
     log(f"A_max <= {A_max}")
     log(f"U_box <= {U_box}")
+    log(f"U_S_computed <= {U_S_c}")
     log(f"U_S <= {U_S}")
     log(f"K <= {K}")
     log(f"N4_00 >= {N400}")
@@ -427,12 +493,13 @@ def main():
         "shift": args.shift,
         "shift_sha256": shift_hash,
         "Y1": Y1.str(60, radius=False),
-        "C": [c.str(60, radius=False) for c in C],
-        "C_max": Cmax.str(60, radius=False),
-        "PR": [p.str(60, radius=False) for p in PR],
-        "PR_max": PR_max.str(60, radius=False),
-        "PR_finite_max": PR_finite_max.str(60, radius=False),
-        "PR_tail_max": PR_tail_max.str(60, radius=False),
+        "C": [up(c) for c in C],
+        "C_max": up(Cmax),
+        "PR": [up(p) for p in PR],
+        "PR_max": up(PR_max),
+        "PR_finite_max": up(PR_finite_max),
+        "PR_tail_max": up(PR_tail_max),
+        "PR_tail_uniform": up(PR_tail_uniform),
         "parameters": {
             "dps": 200,
             "X0": "3/10",
@@ -440,12 +507,14 @@ def main():
             "PR_intervals": 300,
             "PR_finite_domain": ["Y1", "1000"],
             "PR_tail_domain": ["1000", "+inf"],
+            "PR_tail_log_power": 60,
         },
-        "A_max": A_max.str(60, radius=False),
-        "U": U_box.str(60, radius=False),
-        "U_S": U_S.str(60, radius=False),
-        "K": K.str(60, radius=False),
-        "N4_00": N400.str(60, radius=False),
+        "A_max": up(A_max),
+        "U": up(U_box),
+        "U_S_computed": up(U_S_c),
+        "U_S": up(U_S),
+        "K": up(K),
+        "N4_00": down(N400),
     }
     payload["sha256"] = canonical_hash(payload)
     with open(args.out, "w", encoding="utf-8") as fh:
