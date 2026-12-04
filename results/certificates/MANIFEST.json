@@ -10,10 +10,10 @@
    "version": "1.1"
   },
   {
-   "artifact_commit": "a2d75b14e8b72497c17b14ac7faa6ce7a643dba1",
-   "canonical_sha256": "49f18e1fb840e5dd485040a662cac99c666f78fb83ce9868c02bd04560c165f4",
-   "code_commit": "412a89f5c3d37281bd7c68f7b61df85c972a4753",
-   "file_sha256": "d3f2ad8cd4ce81093fec72c1fdd0309db80a4781a18f8743994e8fd3d6cec08e",
+   "artifact_commit": "6a1b3dc69c9fe5badc92f6d1558c34888b196853",
+   "canonical_sha256": "50d59ddd9963235d674937f1e7773a94b2631dc387fa1a08ca1d08ae3372c5c7",
+   "code_commit": "0c11ff56d0cdaf82f575ecf48bdf10d484e66133",
+   "file_sha256": "b43cc951445fe1d00169ee702971ecdd1b452ef3c342c7ae9a98fa1f0dc5b62f",
    "path": "results/certificates/f4_near_zero_cover.json",
    "schema": "f4-near-zero-cover",
    "version": "1.0"
@@ -87,6 +87,6 @@
  ],
  "note": "artifact_commit e' il commit che contiene il file; code_commit e' il commit del codice dichiarato dal certificato (null per gli intermedi senza provenienza). 'artifacts' copre i sei artefatti della catena corrente [0,+inf); 'historical' elenca i JSON intermedi/storici, non usati dai checker finali.",
  "schema": "f4-artifact-manifest",
- "sha256": "4a9c3f9913866adfb9d39a4b98797ac248f122f03d79b0e226367f3b828d9a76",
+ "sha256": "de60ba437012ac87b0969f8291be5ef9fd8abe3ba1ba5ab4698140adb50925b2",
  "version": "1.1"
 }
