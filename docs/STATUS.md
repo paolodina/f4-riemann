@@ -488,13 +488,15 @@ asintotica), si otterrebbe
 \[
 f_4(s)(t)>0\qquad\forall t\in[0,1].
 \]
-**Coda propagata.** `certify_f4_local.py` maggiora ora le derivate
-`0..8` della coda con `T_r<10^{-1000}` (uniforme su `[0.01,0.2]`) e
-propaga il contributo a `f_4` con il gradiente intervallare sulla box
-`s_r±T_r`: termine `<10^{-3397}` con fattore di sicurezza 100. Il claim
-`[0,1]` è quindi incondizionato rispetto alla coda; resta solo il
-fattore di variazione sulla cella, numericamente irrilevante. Resta
-inoltre la coda `t\ge1` (bound crude per `x\ge1`).
+**Coda propagata, con una condizione residua.** `certify_f4_local.py`
+maggiora le derivate `0..8` della coda con `T_r<10^{-1000}` (uniforme su
+`[0.01,0.2]`) e propaga il contributo a `f_4` con il gradiente
+intervallare sulla box `s_r(t0)±T_r`: termine `<10^{-3397}` con fattore
+di sicurezza 100. Il fattore 100 copre la variazione di `s` lungo la
+cella ma non è ancora dimostrato: per chiudere serve un enclosure
+`S_r(I)` delle derivate su tutta la cella e il gradiente sulla box
+`S_r(I)±T_r`, senza fattore. Il claim `[0,1]` è quindi **quasi chiuso**
+(condizione tecnica residua); la coda `t\ge1` resta aperta.
 
 ---
 
@@ -566,7 +568,8 @@ inoltre la coda `t\ge1` (bound crude per `x\ge1`).
 - [x] compatto `[0.01,0.2]`: 190 celle dirette, minimo lower `5.04e-46`.
 - [x] `f4(s)>0` su `[0,1]` (unione di `[0,0.01]`, `[0.01,0.2]`,
       `[0.2,1]`); coda theta propagata alle 8 derivate e a `f4`
-      (`T_r<1e-1000`, contributo `<1e-3397`).
+      (`T_r<1e-1000`, contributo `<1e-3397`), **quasi chiuso**: manca
+      il gradiente uniforme sulla box allargata alla cella.
 - [x] bound rigoroso della coda `n>40` per `E_0` (`n>7 <1e-485`).
 - [ ] lemma asintotico completo (coda `s−s_1`).
 - [ ] monotonia/asintotica per `t≥T` dimostrata.
