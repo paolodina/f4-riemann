@@ -30,6 +30,7 @@ hash-bound files, certificates, manifest, logs, or audit reports.
       `M4_DERIVATION.md`.
 - [x] Translated `README.md` into English and updated the status to
       `v0.1.1` (audits closed, paper complete, current chain).
+- [x] Translated and updated `docs/STATUS.md` to the `v0.1.1` state.
 
 ## To do
 
@@ -38,7 +39,6 @@ hash-bound files, certificates, manifest, logs, or audit reports.
 - [ ] Update the status sections of `docs/TRUSTED_CORE.md` and
       `docs/M4_DERIVATION.md` to the `v0.1.1` state (they are already
       in English, but still describe the pre-audit state).
-- [ ] Translate and update `docs/STATUS.md`.
 - [ ] Translate and update `docs/MATHEMATICS.md`,
       `docs/COMPUTATIONAL_METHOD.md`, `docs/OPEN_ISSUES.md`, and
       `docs/PROOF_STRUCTURE.md`.
