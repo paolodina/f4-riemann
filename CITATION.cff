@@ -10,8 +10,8 @@ abstract: >-
   documentation, certificates, and data are licensed under CC BY 4.0.
 authors:
   - name: "Paolo E Basta"
-date-released: 2026-12-04
-version: "0.1.1"
+date-released: 2026-12-05
+version: "1.0.0"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/paolodina/f4-riemann"
 keywords:
