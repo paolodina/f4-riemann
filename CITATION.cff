@@ -12,6 +12,7 @@ authors:
   - name: "Paolo E Basta"
 date-released: 2026-12-05
 version: "1.0.0"
+doi: "10.5281/zenodo.24867333"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/paolodina/f4-riemann"
 keywords:

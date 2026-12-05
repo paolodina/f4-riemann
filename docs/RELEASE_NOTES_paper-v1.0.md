@@ -3,7 +3,9 @@
 **Tag:** annotated `paper-v1.0`
 **Date:** 2026-12-05
 **Author:** Paolo E Basta (pseudonym)
-**DOI:** to be minted on Zenodo for this release
+**DOI (version):** [10.5281/zenodo.24867333](https://doi.org/10.5281/zenodo.24867333)
+**Concept DOI:** [10.5281/zenodo.24867332](https://doi.org/10.5281/zenodo.24867332)
+**Zenodo record:** <https://zenodo.org/records/24867333>
 
 ## What is released
 
@@ -48,8 +50,11 @@ verification, and no implication for the Riemann Hypothesis is claimed.
 
 ## Citation
 
-Use `CITATION.cff`. After the Zenodo release, the DOI will be added to
-`CITATION.cff` and to this note.
+Use `CITATION.cff`, which records the version DOI
+[10.5281/zenodo.24867333](https://doi.org/10.5281/zenodo.24867333). The
+concept DOI
+[10.5281/zenodo.24867332](https://doi.org/10.5281/zenodo.24867332)
+always points to the latest version.
 
 ## Audit references
 

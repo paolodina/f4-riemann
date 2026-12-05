@@ -23,6 +23,8 @@ $$
   40 pages, English.
 - **Sources:** [`docs/paper/manuscript/`](docs/paper/manuscript/).
 - **Release notes:** [`paper-v1.0`](docs/RELEASE_NOTES_paper-v1.0.md).
+- **DOI:** [10.5281/zenodo.24867333](https://doi.org/10.5281/zenodo.24867333)
+  (concept DOI: [10.5281/zenodo.24867332](https://doi.org/10.5281/zenodo.24867332)).
 
 > **Status (2026-12-05).** Computer-assisted result in Arb/acb:
 > $f_4(s)(t)>0$ for every $t\ge0$, proved in four regions —
@@ -37,7 +39,8 @@ $$
 > `docs/RELEASE_NOTES_v0.1.1.md`). The paper is complete (40 pages,
 > English): see the [PDF](docs/paper/f4_positivity.pdf) or the
 > [sources](docs/paper/manuscript/); the paper release is
-> `paper-v1.0`.
+> `paper-v1.0`, archived on Zenodo under DOI
+> [10.5281/zenodo.24867333](https://doi.org/10.5281/zenodo.24867333).
 > **No implication for the Riemann Hypothesis is known or claimed.**
 >
 > **Note (2026-12-04).** A proof of RH was announced and formalized in

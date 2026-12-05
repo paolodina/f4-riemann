@@ -2,11 +2,12 @@
 
 **Date:** 2026-12-04 (updated 2026-12-05)
 **Status:** paper complete and released as `paper-v1.0` (40 pages,
-English); v1 and delta audits closed; computational release `v0.1.1`.
-**Current decision:** publication is complete except for the GitHub
-release and the Zenodo DOI. No changes to code, certificates,
-manifest, logs, or audit reports. `v0.1.1` remains the audited
-computational target.
+English), with GitHub release and Zenodo DOI; v1 and delta audits
+closed; computational release `v0.1.1`.
+**Current decision:** publication is complete; only optional steps
+(GitHub Pages, arXiv/journal submission, second audit) remain. No
+changes to code, certificates, manifest, logs, or audit reports.
+`v0.1.1` remains the audited computational target.
 
 ## Principles
 
@@ -79,21 +80,24 @@ no changes to code, certificates, or manifest.
 `docs/paper/f4_positivity.pdf`; the GitHub/Zenodo release and DOI are
 handled in M3.
 
-### M3 — Archiving and publication (in progress)
+### M3 — Archiving and publication (completed)
 
-**Status (2026-12-05):** the paper tag and release metadata are done;
-the GitHub release and the Zenodo DOI are pending.
+**Status (2026-12-05):** complete. The GitHub release and the Zenodo
+record are public; version DOI
+[10.5281/zenodo.24867333](https://doi.org/10.5281/zenodo.24867333),
+concept DOI
+[10.5281/zenodo.24867332](https://doi.org/10.5281/zenodo.24867332).
 
 **Goal:** a citable, archived version. arXiv and journal submission are
 optional.
 
 - [x] Tag the manuscript `paper-v1.0` (annotated, commit `1af5ebf`).
-- [ ] Confirm that the GitHub repository is public, so Zenodo can
+- [x] Confirm that the GitHub repository is public, so Zenodo can
   archive its releases.
-- [ ] Create a GitHub release for `paper-v1.0` containing
+- [x] Create a GitHub release for `paper-v1.0` containing
   `docs/paper/f4_positivity.pdf`, the paper sources, the code, the
   certificates, and the audit reports.
-- [ ] Connect Zenodo to the repository and mint a DOI for the release.
+- [x] Connect Zenodo to the repository and mint a DOI for the release.
 - [x] Include `LICENSE` (Apache-2.0 for code), `LICENSE-docs` and
   `LICENSE-data` (CC BY 4.0), `NOTICE`, and `CITATION.cff`; keep the
   author name `Paolo E Basta` in all of them.
@@ -103,7 +107,7 @@ optional.
 - [ ] Optional second audit by a human or another provider, if required
   by a venue or reviewer.
 
-**Gate:** tagged GitHub release with a Zenodo DOI; the result is
+**Gate:** met: tagged GitHub release with a Zenodo DOI; the result is
 citable without arXiv.
 
 ### M4 — RH programme (separate)

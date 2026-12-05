@@ -1,7 +1,9 @@
 # Manuscript — positivity of the fourth Laguerre iterate
 
 **Status (2026-12-05):** complete and final. The manuscript is 40 pages,
-in English, and corresponds to the paper release `paper-v1.0`. The
+in English, and corresponds to the paper release `paper-v1.0`, archived
+on Zenodo under DOI
+[10.5281/zenodo.24867333](https://doi.org/10.5281/zenodo.24867333). The
 compiled PDF is mirrored at
 [`../f4_positivity.pdf`](../f4_positivity.pdf). The computational
 artifacts are those of release `v0.1.1` (v2 certificates, audited target

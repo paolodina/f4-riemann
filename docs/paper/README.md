@@ -14,8 +14,9 @@ Rules:
   in `docs/audit/2026-12-04_delta_audit_report.md`). The residual
   conditions remain; the definitive values are those of the v2 target.
   The manuscript is released as `paper-v1.0`: bibliography verified,
-  metadata and “Draft” removal completed; the GitHub release and
-  Zenodo DOI remain.
+  metadata and “Draft” removal completed; the GitHub release is public
+  and the Zenodo DOI is
+  [10.5281/zenodo.24867333](https://doi.org/10.5281/zenodo.24867333).
 - **No changes to the target:** files here are post-target and do not
   change certificates, checkers, or manifest.
 - **No RH claim:** the paper presents \(f_4>0\) as a standalone result;

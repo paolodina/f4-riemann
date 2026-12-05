@@ -763,6 +763,7 @@ The historical plan was:
 5. develop an analytic proof for the tail \(t\ge T\) (done 2026-12-04
    with the dominance certificate, see §16).
 
-All five steps are complete. The paper is released as `paper-v1.0`;
-the remaining publication steps are the GitHub release and the Zenodo
-DOI. A formal verification is a separate project.
+All five steps are complete. The paper is released as `paper-v1.0`,
+with a public GitHub release and Zenodo DOI
+[10.5281/zenodo.24867333](https://doi.org/10.5281/zenodo.24867333). A
+formal verification is a separate project.
