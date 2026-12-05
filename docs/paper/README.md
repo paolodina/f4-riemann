@@ -31,7 +31,9 @@ Rules:
 | `manuscript/` | LaTeX sources (sections, appendices, `refs.bib`, `Makefile`) |
 
 The paper is built with `make` (or `make arxiv`) from
-`docs/paper/manuscript/`.
+`docs/paper/manuscript/`. The compiled PDF is mirrored at
+[`f4_positivity.pdf`](f4_positivity.pdf); it is regenerated at releases
+and attached to the GitHub/Zenodo release.
 
 ## Editorial principles
 
