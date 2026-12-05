@@ -1,53 +1,62 @@
-# COMPUTATIONAL_METHOD — Certificazione computazionale della positività di f4
+# COMPUTATIONAL_METHOD — computational certification of the positivity of f4
 
-> **Aggiornamento 2026-12-03.** I tre run principali sono stati riprodotti; log
-> in `results/logs/`. Stato consolidato e correzioni: [`STATUS.md`](STATUS.md).
+> **Update 2026-12-05.** The current chain is the four-region proof with
+> six artifacts, audited at release `v0.1.1` (v1 and delta audits
+> closed). This document describes the method, including its historical
+> development; the consolidated state and the verification record are
+> in [`STATUS.md`](STATUS.md). Some sections record the 2026-12-03
+> state and are marked as historical.
 
-## 1. Obiettivo
+## 1. Objective
 
-Questo documento descrive il metodo numerico utilizzato per investigare e certificare:
+This document describes the numerical method used to investigate and
+certify
 
 \[
 f_4(t)>0.
 \]
 
-Il metodo combina:
+The method combines:
 
 - Python;
 - python-flint / Arb;
-- aritmetica intervallare a precisione arbitraria;
-- sviluppo di Taylor;
-- maggioranti analitici;
-- stime di Cauchy;
-- suddivisione adattiva degli intervalli.
+- arbitrary-precision interval arithmetic;
+- Taylor expansion;
+- analytic majorants;
+- Cauchy estimates;
+- adaptive interval subdivision.
 
-L'obiettivo non è semplicemente valutare \(f_4\) in molti punti, ma ottenere un limite inferiore rigoroso e strettamente positivo su interi intervalli.
+The objective is not merely to evaluate \(f_4\) at many points, but to
+obtain a rigorous, strictly positive lower bound on entire intervals.
 
 ---
 
-## 2. Ambiente computazionale
+## 2. Computational environment
 
-La libreria numerica principale è Arb, utilizzata attraverso Python.
+The main numerical library is Arb, used through Python.
 
-Configurazione riportata nell'ultima esecuzione:
+Configuration of the near-zero run:
 
 ```python
 ctx.dps = 800
 ```
 
-La precisione è quindi di 800 cifre decimali.
+The precision is therefore 800 decimal digits. The other regions use
+`dps=220` (compact and vector), `dps=200` (dominance), and `dps=220`
+(shift); the trusted-core note records the exact settings.
 
-L'aritmetica intervallare permette di rappresentare numeri reali mediante intervalli con arrotondamento controllato.
+Interval arithmetic represents real numbers by intervals with
+controlled rounding. A positive interval certifies positivity only if
+its lower endpoint is strictly positive.
 
-Un intervallo positivo certifica la positività soltanto se il suo estremo inferiore è strettamente maggiore di zero.
-
-La precisione elevata è necessaria perché le derivate di ordine elevato e gli iterati di Laguerre coinvolgono cancellazioni numeriche importanti.
+High precision is needed because high-order derivatives and Laguerre
+iterates involve substantial numerical cancellation.
 
 ---
 
-## 3. Calcolo delle derivate del kernel theta
+## 3. Computing the derivatives of the theta kernel
 
-Si parte dalla ricorrenza:
+Start from the recurrence
 
 \[
 Q_0(y)=2y-3,
@@ -57,30 +66,28 @@ Q_0(y)=2y-3,
 Q_{k+1}(y)=4yQ_k'(y)+(5-4y)Q_k(y).
 \]
 
-L'implementazione utilizzata rappresenta ogni polinomio come una lista di coefficienti.
-
-La ricorrenza implementata è:
+The implementation represents each polynomial as a list of
+coefficients. The recurrence is implemented as
 
 ```python
 new[j] += (4*j+5)*v
 new[j+1] -= 4*v
 ```
 
-Per un coefficiente \(v\) di \(y^j\), questa formula genera i contributi:
+For a coefficient \(v\) of \(y^j\), this gives
 
 \[
 (4j+5)v\,y^j-4v\,y^{j+1}.
 \]
 
-La ricorrenza è coerente con quella analitica.
-
-Un controllo elementare è:
+The recurrence is consistent with the analytic one. An elementary check
+is
 
 \[
 Q_1(y)=-8y^2+30y-15.
 \]
 
-Le derivate nel punto zero sono calcolate tramite:
+Derivatives at zero are computed by
 
 \[
 \Phi^{(k)}(0)=
@@ -88,7 +95,7 @@ Le derivate nel punto zero sono calcolate tramite:
 \pi n^2e^{-\pi n^2}Q_k(\pi n^2).
 \]
 
-Per la serie di \(s(t)\):
+For the series of \(s(t)\),
 
 \[
 a_j=\frac{\Phi^{(2j)}(0)}{(2j)!}.
@@ -96,51 +103,49 @@ a_j=\frac{\Phi^{(2j)}(0)}{(2j)!}.
 
 ---
 
-## 4. Troncamento della serie theta
+## 4. Truncation of the theta series
 
-La serie infinita viene troncata a un numero finito di termini.
-
-Il numero di termini utilizzato nell'ultima configurazione della certificazione principale è:
+The infinite series is truncated to a finite number of terms. The
+number used in the main near-zero configuration is
 
 ```python
 N_THETA = 50
 ```
 
-La parte non calcolata viene controllata tramite un maggiorante analitico.
+The uncomputed part is controlled by an analytic majorant.
 
-Si definisce:
+Define
 
 \[
 C_k=\sum_j |q_{k,j}|,
 \]
 
-dove \(q_{k,j}\) sono i coefficienti di \(Q_k\).
-
-Per \(y\geq1\):
+where \(q_{k,j}\) are the coefficients of \(Q_k\). For \(y\ge1\),
 
 \[
-|Q_k(y)|\leq C_k y^{k+1}.
+|Q_k(y)|\le C_k y^{k+1}.
 \]
 
-Di conseguenza, il valore assoluto del termine della serie può essere maggiorato usando una quantità proporzionale a:
+Consequently, the absolute value of a series term is bounded by a
+quantity proportional to
 
 \[
 \pi^{k+2}n^{2k+4}e^{-\pi n^2}.
 \]
 
-Definendo:
+With
 
 \[
-p=2k+4,
+p=2k+4
 \]
 
-e:
+and
 
 \[
 n_0=N_{\mathrm{THETA}}+1,
 \]
 
-il primo termine della maggiorazione è:
+the first term of the majorant is
 
 \[
 B_{n_0}
@@ -148,7 +153,7 @@ B_{n_0}
 C_k\pi^{k+2}n_0^p e^{-\pi n_0^2}.
 \]
 
-Il rapporto tra due termini consecutivi del maggiorante è:
+The ratio of two consecutive majorant terms is
 
 \[
 r_n=
@@ -156,52 +161,52 @@ r_n=
 e^{-\pi(2n+1)}.
 \]
 
-Se il rapporto è decrescente e inferiore a uno a partire da \(n_0\), si può utilizzare:
+If the ratio is decreasing and below one starting from \(n_0\), then
 
 \[
 \boxed{
-R_k\leq
+R_k\le
 \frac{B_{n_0}}{1-r_{n_0}}
 }
 \]
 
-Questo è il principio utilizzato per maggiorare la coda della serie theta.
+This is the principle used to bound the tail of the theta series.
 
-### Problema riscontrato con N_THETA = 20
+### The `N_THETA = 20` issue
 
-La configurazione iniziale con 20 termini produceva maggioranti della coda troppo larghi per gli ordini di derivazione più elevati.
+The initial configuration with 20 terms produced tail majorants that
+were too wide at the highest derivative orders. In particular, the
+diagnostic checks of the Taylor coefficients showed that the tail
+contribution could exceed the Cauchy majorant. This did not prove that
+the series diverged or that the coefficients were wrong; it indicated
+that the tail control was insufficient.
 
-In particolare, i controlli diagnostici dei coefficienti di Taylor mostravano che il contributo della coda poteva superare il maggiorante di Cauchy.
-
-Questo non dimostrava che la serie fosse divergente o che i coefficienti fossero errati: indicava che il controllo della coda era insufficiente.
-
-Portando:
+With
 
 ```python
 N_THETA = 50
 ```
 
-i rapporti diagnostici sono diventati estremamente piccoli.
+the diagnostic ratios became extremely small. Reported examples:
 
-Esempi riportati:
-
-| Indice j | Rapporto tail/derivative |
+| Index j | tail/derivative ratio |
 |---:|---:|
-| 80 | circa \(6.18\cdot10^{-2959}\) |
-| 100 | circa \(9.915317\cdot10^{-2818}\) |
-| 110 | circa \(8.202005\cdot10^{-2748}\) |
-| 120 | circa \(7.490165\cdot10^{-2678}\) |
-| 140 | circa \(1.01\cdot10^{-2537}\) |
-| 160 | circa \(4.75\cdot10^{-2399}\) |
-| 168 | circa \(1.94\cdot10^{-2343}\) |
+| 80 | about \(6.18\cdot10^{-2959}\) |
+| 100 | about \(9.915317\cdot10^{-2818}\) |
+| 110 | about \(8.202005\cdot10^{-2748}\) |
+| 120 | about \(7.490165\cdot10^{-2678}\) |
+| 140 | about \(1.01\cdot10^{-2537}\) |
+| 160 | about \(4.75\cdot10^{-2399}\) |
+| 168 | about \(1.94\cdot10^{-2343}\) |
 
-Questi valori sono diagnostici e devono essere riprodotti verificando il codice effettivo.
+These values are diagnostic and must be reproduced by running the
+actual code.
 
 ---
 
-## 5. Coefficienti della serie di Taylor
+## 5. Taylor coefficients
 
-I coefficienti vengono costruiti come intervalli Arb:
+The coefficients are constructed as Arb intervals:
 
 \[
 a_j=
@@ -214,23 +219,22 @@ a_j=
 \right),
 \]
 
-dove \(\varepsilon_j\) rappresenta l'intervallo che contiene la coda della serie.
+where \(\varepsilon_j\) is the interval containing the tail. The goal is
+to obtain intervals that rigorously contain the exact coefficients.
 
-L'obiettivo è ottenere intervalli che contengano rigorosamente i coefficienti esatti.
-
-Una volta costruita la serie:
-
-\[
-s(t)=\sum_{j=0}^{J}a_jt^j+\text{resto},
-\]
-
-si applica iterativamente l'operatore:
+Once the series
 
 \[
-L[g]=(g')^2-gg''.
+s(t)=\sum_{j=0}^{J}a_jt^j+\text{remainder}
 \]
 
-La funzione utilizzata nello script è:
+is built, the operator
+
+\[
+L[g]=(g')^2-gg''
+\]
+
+is applied iteratively. The function used in the script is
 
 ```python
 def L(g):
@@ -238,59 +242,59 @@ def L(g):
     return gp**2 - g*gp.derivative()
 ```
 
-Il calcolo avviene mediante operazioni sulle serie di potenze con coefficienti Arb.
+The computation is performed by power-series operations with Arb
+coefficients.
 
 ---
 
-## 6. Maggiorante complesso della funzione iniziale
+## 6. Complex majorant of the initial function
 
-Per controllare il resto della serie di Taylor si utilizza un maggiorante di \(\Phi\) su un disco complesso.
-
-Per:
+To control the Taylor remainder, one uses a majorant of \(\Phi\) on a
+complex disk. For
 
 \[
-|z|\leq\rho,
+|z|\le\rho,
 \]
 
-si ha:
+one has
 
 \[
 \operatorname{Re}(e^{4z})
-\geq e^{-4\rho}\cos(4\rho).
+\ge e^{-4\rho}\cos(4\rho).
 \]
 
-Si definisce:
+Define
 
 \[
 A(\rho)=e^{-4\rho}\cos(4\rho).
 \]
 
-Quando \(4\rho<\pi/2\) (in particolare \(A(\rho)>0\)), il termine
-esponenziale soddisfa:
+When \(4\rho<\pi/2\) (in particular \(A(\rho)>0\)), the exponential term
+satisfies
 
 \[
 |e^{-\pi n^2e^{4z}}|
-\leq e^{-\pi n^2 A(\rho)}.
+\le e^{-\pi n^2A(\rho)}.
 \]
 
-Il codice controlla esplicitamente \(4\rho<\pi/2\): \(A(\rho)>0\) da solo non
-basta, perché \(A\) è positivo anche per \(3\pi/8<\rho<5\pi/8\), dove la
-disuguaglianza fallisce.
+The code checks \(4\rho<\pi/2\) explicitly: \(A(\rho)>0\) alone is not
+enough, because \(A\) is also positive for \(3\pi/8<\rho<5\pi/8\), where
+the inequality fails.
 
-Inoltre:
+Moreover,
 
 \[
-|e^{5z}|\leq e^{5\rho}.
+|e^{5z}|\le e^{5\rho}.
 \]
 
-Utilizzando:
+Using
 
 \[
 |2\pi n^2e^{4z}-3|
-\leq 2\pi n^2e^{4\rho}+3,
+\le 2\pi n^2e^{4\rho}+3,
 \]
 
-si ottiene il maggiorante:
+one obtains the majorant
 
 \[
 \boxed{
@@ -303,67 +307,68 @@ e^{5\rho-\pi n^2A(\rho)}
 }
 \]
 
-Questo maggiorante controlla:
+which controls
 
 \[
-|\Phi(z)|\leq M_\Phi(\rho).
+|\Phi(z)|\le M_\Phi(\rho).
 \]
 
-Nel codice la coda della somma viene ulteriormente maggiorata mediante una stima geometrica.
+In the code, the tail of the sum is further bounded by a geometric
+estimate.
 
-### Maggiorante riportato
+### Reported value
 
-Per:
+For
 
 \[
 \rho=0.30,
 \]
 
-è stato ottenuto:
+one obtains
 
 \[
 M_\Phi(0.30)\approx2929.156422.
 \]
 
-Questo valore è stato utilizzato come maggiorante per la funzione iniziale.
+This value is used as the majorant for the initial function.
 
 ---
 
-## 7. Trasformazione del maggiorante per s(t)
+## 7. Transforming the majorant for s(t)
 
-Ricordando:
+Recall
 
 \[
-s(t)=\Phi(\sqrt t),
+s(t)=\Phi(\sqrt t).
 \]
 
-si utilizza la relazione tra il disco in \(t\) e quello in \(x\):
+The relation between the disk in \(t\) and the disk in \(x\) is
 
 \[
-|t|\leq R
+|t|\le R
 \quad\Longrightarrow\quad
-|\sqrt t|\leq\sqrt R.
+|\sqrt t|\le\sqrt R.
 \]
 
-Nel caso considerato:
+In the near-zero case,
 
 \[
 R_{\mathrm{OUT}}=\rho_{\mathrm{OUT}}^2,
 \]
 
-con:
+with
 
 \[
 \rho_{\mathrm{OUT}}=0.30.
 \]
 
-Quindi:
+Hence
 
 \[
 R_{\mathrm{OUT}}=0.09.
 \]
 
-Per la circonferenza interna:
+For the inner disk,
 
 \[
 \rho_{\mathrm{IN}}=0.20,
@@ -373,7 +378,7 @@ Per la circonferenza interna:
 R_{\mathrm{IN}}=0.04.
 \]
 
-I parametri utilizzati sono:
+The parameters are
 
 ```python
 RHO_IN = arb("0.20")
@@ -383,15 +388,15 @@ R_IN = RHO_IN**2
 R_OUT = RHO_OUT**2
 ```
 
-Il maggiorante di Cauchy per i coefficienti di \(s\) è:
+The Cauchy majorant for the coefficients of \(s\) is
 
 \[
 \boxed{
-|a_j|\leq\frac{M_s}{R_{\mathrm{OUT}}^j}
+|a_j|\le\frac{M_s}{R_{\mathrm{OUT}}^j}
 }
 \]
 
-dove:
+where
 
 \[
 M_s=M_\Phi(\rho_{\mathrm{OUT}}).
@@ -399,24 +404,24 @@ M_s=M_\Phi(\rho_{\mathrm{OUT}}).
 
 ---
 
-## 8. Maggioranti delle derivate
+## 8. Derivative majorants
 
-Per un disco di raggio \(R_{\mathrm{OUT}}\), il maggiorante di Cauchy fornisce:
+On the inner disk, the Cauchy majorant gives
 
 \[
 |s^{(r)}(t)|
-\leq
+\le
 \frac{r!M_s}
 {(R_{\mathrm{OUT}}-R_{\mathrm{IN}})^r}
 \]
 
-per:
+for
 
 \[
-|t|\leq R_{\mathrm{IN}}.
+|t|\le R_{\mathrm{IN}}.
 \]
 
-Si inizializza quindi una lista di maggioranti:
+One initializes a list of majorants
 
 \[
 G[r]=
@@ -424,19 +429,19 @@ G[r]=
 {(R_{\mathrm{OUT}}-R_{\mathrm{IN}})^r}.
 \]
 
-Nell'implementazione:
+In the implementation:
 
 ```python
 G[r] = factorial(r) * M / (R_OUT - R_IN)**r
 ```
 
-La lista viene propagata attraverso gli operatori di Laguerre.
+The list is propagated through the Laguerre operators.
 
 ---
 
-## 9. Propagazione dei maggioranti attraverso Laguerre
+## 9. Propagating majorants through Laguerre
 
-Si utilizza la formula:
+Use the formula
 
 \[
 (L[g])^{(n)}
@@ -450,12 +455,12 @@ g^{(i)}g^{(n-i+2)}
 \right].
 \]
 
-Applicando la disuguaglianza triangolare:
+By the triangle inequality,
 
 \[
 \boxed{
 |(L[g])^{(n)}|
-\leq
+\le
 \sum_{i=0}^{n}
 \binom ni
 \left(
@@ -466,9 +471,9 @@ Applicando la disuguaglianza triangolare:
 }
 \]
 
-Questa formula viene implementata per propagare i maggioranti delle derivate.
+This formula propagates the derivative majorants.
 
-La configurazione riportata utilizza:
+The reported configuration uses
 
 ```python
 K = 160
@@ -476,17 +481,15 @@ J_MAX = K + 8
 MAX_K = 2 * J_MAX
 ```
 
-La lista iniziale ha lunghezza 9, corrispondente alle derivate da 0 a 8.
-
-Dopo ogni applicazione di Laguerre la lunghezza viene ridotta di due:
+The initial list has length 9, corresponding to derivatives 0 through
+8. After each Laguerre application the length decreases by two:
 
 ```text
 9 → 7 → 5 → 3 → 1
 ```
 
-Alla fine si ottiene un maggiorante per il valore assoluto di \(f_4\) sul disco interno.
-
-Il valore riportato nell'ultima esecuzione è:
+The final value is a majorant for the absolute value of \(f_4\) on the
+inner disk. The reported value is
 
 \[
 \boxed{
@@ -494,26 +497,26 @@ M_4\approx1.5171716740070136\cdot10^{112}
 }
 \]
 
-Questo è un maggiorante molto ampio, non una stima del valore effettivo di \(f_4\).
-
-La sua utilità consiste nel fornire un controllo del resto e delle derivate.
+This is a very wide majorant, not an estimate of the actual value of
+\(f_4\). Its purpose is to control the remainder and the derivatives.
 
 ---
 
-## 10. Sviluppo di Taylor traslato
+## 10. Shifted Taylor expansion
 
-Per certificare la positività su un intervallo reale non è sufficiente valutare la serie soltanto attorno a zero.
+To certify positivity on a real interval, evaluating the series only
+around zero is not enough.
 
-Il codice calcola una volta il polinomio di Taylor \(P_K\) di \(f_4\) in 0.
-Per ogni intervallo \([A,B]\) lo riscrive nel centro \(c=(A+B)/2\) mediante
-traslazione algebrica:
+The code computes once the Taylor polynomial \(P_K\) of \(f_4\) at 0.
+For each interval \([A,B]\), it rewrites this polynomial at the centre
+\(c=(A+B)/2\) by algebraic translation:
 
 \[
 P_K(c+h)=\sum_{k=0}^{K}d_kh^k,
 \]
 
-e maggiora la variazione \(\sum_{k=1}^{K}|d_k|r^k\) su \(|h|\le r=(B-A)/2\).
-Il resto è quello globale
+and bounds the variation \(\sum_{k=1}^{K}|d_k|r^k\) on \(|h|\le r=(B-A)/2\).
+The remainder is the global one,
 
 \[
 |f_4(t)-P_K(t)|\le
@@ -521,20 +524,20 @@ M_4\left(\frac{T}{R_{\mathrm{IN}}}\right)^{K+1}
 \frac{1}{1-T/R_{\mathrm{IN}}},
 \]
 
-valido su \([0,T]\) e quindi su ogni foglia. I coefficienti \(d_k\) **non**
-sono \(f_4^{(k)}(c)/k!\): sono i coefficienti del polinomio globale \(P_K\)
-riscritto nel centro.
+valid on \([0,T]\) and hence on every leaf. The coefficients \(d_k\)
+are **not** \(f_4^{(k)}(c)/k!\): they are the coefficients of the global
+polynomial \(P_K\) rewritten at the centre.
 
-La positività è certificata se il limite inferiore di
-\(P_K(c+h)+R_K(h)\) resta strettamente positivo su tutto l'intervallo.
-
-La suddivisione adattiva permette di ridurre il raggio locale quando il limite inferiore non è sufficientemente netto.
+Positivity is certified if the lower bound of
+\(P_K(c+h)+R_K(h)\) remains strictly positive on the whole interval.
+Adaptive subdivision reduces the local radius when the lower bound is
+not sufficiently sharp.
 
 ---
 
-## 11. Configurazione della certificazione principale
+## 11. Main certification configuration
 
-L'ultima configurazione riportata per `certify_f4_full_interval.py` è:
+The reported configuration of `certify_f4_full_interval.py` is
 
 ```python
 ctx.dps = 800
@@ -557,83 +560,85 @@ N_CAUCHY = 100
 ctx.cap = J_MAX + 1
 ```
 
-Questi parametri devono essere conservati nella versione di riferimento dello script, salvo modifiche documentate e validate.
+These parameters must be preserved in the reference version of the
+script, unless changes are documented and validated.
 
 ---
 
-## 12. Risultato della certificazione su [0, 0.01]
+## 12. Result of the certification on [0, 0.01]
 
-L'ultima esecuzione riportata ha prodotto:
+The reported run gives:
 
-| Quantità | Risultato |
+| Quantity | Result |
 |---|---:|
-| \(M_s\) | circa 2929.156422 |
-| \(M_4\) | circa \(1.51717\cdot10^{112}\) |
+| \(M_s\) | about 2929.156422 |
+| \(M_4\) | about \(1.51717\cdot10^{112}\) |
 | \(T/R_{\mathrm{IN}}\) | 0.25 |
-| Resto globale | circa \(2.36764\cdot10^{15}\) |
-| Intervalli elaborati | 15 |
-| Intervalli certificati | 8 |
-| Intervalli non certificati | 0 |
-| Minimo lower bound | circa \(9.89057\cdot10^{27}\) |
+| Global remainder | about \(2.36764\cdot10^{15}\) |
+| Processed intervals | 15 |
+| Certified intervals | 8 |
+| Uncertified intervals | 0 |
+| Minimum lower bound | about \(9.89057\cdot10^{27}\) |
 
-Il programma ha stampato:
+The program prints
 
 ```text
-POSITIVITA' CERTIFICATA SU [0, 0.01].
+POSITIVITY CERTIFIED ON [0, 0.01].
 ```
 
-Il risultato deve essere considerato una certificazione computazionale riportata dallo script, subordinata alla verifica della correttezza dell'implementazione.
-
-In particolare, occorre verificare che la suddivisione adattiva copra effettivamente tutto l'intervallo richiesto.
+The result is a computational certification reported by the script. It
+was later audited: the v1 audit independently reimplemented the
+majorant, the remainder, and the leaves; the delta audit confirmed the
+payloads. The adaptive subdivision covers the whole interval
+(`check_f4_near_zero_cover.py` verifies the ordered leaves).
 
 ---
 
-## 13. Altri risultati computazionali
+## 13. Other computational results
 
-### Vicino a zero
+### Near zero
 
-Lo script:
-
-`certify_f4_near_zero.py`
-
-ha riportato una certificazione su:
+`certify_f4_near_zero.py` reported a certification on
 
 \[
-[0,0.0005].
+[0,0.0005],
 \]
 
-Il limite inferiore riportato era circa:
+with lower bound about
 
 \[
 3.9019\cdot10^{30}.
 \]
 
-### Intervallo [0.0005, 0.01]
+This is a historical run with `N_THETA=20`; the current near-zero
+certificate is `f4_near_zero_cover.json` with `N_THETA=50` and eight
+leaves.
 
-Uno scan Taylor-Cauchy ha riportato 9500 intervalli certificati.
+### Interval [0.0005, 0.01]
 
-Il risultato dipende dal maggiorante calcolato da:
+A Taylor–Cauchy scan reported 9500 certified intervals. The result
+depends on the majorant computed by `certify_m0_complex_bound.py`
+(historical, coarser `M4`), and is conditional on `M4_BOUND`.
 
-`certify_m0_complex_bound.py`.
+### Interval [0.01, 0.2]
 
-### Intervallo [0.01, 0.2]
+**Update 2026-12-03.** The original claim is unsupported: source,
+method, parameters, and CSV are not recoverable. It was removed from the
+evidence and redone with a method valid beyond \(t\approx0.154\), where
+`A(ρ)` is no longer positive.
 
-**Aggiornamento 2026-12-03.** Il claim originale non è supportato: sorgente,
-metodo, parametri e CSV non sono recuperabili. Va rimosso dall'evidenza e
-rifatto con un metodo valido oltre `t≈0.154`, dove il maggiorante `A(ρ)` non è
-più positivo. Vedi `STATUS.md` §3, §4.6 e §4.11.
-
-**Aggiornamento 2026-12-04.** Il vecchio claim resta non supportato, ma un
-nuovo certificato indipendente copre ora l'intervallo: 190 celle Taylor-Cauchy
-in `results/certificates/f4_compact_001_02.json`, minimo lower
-`5.042783e-46`, verificato da `check_f4_compact.py --full`. Il certificato
-ha provenienza e hash propri; non riabilita il CSV storico.
+**Update 2026-12-04.** The old claim remains unsupported, but a new
+independent certificate covers the interval: 190 Taylor–Cauchy cells in
+`results/certificates/f4_compact_001_02.json`, minimum lower bound
+`5.042783e-46`, verified by `check_f4_compact.py --full`. The
+certificate has its own provenance and hash; it does not rehabilitate
+the historical CSV. It is part of the audited `v0.1.1` chain.
 
 ---
 
-## 14. Script coinvolti
+## 14. Scripts involved
 
-Gli script principali sono:
+The main scripts are
 
 ```text
 certify_f4_full_interval.py
@@ -672,8 +677,8 @@ build_manifest.py
 provenance.py
 ```
 
-Lo scan storico e i prototipi sono in `scripts/archive/` (vedi il README della
-cartella):
+The historical scan and prototypes are in `scripts/archive/` (see the
+README in that directory):
 
 ```text
 scripts/archive/scan_f4_positive.py
@@ -683,7 +688,7 @@ scripts/archive/f4_foo.py
 scripts/archive/fa.py
 ```
 
-File di risultato:
+Result files:
 
 ```text
 results/f4_scan_verified_0005_001.csv
@@ -692,72 +697,73 @@ results/f4_scan_0005_001.csv
 results/f4_scan.csv
 ```
 
-Non eliminare i file di risultato prima di averne verificato la provenienza.
+Do not delete result files before verifying their provenance.
 
 ---
 
-## 15. Riproducibilità
+## 15. Reproducibility
 
-Per riprodurre correttamente i risultati è necessario:
+To reproduce the results correctly:
 
-1. Recuperare i sorgenti esatti degli script.
-2. Verificare la versione di Python e python-flint.
-3. Verificare che i parametri siano quelli riportati.
-4. Eseguire gli script senza modifiche.
-5. Conservare stdout e stderr integrali.
-6. Verificare gli intervalli certificati uno per uno.
-7. Controllare che ogni operazione intervallare mantenga l'inclusione matematica.
-8. Confrontare i risultati con una seconda implementazione indipendente, almeno per i passaggi critici.
+1. recover the exact sources of the scripts;
+2. verify the Python and python-flint versions;
+3. verify that the parameters are those reported;
+4. run the scripts unmodified;
+5. preserve complete stdout and stderr;
+6. verify the certified intervals one by one;
+7. check that every interval operation preserves mathematical
+   inclusion;
+8. compare with an independent implementation, at least for the
+   critical steps.
 
-I risultati non devono essere considerati riproducibili soltanto perché lo script stampa un messaggio di successo.
-
----
-
-## 16. Limiti del metodo attuale
-
-> **Nota (2026-12-04).** Questa sezione descrive i limiti al 2026-12-03.
-> La coda \(t\to+\infty\) è ora coperta dal certificato di dominanza
-> `dominance_cover.json` (massimo prodotto `2.5239348418e-67`, coda
-> `4.7273098688e-766`), verificato da `check_dominance.py --tamper`.
-> Restano comunque l'audit indipendente e la validazione delle componenti
-> elencate qui sotto.
-
-Il metodo descritto permette di lavorare su intervalli compatti.
-
-Non fornisce ancora una dimostrazione per:
-
-\[
-t\to+\infty.
-\]
-
-Inoltre, i risultati attuali richiedono un audit indipendente delle seguenti componenti:
-
-- maggiorante della coda theta;
-- maggiorante complesso di \(\Phi\);
-- propagazione dei maggioranti attraverso gli operatori di Laguerre;
-- controllo del resto Taylor-Cauchy;
-- copertura della suddivisione adattiva;
-- correttezza delle operazioni Arb e della gestione della precisione.
+Results must not be considered reproducible merely because a script
+prints a success message.
 
 ---
 
-## 17. Obiettivo della prossima fase
+## 16. Limits of the method
 
-La priorità non è aumentare immediatamente il numero di intervalli.
+> **Update 2026-12-04.** This section described the limits at
+> 2026-12-03. The tail \(t\to+\infty\) is now covered by the dominance
+> certificate `dominance_cover.json` (maximum product
+> `2.5239348418e-67`, tail `4.7273098688e-766`), verified by
+> `check_dominance.py --tamper`. The v1 and delta audits are closed; the
+> residual conditions are listed in `STATUS.md`, `docs/audit/`, and the
+> paper.
 
-Occorre prima verificare matematicamente e computazionalmente il metodo esistente.
+The method works on compact intervals. It now also includes an analytic
+tail argument for \(t\ge1\). The following components remain part of
+the trusted computing base or of the residual conditions:
 
-Una volta validato:
+- the theta tail majorant;
+- the complex majorant of \(\Phi\);
+- the propagation of majorants through the Laguerre operators;
+- the Taylor–Cauchy remainder control;
+- the coverage of the adaptive subdivision;
+- the correctness of Arb operations and precision handling;
+- the analytic input (evenness, analyticity strip, singularity
+  location).
 
-1. riprodurre la certificazione su `[0, 0.01]` (fatto il 2026-12-03);
-2. rifare lo scan su `[0.01, 0.2]`: il claim precedente non è supportato dai
-   materiali recuperati (fatto il 2026-12-04 con il nuovo certificato
-   compatto, vedi §13);
-3. raccordare i risultati;
-4. estendere il dominio compatto;
-5. sviluppare una dimostrazione analitica per la coda \(t\geq T\) (fatto il
-   2026-12-04 con il certificato di dominanza, vedi §16).
+These are assumptions or audited components, not formal proofs.
 
-Solo dopo questi passaggi sarà possibile valutare una dimostrazione globale
-della positività di \(f_4\). **Aggiornamento 2026-12-04:** i punti 2 e 5
-sono stati completati dai certificati indicati; resta l'audit indipendente.
+---
+
+## 17. Next-phase objective
+
+The priority is no longer to increase the number of intervals. The
+existing chain is complete and audited; the remaining work is
+presentation and publication.
+
+The historical plan was:
+
+1. reproduce the certification on `[0, 0.01]` (done 2026-12-03);
+2. redo the scan on `[0.01, 0.2]` (done 2026-12-04 with the compact
+   certificate, see §13);
+3. match the results;
+4. extend the compact domain;
+5. develop an analytic proof for the tail \(t\ge T\) (done 2026-12-04
+   with the dominance certificate, see §16).
+
+All five steps are complete. The current priorities are the paper, the
+release, and the documentation; a formal verification is a separate
+project.
