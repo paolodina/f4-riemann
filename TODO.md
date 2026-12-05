@@ -28,13 +28,13 @@ hash-bound files, certificates, manifest, logs, or audit reports.
       kept the log summary as evidence, and flagged the already-English
       but stale status sections of `TRUSTED_CORE.md` and
       `M4_DERIVATION.md`.
+- [x] Translated `README.md` into English and updated the status to
+      `v0.1.1` (audits closed, paper complete, current chain).
 
 ## To do
 
 ### Public documentation
 
-- [ ] Translate `README.md` and update the audit status (it still says
-      the audit is pending).
 - [ ] Update the status sections of `docs/TRUSTED_CORE.md` and
       `docs/M4_DERIVATION.md` to the `v0.1.1` state (they are already
       in English, but still describe the pre-audit state).
