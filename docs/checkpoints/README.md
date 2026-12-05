@@ -1,44 +1,48 @@
-# docs/checkpoints — aggiornamenti numerati
+# docs/checkpoints — numbered updates
 
-Questa cartella conserva gli aggiornamenti numerati preparati durante il
-lavoro e passati all'LLM esterno (GPT) per la revisione. Sono uno
-**snapshot storico**, non parte della catena di certificazione.
+This directory preserves the numbered updates prepared during the work
+and passed to the external LLM (GPT) for review. They are a
+**historical snapshot**, not part of the certification chain.
 
-- `00`–`08`: contesto, paper di Sra, valutazione diretta, certificato
-  asintotico, questioni aperte, riproducibilità P4, contesto RH, bound
-  della coda, stima AD.
-- `09`–`19`: propagazione logaritmica, correzione dell'operatore,
-  bound uniforme di `E_0`, verifica simbolica, certificato Arb,
-  coda con derivate esatte, audit di monotonia, passo `E_0→E_1`,
-  massimo sui gradi.
-- `20`: catena completa sulla cella facile `[0.5,1]`.
-- `22`: copertura completa di `[0.2,1]`.
-- `23`: assemblatore della copertura e scoperta `f4(s1)<0` nel compatto.
-- `24`: shift locale `P4` a `x=0.27` e fattorizzazione di `N`.
-- `25`: export JSON dello shift e scan `0.22`–`0.26`.
+- `00`–`08`: context, Sra's paper, direct evaluation, asymptotic
+  certificate, open questions, P4 reproducibility, RH context, tail
+  bound, AD estimate.
+- `09`–`19`: logarithmic propagation, operator correction, uniform
+  `E_0` bound, symbolic check, Arb certificate, exact-derivative tail,
+  monotonicity audit, `E_0→E_1` step, maximum over degrees.
+- `20`: complete chain on the easy cell `[0.5,1]`.
+- `22`: complete cover of `[0.2,1]`.
+- `23`: cover assembler and discovery of `f4(s1)<0` in the compact
+  region.
+- `24`: local `P4` shift at `x=0.27` and factorization of `N`.
+- `25`: JSON export of the shift and scan `0.22`–`0.26`.
 
-La numerazione `21` è assente: il risultato della cella `[0.2,0.21]` è
-confluito direttamente nel `22`. I nuovi aggiornamenti vanno scritti qui
-con il numero successivo (`49_...`, `50_...`, ...).
+Number `21` is absent: the result for the cell `[0.2,0.21]` went
+directly into `22`. New updates should be written here with the next
+number (`49_...`, `50_...`, ...).
 
-I checkpoint `26`–`43` coprono la certificazione di `[0.2,1]`
-(vettoriale), il compatto `[0.01,0.2]`, la dominanza `[1,∞)` e le
-review 01–04. Il `44` chiude REVIEW_05: bound puntuale
-\(C_k e^{-3y}(y/Y_1)^k\), coda uniforme \(B_{\max}(\log y)^8\),
-prova esplicita del rapporto \(n\ge21\), costanti outward,
-certificati rigenerati, checker `check_dominance.py` portato a M1–M3,
-`MANIFEST.json` v1.1 e documentazione aggiornata.
+Checkpoints `26`–`43` cover the certification of `[0.2,1]` (vector
+method), the compact region `[0.01,0.2]`, dominance on `[1,∞)`, and
+reviews 01–04. `44` closes REVIEW_05: pointwise bound
+\(C_k e^{-3y}(y/Y_1)^k\), uniform tail \(B_{\max}(\log y)^8\), explicit
+ratio proof for \(n\ge21\), outward constants, regenerated
+certificates, `check_dominance.py` brought to M1–M3, `MANIFEST.json`
+v1.1, and updated documentation.
 
-Il `45` è l'aggiornamento strategico per GPT verso l'audit e il paper:
-stato dei certificati, punti aperti (M4, foglie adattive, `rlo/rhi`,
-griglia PR float) e domande su struttura del paper e rapporto con RH.
-Il `46` chiude i debiti pre-audit: trusted core, `rlo/rhi` corretto e
-rieseguito, foglie esportate, nota di derivazione M4. Il `47` chiude R1/R2
-di REVIEW_06 e congela il target pre-audit. Il `48` registra gli audit
-chiusi, la release `v0.1.1` e lo stato del paper.
+`45` is the strategic update for GPT towards the audit and the paper:
+certificate status, open points (M4, adaptive leaves, `rlo/rhi`, float
+PR grid), and questions on the paper structure and the RH relation.
+`46` closes the pre-audit debts: trusted core, corrected and rerun
+`rlo/rhi`, exported leaves, M4 derivation note. `47` closes R1/R2 of
+REVIEW_06 and freezes the pre-audit target. `48` records the closed
+audits, release `v0.1.1`, and the paper state.
 
-Alcuni checkpoint correggono esplicitamente i precedenti: il `10`
-corregge l'operatore del `09`, il `15` sostituisce il bound di Cauchy del
-`14` con le derivate esatte. In caso di dubbio vale il checkpoint più
-recente e, per la matematica, i documenti in `docs/` e i certificati in
-`results/`.
+Some checkpoints explicitly correct earlier ones: `10` corrects the
+operator of `09`, `15` replaces the Cauchy bound of `14` with exact
+derivatives. In case of doubt, the most recent checkpoint prevails; for
+the mathematics, the documents in `docs/` and the certificates in
+`results/` prevail.
+
+**Language note.** Historical development records in this directory
+are kept in Italian; the paper, certificates, and audit reports are in
+English.

@@ -37,6 +37,8 @@ hash-bound files, certificates, manifest, logs, or audit reports.
       the current four-region chain and the audited v0.1.1 status.
 - [x] Translated and updated `docs/OPEN_ISSUES.md` and
       `docs/PROOF_STRUCTURE.md`, marking the completed roadmap phases.
+- [x] Translated the index READMEs: `docs/paper/README.md`,
+      `docs/checkpoints/README.md`, `scripts/archive/README.md`.
 
 ## To do
 
@@ -47,8 +49,6 @@ hash-bound files, certificates, manifest, logs, or audit reports.
       in English, but still describe the pre-audit state).
 - [ ] Translate or summarize in English `docs/ASYMPTOTIC.md` and
       `docs/HANDOFF.md`, marking them as historical.
-- [ ] Translate `docs/paper/README.md`,
-      `docs/checkpoints/README.md`, and `scripts/archive/README.md`.
 - [ ] Decide whether to translate `docs/AUDIT_PROMPT_2026-12-04.md`, or
       keep it as historical evidence.
 - [ ] Check that no public document still says “audit pending” or that

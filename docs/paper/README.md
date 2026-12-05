@@ -1,56 +1,54 @@
-# docs/paper — preparazione del paper su \(f_4>0\)
+# docs/paper — preparation of the paper on \(f_4>0\)
 
-Questa cartella ospita la preparazione del paper, non la dimostrazione
-certificata. Regole:
+This directory holds the paper preparation, not the certified proof.
+Rules:
 
-- **Stato:** manoscritto completo (40 pagine, inglese), audit v1 e
-  delta chiusi, release `v0.1.1`. L'audit v1 del target
-  `audit-target-2026-12-04` (commit `3cc32ad`) ha chiuso con
-  “Proof survives with conditions”. F1/F2/F3 sono stati corretti in
-  `a447ac4`; i certificati sono stati rigenerati con payload numerici
-  invariati (`9993035`); il target v2 è
-  `audit-target-2026-12-04-v2` (peeled `aaaf04c`) e il delta audit è
-  chiuso con lo stesso verdetto (report in
-  `docs/audit/2026-12-04_delta_audit_report.md`). Restano le condizioni
-  residue dichiarate; i valori definitivi sono quelli del target v2.
-  Il manoscritto è pronto per la release: bibliografia verificata,
-  metadati e rimozione di “Draft” completati; restano la release
-  GitHub/Zenodo e il DOI.
-- **Nessuna modifica al target:** i file qui sono post-target e non
-  cambiano certificati, checker o manifest.
-- **Niente claim RH:** il paper presenta \(f_4>0\) come risultato
-  autonomo; qualsiasi relazione con RH va dichiarata come motivazione o
-  programma, non come conseguenza.
+- **Status:** manuscript complete (40 pages, English), v1 and delta
+  audits closed, release `v0.1.1`. The v1 audit of target
+  `audit-target-2026-12-04` (commit `3cc32ad`) closed with “Proof
+  survives with conditions”. F1/F2/F3 were fixed in `a447ac4`; the
+  certificates were regenerated with unchanged numerical payloads
+  (`9993035`); the v2 target is `audit-target-2026-12-04-v2` (peeled
+  `aaaf04c`), and the delta audit closed with the same verdict (report
+  in `docs/audit/2026-12-04_delta_audit_report.md`). The residual
+  conditions remain; the definitive values are those of the v2 target.
+  The manuscript is release-ready: bibliography verified, metadata and
+  “Draft” removal completed; the GitHub/Zenodo release and DOI remain.
+- **No changes to the target:** files here are post-target and do not
+  change certificates, checkers, or manifest.
+- **No RH claim:** the paper presents \(f_4>0\) as a standalone result;
+  any relation to RH must be stated as motivation or programme, not as a
+  consequence.
 
-## File
+## Files
 
-| File | Contenuto |
+| File | Content |
 |---|---|
-| `README.md` | questo file: regole e stato |
-| `OUTLINE.md` | struttura del paper, corpo/appendice, schema dei lemmi, decisioni aperte |
-| `NOTATION.md` | notazione condivisa del paper, con mappa ai nomi del codice |
-| `BIBLIOGRAPHY.md` | bibliografia verificata, con stato e DOI |
-| `manuscript/` | sorgenti LaTeX del paper (sezioni, appendici, `refs.bib`, `Makefile`) |
+| `README.md` | this file: rules and status |
+| `OUTLINE.md` | paper structure, body/appendix split, lemma schema, open decisions |
+| `NOTATION.md` | shared notation, with a map to code names |
+| `BIBLIOGRAPHY.md` | verified bibliography, with status and DOIs |
+| `manuscript/` | LaTeX sources (sections, appendices, `refs.bib`, `Makefile`) |
 
-Il paper si compila con `make` (o `make arxiv`) da
+The paper is built with `make` (or `make arxiv`) from
 `docs/paper/manuscript/`.
 
-## Principi editoriali
+## Editorial principles
 
-1. **Due livelli:** corpo matematico leggibile + appendice certificata
-   (JSON, checker, log, hash, comandi).
-2. **Una sola architettura logica:** lemma locale → bound esplicito →
-   certificato → checker → assemblatore di copertura. Quattro tecniche,
-   non quattro prove scollegate.
-3. **Lemmi comuni in testa:** theta, Cauchy, propagazione di \(L\),
-   ricorrenza logaritmica, regola del prodotto.
-4. **I lemmi numerici essenziali restano nel corpo** (enunciato e idea
-   della prova); l'apparato esaustivo va in appendice.
-5. **Il target corrente è `audit-target-2026-12-04-v2`** (`aaaf04c`);
-   il target v1 `3cc32ad` resta storico. Il delta audit è chiuso con
-   verdetto “Proof survives with conditions”; restano le condizioni
-   residue dichiarate.
-6. **Provenance e uso dell'AI:** il paper dichiara ruoli e responsabilità
-   dell'autore umano, assistenza AI, target e condizioni dell'audit; gli
-   sistemi AI non sono autori. La sezione è
+1. **Two levels:** readable mathematical body + certified appendix
+   (JSON, checker, log, hash, commands).
+2. **One logical architecture:** local lemma → explicit bound →
+   certificate → checker → cover assembler. Four techniques, not four
+   unrelated proofs.
+3. **Common lemmas first:** theta, Cauchy, propagation of \(L\), the
+   logarithmic recurrence, the product rule.
+4. **Essential numerical lemmas stay in the body** (statement and idea
+   of the proof); the exhaustive apparatus goes to the appendices.
+5. **Current target is `audit-target-2026-12-04-v2`** (`aaaf04c`); the
+   v1 target `3cc32ad` is historical. The delta audit closed with the
+   verdict “Proof survives with conditions”; the residual conditions
+   remain.
+6. **Provenance and AI use:** the paper states the human author's role
+   and responsibility, the AI assistance, the audit target, and its
+   conditions; AI systems are not authors. The section is
    `manuscript/sections/11_provenance.tex`.
