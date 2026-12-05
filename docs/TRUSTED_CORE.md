@@ -1,9 +1,10 @@
 # Trusted core and checker taxonomy
 
 **Scope.** This note states precisely what the computer-assisted proof of
-\(f_4(t)>0\) assumes, what the checkers actually verify, and what an
-independent audit must redo. It is not a formal verification (no Lean,
-Coq, or proof assistant is used).
+\(f_4(t)>0\) assumes, what the checkers actually verify, and what the
+independent audit redid. It is not a formal verification (no Lean, Coq,
+or proof assistant is used). **Status (2026-12-05):** v1 and delta
+audits closed; release `v0.1.1`.
 
 ## 1. Proof architecture
 
@@ -79,7 +80,11 @@ What they **do not** verify:
 - that the Arb/acb library itself is correct;
 - the written lemmas' proofs.
 
-## 4. What the independent audit must redo
+## 4. What the independent audit redoes (completed)
+
+The v1 audit and the delta audit performed the following programme; the
+compact and vector full-cell bounds were re-executed but not
+independently reimplemented cell by cell.
 
 1. Independently derive or reimplement the critical bounds: \(M_4\)
    (theta disk bound, Cauchy estimates, propagation of
@@ -92,11 +97,12 @@ What they **do not** verify:
 4. Attempt falsification: tampered data, altered constants, different
    parameter choices, independent arithmetic.
 
-The detailed checklist is in `docs/AUDIT_CHALLENGE_F4.md`.
+The detailed checklist is in `docs/AUDIT_CHALLENGE_F4.md`; the reports
+are in `docs/audit/`.
 
 ## 5. Portability and reproducibility notes
 
-- Precision: dominance `dps=200`; vector `dps=220`; compact and
+- Precision: dominance `dps=200`; vector `dps=220`; compact `dps=220`;
   near-zero `dps=800`; shift `dps=220`; historical scan `dps=150`.
 - `product_rule_finite` in `certify_dominance_constants.py` builds its
   300 log-spaced endpoints with `math.exp` in binary floating point.
@@ -107,16 +113,18 @@ The detailed checklist is in `docs/AUDIT_CHALLENGE_F4.md`.
   with Arb endpoints.
 - Certificates are bound to a code commit and an artifact commit in
   `results/certificates/MANIFEST.json` v1.1. The tag `v0.1.0` is
-  historical and does not contain the current certificates; no new tag
-  exists before the audit.
+  historical and does not contain the current certificates; release
+  `v0.1.1` contains the v2 certificates and the audit reports.
 
 ## 6. Status of the claim
 
-The chain is complete as a set of reported computational certificates,
-with checkers that pass on the current artifacts. It is **not** yet a
-globally audited, publication-ready proof. The adaptive leaves of
-\([0,0.01]\) are now exported in `f4_near_zero_cover.json`; the
-\(M_4\) derivation is written in `docs/M4_DERIVATION.md`, but its
-analytic facts (evenness, singularity) and an independent
-reimplementation remain audit items. No implication from \(f_4>0\) to
-the Riemann Hypothesis is claimed.
+**Status (2026-12-05).** The chain is complete as a set of computational
+certificates. The v1 independent audit and the delta audit are closed
+with the verdict “proof survives with conditions”; the audited target is
+`audit-target-2026-12-04-v2` (peeled `aaaf04c`) and the release is
+`v0.1.1`. The adaptive leaves of \([0,0.01]\) are exported in
+`f4_near_zero_cover.json`; the \(M_4\) derivation is in
+`docs/M4_DERIVATION.md` and was independently reimplemented by the v1
+audit. The analytic facts (evenness, analyticity, singularity) and
+Arb/acb remain assumptions. The paper states the residual conditions.
+No implication from \(f_4>0\) to the Riemann Hypothesis is claimed.

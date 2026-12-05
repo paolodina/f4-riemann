@@ -43,14 +43,13 @@ hash-bound files, certificates, manifest, logs, or audit reports.
       marking them as historical and pointing to the current closure.
 - [x] Translated `docs/AUDIT_PROMPT_2026-12-04.md` as a historical
       English prompt.
+- [x] Updated the status sections of `docs/TRUSTED_CORE.md` and
+      `docs/M4_DERIVATION.md` to the audited `v0.1.1` state.
 
 ## To do
 
 ### Public documentation
 
-- [ ] Update the status sections of `docs/TRUSTED_CORE.md` and
-      `docs/M4_DERIVATION.md` to the `v0.1.1` state (they are already
-      in English, but still describe the pre-audit state).
 - [ ] Check that no public document still says “audit pending” or that
       the global positivity result is not yet proved.
 

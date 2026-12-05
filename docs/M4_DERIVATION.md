@@ -1,11 +1,14 @@
 # The \(M_4\) majorant: derivation and code audit
 
-**Status.** This note writes out the mathematical derivation of the
-majorant \(M_4\) used by the adaptive certificate on \([0,0.01]\). It
-is a draft for the independent audit: the code has been checked against
-the lemmas below, but the analytic facts (evenness of \(\Phi\), location
-of singularities) and an independent reimplementation remain audit
-items. No formal proof assistant is used.
+**Status (2026-12-05).** This note writes out the mathematical derivation
+of the majorant \(M_4\) used by the adaptive certificate on
+\([0,0.01]\). It was prepared for the independent audit and was audited:
+the v1 audit independently reimplemented the majorant, the Taylor
+remainder, and the leaves, and the delta audit confirmed the numerical
+payloads at the v2 target (`aaaf04c`). The analytic facts (evenness of
+\(\Phi\), analyticity strip, singularity location) remain classical
+facts assumed but not formalized. No proof assistant is used. See
+`STATUS.md`, `docs/audit/`, and the paper for the residual conditions.
 
 ## 1. What \(M_4\) is used for
 
@@ -195,7 +198,8 @@ The Taylor coefficients of \(s(t)\) are built by `theta_derivative` and
 the theta series and the `CPOLY` tail, the latter forms
 \(a_j=\Phi^{(2j)}(0)/(2j)!\). Their derivation (the \(Q_k\) recurrence
 and the theta tail) is documented in `COMPUTATIONAL_METHOD.md` §3–4 and
-is a separate audit item from the \(M_4\) majorant.
+was audited separately from the \(M_4\) majorant; the independent audit
+reproduced the theta coefficients and their tail bounds.
 
 The generator also checks, at selected Taylor orders \(k\), that the
 actual coefficient contribution \(|a_k|T^k\) is below
@@ -218,13 +222,16 @@ Lemma 4.
   \(M_4\) equals the last stage.
 - The adaptive leaves are positive and cover \([0,0.01]\).
 
-**Not yet done.**
+**Residual conditions.**
 
-- An independent reimplementation of Lemma 1 and of the propagation,
-  to be done by the auditor.
-- A formal treatment of the evenness/analyticity step.
-- The `M4` value is still a computer-assisted bound; the note makes the
+- The v1 audit independently reimplemented Lemma 1, the propagation, the
+  Taylor remainder, and the leaves; the delta audit confirmed the
+  payloads. This part is no longer pending.
+- A formal treatment of the evenness/analyticity step remains open; the
+  classical theta facts are assumed.
+- The `M4` value is still a computer-assisted bound: the note makes the
   derivation explicit but does not turn it into a hand-checkable proof.
+- Arb/acb correctness is part of the trusted computing base.
 
 ## 9. Reproduction
 

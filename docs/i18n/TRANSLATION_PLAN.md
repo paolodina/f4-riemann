@@ -24,7 +24,8 @@ audit are required for this operation.
 `docs/MATHEMATICS.md`, `docs/COMPUTATIONAL_METHOD.md`,
 `docs/OPEN_ISSUES.md`, `docs/PROOF_STRUCTURE.md`, the index READMEs,
 English historical summaries of `docs/ASYMPTOTIC.md` and
-`docs/HANDOFF.md`, and `docs/AUDIT_PROMPT_2026-12-04.md`.
+`docs/HANDOFF.md`, `docs/AUDIT_PROMPT_2026-12-04.md`, and updated status
+sections of `docs/TRUSTED_CORE.md` and `docs/M4_DERIVATION.md`.
 
 | File | Lines | Action |
 |---|---:|---|
