@@ -36,6 +36,10 @@ the audited target.
 **Goal:** English public documentation without touching the
 certification chain.
 
+**Status (2026-12-05):** completed for public documentation. Historical
+checkpoints, reviews, and provenance remain in Italian by decision, with
+an English note in `docs/checkpoints/README.md`.
+
 Operational reference: `docs/i18n/TRANSLATION_PLAN.md`.
 
 - Translate the documents listed in `TRANSLATION_PLAN.md` (high
