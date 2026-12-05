@@ -19,6 +19,11 @@ and
 f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 \]
 
+- **Paper (PDF):** [`f4_positivity.pdf`](docs/paper/f4_positivity.pdf) —
+  40 pages, English.
+- **Sources:** [`docs/paper/manuscript/`](docs/paper/manuscript/).
+- **Release notes:** [`paper-v1.0`](docs/RELEASE_NOTES_paper-v1.0.md).
+
 > **Status (2026-12-05).** Computer-assisted result in Arb/acb:
 > \(f_4(s)(t)>0\) for every \(t\ge0\), proved in four regions —
 > \([0,0.01]\) by a Taylor expansion at \(0\) with an adaptive
@@ -28,8 +33,11 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 > delta audits are closed with the verdict “proof survives with
 > conditions”; the audited target is
 > `audit-target-2026-12-04-v2` (peeled commit `aaaf04c`) and the
-> release is `v0.1.1` (see `docs/RELEASE_NOTES_v0.1.1.md`). The paper is
-> complete (40 pages, English): see `docs/paper/manuscript/`.
+> computational release is `v0.1.1` (see
+> `docs/RELEASE_NOTES_v0.1.1.md`). The paper is complete (40 pages,
+> English): see the [PDF](docs/paper/f4_positivity.pdf) or the
+> [sources](docs/paper/manuscript/); the paper release is
+> `paper-v1.0`.
 > **No implication for the Riemann Hypothesis is known or claimed.**
 >
 > **Note (2026-12-04).** A proof of RH was announced and formalized in
@@ -42,9 +50,8 @@ f_0=s,\qquad f_{k+1}=L[f_k],\qquad L[g]=(g')^2-gg''.
 
 > **Language note.** Source comments and historical development records
 > are in Italian; the paper, certificates, and audit reports are in
-> English. Public documentation is being translated into English;
-> checkpoints, reviews, and provenance records remain in Italian as
-> historical material.
+> English. Public documentation is in English; checkpoints, reviews,
+> and provenance records remain in Italian as historical material.
 
 **Author:** Paolo E Basta.
 
