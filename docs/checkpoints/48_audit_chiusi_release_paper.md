@@ -1,5 +1,13 @@
 # 48 — Audit chiusi, release v0.1.1, paper in corso
 
+> **Nota storica (2026-12-05).** Questo checkpoint descrive il periodo
+> in cui il paper era ancora una bozza. La bozza di 12 pagine citata
+> nella sezione “Paper” è stata poi completata: il paper finale è di
+> 40 pagine ed è rilasciato come `paper-v1.0`. Lo stato corrente è in
+> [`../STATUS.md`](../STATUS.md); gli audit v1/delta sono chiusi con la
+> release computazionale `v0.1.1`. Le domande e il piano della sezione
+> “Paper” sono storici e sono stati superati dalla versione finale.
+
 ## Stato
 
 Gli audit indipendenti sono chiusi e la release `v0.1.1` è taggata.

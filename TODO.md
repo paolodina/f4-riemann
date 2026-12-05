@@ -60,8 +60,8 @@ hash-bound files, certificates, manifest, logs, or audit reports.
 
 - [x] Kept `docs/checkpoints/[0-9]*.md`, `docs/review/*.md`, and
       `docs/provenance/*.md` in Italian, with an English note in
-      `docs/checkpoints/README.md` (the other two directories have no
-      index file; add one if useful).
+      `docs/checkpoints/README.md`; Italian index READMEs were added to
+      `docs/review/` and `docs/provenance/` on 2026-12-05.
 - [ ] If “fully English” is chosen, translate those roughly 6,200 lines
       as well, with manual review.
 

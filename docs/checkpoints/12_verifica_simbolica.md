@@ -1,5 +1,13 @@
 # 12 — Verifica simbolica e grado dei maggioranti
 
+> **Nota storica (2026-12-05).** Documento del periodo di sviluppo:
+> descrive lo stato del lavoro alla data indicata. Lo stato corrente è
+> in [`../STATUS.md`](../STATUS.md); il paper finale è
+> [`paper-v1.0`](../paper/f4_positivity.pdf) (40 pagine) e gli audit
+> v1/delta sono chiusi con la release computazionale `v0.1.1`. Le
+> affermazioni del tipo «da fare», «non ancora», «in corso» o «`v0.1.1`
+> non è taggato» descrivono lo stato storico e sono superate.
+
 ## Correzione
 
 Hai ragione: il massimo di \(j/(n^2-1)\) è \(8/3\) (n=2, j=8), non \(8/8\).

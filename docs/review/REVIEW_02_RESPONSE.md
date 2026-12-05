@@ -1,5 +1,13 @@
 # REVIEW 02 — Risposta e stato delle correzioni
 
+> **Nota storica (2026-12-05).** Documento del periodo di sviluppo:
+> descrive lo stato del lavoro alla data indicata. Lo stato corrente è
+> in [`../STATUS.md`](../STATUS.md); il paper finale è
+> [`paper-v1.0`](../paper/f4_positivity.pdf) (40 pagine) e gli audit
+> v1/delta sono chiusi con la release computazionale `v0.1.1`. Le
+> affermazioni del tipo «da fare», «non ancora», «in corso» o «`v0.1.1`
+> non è taggato» descrivono lo stato storico e sono superate.
+
 **Riferimento:** `docs/review/REVIEW_02.md`, commit `0039832` e `1ed8e27`.
 **Stato:** rilievi applicati e certificati rigenerati.
 

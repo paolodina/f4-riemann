@@ -1,5 +1,13 @@
 # 42 — Stato dopo REVIEW_02/03: [0,1] chiuso, resta la dominanza
 
+> **Nota storica (2026-12-05).** Documento del periodo di sviluppo:
+> descrive lo stato del lavoro alla data indicata. Lo stato corrente è
+> in [`../STATUS.md`](../STATUS.md); il paper finale è
+> [`paper-v1.0`](../paper/f4_positivity.pdf) (40 pagine) e gli audit
+> v1/delta sono chiusi con la release computazionale `v0.1.1`. Le
+> affermazioni del tipo «da fare», «non ancora», «in corso» o «`v0.1.1`
+> non è taggato» descrivono lo stato storico e sono superate.
+
 > **Nota (2026-12-04, dopo REVIEW_05).** Checkpoint storico: la
 > dominanza \([1,\infty)\) è ora chiusa (checkpoint 43 e 44). Gli hash e
 > i valori di questo file sono quelli del commit `971680b` e non sono

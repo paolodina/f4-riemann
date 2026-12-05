@@ -1,5 +1,13 @@
 # docs/checkpoints — numbered updates
 
+> **Historical note (2026-12-05).** These checkpoints are snapshots from
+> the development period and describe the state of the work at the date
+> indicated. The current state is in [`../STATUS.md`](../STATUS.md); the
+> final paper is [`paper-v1.0`](../paper/f4_positivity.pdf) (40 pages),
+> and the v1 and delta audits are closed with computational release
+> `v0.1.1`. A historical note was added at the top of each checkpoint on
+> 2026-12-05; the original content is unchanged.
+
 This directory preserves the numbered updates prepared during the work
 and passed to the external LLM (GPT) for review. They are a
 **historical snapshot**, not part of the certification chain.

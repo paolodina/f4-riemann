@@ -840,4 +840,6 @@ superseded.
   started with `README.md`.
 - **2026-12-05** — paper released as `paper-v1.0`; public documentation
   swept after the release, with stale planning and audit statements
-  updated or marked historical.
+  updated or marked historical. Historical checkpoints, reviews, and
+  provenance records received a historical-status banner, and index
+  READMEs were added to `docs/review/` and `docs/provenance/`.

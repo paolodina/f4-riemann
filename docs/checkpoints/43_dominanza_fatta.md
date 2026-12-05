@@ -1,5 +1,13 @@
 # 43 — Dominanza [1,∞) fatta: la coda è chiusa
 
+> **Nota storica (2026-12-05).** Documento del periodo di sviluppo:
+> descrive lo stato del lavoro alla data indicata. Lo stato corrente è
+> in [`../STATUS.md`](../STATUS.md); il paper finale è
+> [`paper-v1.0`](../paper/f4_positivity.pdf) (40 pagine) e gli audit
+> v1/delta sono chiusi con la release computazionale `v0.1.1`. Le
+> affermazioni del tipo «da fare», «non ancora», «in corso» o «`v0.1.1`
+> non è taggato» descrivono lo stato storico e sono superate.
+
 > **Nota (2026-12-04, dopo REVIEW_05).** Questo checkpoint fotografa lo
 > stato *prima* della correzione dei gap matematici \(C_r\)/\(K\)/coda.
 > I valori \(K=2.00137\cdot10^{64}\), coda \(2.4937\cdot10^{-779}\) e
