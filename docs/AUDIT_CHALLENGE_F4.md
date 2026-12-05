@@ -2,8 +2,13 @@
 
 **Project:** Riemann / Jacobi theta kernel  
 **Target claim:** \(f_4(t)>0\) for every \(t\geq 0\)  
-**Status:** Computer-assisted proof, Arb/acb  
-**Reference checkpoint:** 44 — `docs/checkpoints/44_review_04_risolta.md`  
+**Status:** Computer-assisted proof, Arb/acb; independently audited
+(v1 and delta audits, verdict “proof survives with conditions”,
+release `v0.1.1`). This document remains available as a challenge
+brief for further independent audits.
+
+**Reference checkpoint:** 44 — `docs/checkpoints/44_review_04_risolta.md`
+
 **Audit target:** the `main` commit that contains this file and
 `results/certificates/MANIFEST.json` v1.1
 (`git log -1 -- docs/AUDIT_CHALLENGE_F4.md`), frozen by the annotated
@@ -12,13 +17,19 @@ tag `audit-target-2026-12-04-v2` (not a release; see
 `audit-target-2026-12-04` remains frozen and historical. Certificates
 are bound to their code commit and artifact commit as recorded in the
 manifest. The tag `v0.1.0` is historical and does not contain these
-certificates; `v0.1.1` will be created only after the audit.
+certificates; the audited release is `v0.1.1` (see
+`docs/RELEASE_NOTES_v0.1.1.md`).
+
 **Trusted core:** `docs/TRUSTED_CORE.md` states what the checkers
 verify, what they merely re-execute, and what is assumed; the audit
 should use it to separate re-execution from independent verification.
+
 **M4 derivation:** `docs/M4_DERIVATION.md` writes out the bound used on
-\([0,0.01]\); the analytic facts (evenness, singularity) and an
-independent reimplementation remain audit items.
+\([0,0.01]\). The v1 audit independently reimplemented its numerical
+part; the analytic facts (evenness, singularity) remain assumptions,
+and a fresh independent reimplementation is a valid audit item for a
+new audit.
+
 **Purpose:** Independent mathematical and computational falsification attempt
 
 ---

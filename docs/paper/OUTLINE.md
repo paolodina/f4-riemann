@@ -1,9 +1,10 @@
 # Paper outline — positivity of the fourth Laguerre iterate
 
-**Status:** pre-audit working outline. Numbers, hashes and final claims
-are frozen only after the independent audit of
-`audit-target-2026-12-04` (commit `3cc32ad`). This file is post-target
-and is not part of the audited proof.
+**Status:** historical planning document. The paper was finalized and
+released as `paper-v1.0` (40 pages, English) after the v2 delta audit;
+the plan below records the pre-audit working assumptions and is
+superseded by `manuscript/` and `README.md` in this directory. It is
+not part of the audited proof.
 
 ## Working title
 
@@ -23,7 +24,7 @@ computer-assisted: four local arguments cover \([0,0.01]\),
 majorants and interval certificates in Arb/acb. The result is
 standalone; no implication for the Riemann Hypothesis is claimed.
 
-## Body plan (target 45–60 pages)
+## Body plan (planned target 45–60 pages; final paper: 40 pages)
 
 | § | Section | Pages | Content |
 |---|---|---:|---|
@@ -96,20 +97,24 @@ Every region is presented with the same five-step pattern:
 4. No RH implication; the RH discussion is motivation and outlook.
 5. Do not compress essential inequalities to hit a page target.
 
-## Audit-dependent items
+## Audit-dependent items (historical; all resolved)
 
-Do not freeze in the paper before the audit/delta audit is closed:
+The following items could not be frozen before the audit and delta
+audit closed. They are now fixed at the v2 target `aaaf04c` and
+recorded in the manuscript:
 
-- final numerical values and hashes (v2 target, after the delta audit);
-- the closure of the v2 delta audit of the F1/F2/F3 fixes; the numerical
+- final numerical values and hashes are those of the v2 target, after
+  the delta audit;
+- the v2 delta audit of the F1/F2/F3 fixes is closed; the numerical
   payloads are unchanged, but the provenance and manifest hashes are new;
-- the exact wording of the theorem and abstract;
-- the status of the \(M_4\) analytic facts (evenness, singularity);
-- any claim about the trusted core beyond what `TRUSTED_CORE.md`
+- the theorem and abstract wording is fixed in the manuscript;
+- the status of the \(M_4\) analytic facts (evenness, singularity) is
+  stated in the paper and in `docs/M4_DERIVATION.md`;
+- claims about the trusted core are limited to what `TRUSTED_CORE.md`
   supports;
-- the decision whether to merge \([0,0.01]\) and \([0.01,0.2]\) into a
-  single adaptive certifier, or to replace the dominance cover by a
-  coarser analytic bound.
+- the \([0,0.01]\) + \([0.01,0.2]\) merge was not attempted; the two
+  certifiers remain separate. The dominance cover remains the certified
+  method.
 
 ## Writing order
 
@@ -129,11 +134,14 @@ outlook may mention the theoretical programme (characterize kernel
 properties equivalent to RH, generalize to \(f_k\), look for a
 structural principle), but not as a consequence of the theorem.
 
-## Open decisions
+## Open decisions (resolved at paper release)
 
-- Final length: 45–60 pages is an order of magnitude, not a constraint.
-- Whether to attempt the \([0,0.01]\) + \([0.01,0.2]\) merge after the
-  audit (new certificates and new audit required).
-- Whether to fix the PR float grid with Arb endpoints before or after
-  the paper (documented as a portability limitation).
-- Target venue and language (English assumed).
+- Final length: the paper is 40 pages, including appendices.
+- The \([0,0.01]\) + \([0.01,0.2]\) merge was not attempted; the two
+  certified regions remain separate.
+- The PR float grid remains a documented portability limitation; it is
+  not soundness-critical because the cover uses \(C_{\max}\), not
+  \(PR_{\max}\).
+- Target venue and language: English preprint in this repository,
+  released as `paper-v1.0`; arXiv or journal submission remains
+  optional.

@@ -1,7 +1,9 @@
-# TODO — documentation translation
+# TODO — documentation translation (public docs complete)
 
-**Date:** 2026-12-04
-**HEAD:** `d10ab91`
+**Date:** 2026-12-04 (updated 2026-12-05)
+**HEAD:** `47f2993`
+**Status (2026-12-05):** public documentation complete; the optional
+full-English translation of historical records remains deferred.
 **Decision:** translate documentation only. No changes to the 13
 hash-bound files, certificates, manifest, logs, or audit reports.
 `v0.1.1` remains the audited target.
@@ -50,8 +52,9 @@ hash-bound files, certificates, manifest, logs, or audit reports.
 
 ### Public documentation
 
-- [ ] Check that no public document still says “audit pending” or that
-      the global positivity result is not yet proved.
+- [x] Swept the public documentation on 2026-12-05: no document still
+      says “audit pending” or that the global positivity result is not
+      yet proved. Superseded planning documents are marked historical.
 
 ### Historical documents
 

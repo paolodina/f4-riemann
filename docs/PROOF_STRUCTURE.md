@@ -11,9 +11,10 @@ f_4(t)>0 \qquad \forall t\ge0.
 \]
 
 **Status (2026-12-05).** The paper is complete (40 pages, English) in
-`docs/paper/manuscript/`; the four-region chain and the audits are
-closed at release `v0.1.1`. This document is the historical plan; the
-realized structure is in the paper. It is not a proof by itself.
+`docs/paper/manuscript/` and released as `paper-v1.0`; the four-region
+chain and the audits are closed at computational release `v0.1.1`.
+This document is the historical plan; the realized structure is in the
+paper. It is not a proof by itself.
 
 ## 2. Planned structure of the article
 

@@ -470,8 +470,9 @@ The following categories must be kept distinct:
 formulas in this document.
 
 **External theoretical results:** sign-regularity results attributed to
-the literature, to be verified against the original sources before
-publication. Sra's paper has been checked directly.
+the literature. The paper's bibliography was checked against standard
+bibliographic records on 2026-12-05 (see
+`docs/paper/BIBLIOGRAPHY.md`); Sra's paper has been checked directly.
 
 **Computational results:** values and certificates produced by the
 Python/Arb scripts. The v0.1.1 artifacts were audited by the v1 and

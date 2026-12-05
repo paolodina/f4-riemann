@@ -1,7 +1,7 @@
 # TRANSLATION PLAN — documentation only, no code
 
-**Date:** 2026-12-04
-**HEAD:** `d10ab91`
+**Date:** 2026-12-04 (work completed 2026-12-05)
+**HEAD:** `d10ab91` (at plan creation)
 **Decision:** translate documentation, **not** the hash-bound files,
 certificates, manifest, or audit reports. No regeneration and no new
 audit are required for this operation.
@@ -95,16 +95,16 @@ had to be corrected, not current work.
   be asserted as proved”;
 - `docs/OPEN_ISSUES.md`: audit still listed among the things to do.
 
-Two English documents are also stale and need a status update, not a
-translation:
+Two English documents were also stale and needed a status update, not
+a translation:
 
-- `docs/TRUSTED_CORE.md`: §6 still says the proof is not globally
-  audited and that no new tag exists before the audit;
-- `docs/M4_DERIVATION.md`: the status paragraph still presents the note
-  as a draft for the audit and lists the independent reimplementation
-  as pending.
+- `docs/TRUSTED_CORE.md`: §6 still said the proof was not globally
+  audited and that no new tag existed before the audit;
+- `docs/M4_DERIVATION.md`: the status paragraph still presented the
+  note as a draft for the audit and listed the independent
+  reimplementation as pending.
 
-They must be brought to the `v0.1.1` + delta-audit-closed state, not just
+They were brought to the `v0.1.1` + delta-audit-closed state, not just
 translated.
 
 ## Recommended order

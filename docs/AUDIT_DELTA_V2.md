@@ -96,5 +96,5 @@ docstring; the degree and the check are correct) and D2 (the manifest
 The report is
 `docs/audit/2026-12-04_delta_audit_report.md`. The residual conditions
 are unchanged. The v1 tag remains frozen and historical; the v2 tag is
-the audited target. `v0.1.1` is not tagged yet and awaits the release
-decision.
+the audited target. The release `v0.1.1` was tagged on 2026-12-04 after
+the audit; see `docs/RELEASE_NOTES_v0.1.1.md`.

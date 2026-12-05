@@ -177,7 +177,7 @@ provenance fields and the canonical hashes.
 | `docs/AUDIT_TARGET.md` | frozen target, artifact table, commands, known limits |
 | `docs/AUDIT_CHALLENGE_F4.md` | independent-audit challenge: areas, report format, verdicts |
 | `docs/audit/` | v1 and delta audit reports, with the archived scripts |
-| `docs/paper/` | paper sources, outline, notation, bibliography |
+| `docs/paper/` | paper sources, historical outline, notation, bibliography |
 | `docs/paper/f4_positivity.pdf` | compiled paper (40 pages, English) |
 | `docs/ASYMPTOTIC.md` | historical asymptotic derivation for $t\ge0.2$ |
 | `docs/checkpoints/` | numbered updates for the external LLM, with an index |

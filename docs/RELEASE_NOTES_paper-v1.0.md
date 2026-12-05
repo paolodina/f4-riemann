@@ -18,8 +18,8 @@ is a 40-page manuscript proving, computer-assisted, that
 - `docs/paper/f4_positivity.pdf` — the compiled paper;
 - `docs/paper/manuscript/` — LaTeX sources, bibliography, and
   `Makefile`;
-- `docs/paper/f4_positivity.pdf` is the file to cite; the source builds
-  with `make` from `docs/paper/manuscript/`.
+- the compiled PDF is the file to cite; the source builds with `make`
+  from `docs/paper/manuscript/`.
 
 ## Result and status
 

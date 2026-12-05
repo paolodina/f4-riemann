@@ -1,4 +1,4 @@
-# Bibliography — starter list
+# Bibliography — verified list
 
 **Status:** bibliography for the \(f_4>0\) paper. The Sra entry is
 verified in this repository (`docs/checkpoints/01_paper_sra.md`,
@@ -97,6 +97,8 @@ claimed or used.
   attribute \(f_4>0\) to Sra.
 - Cite the Laguerre–Pólya/Jensen literature only as context; no
   equivalence or implication with \(f_4>0\) is claimed.
-- Verify **[S]** and **[C]** entries against the actual sources before
-  submission; correct editions, page ranges and DOIs if needed.
+- The **[S]** and **[C]** entries were checked against standard
+  bibliographic records on 2026-12-05, with DOIs added where available;
+  a journal submission should re-check the target journal's citation
+  style.
 - Do not add references that are not actually cited in the paper.

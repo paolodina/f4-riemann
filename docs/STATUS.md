@@ -35,8 +35,9 @@ Legend:
 > target is `audit-target-2026-12-04-v2` (peeled `aaaf04c`) and the
 > release is `v0.1.1`. `MANIFEST.json` v1.1 records six current
 > artifacts, artifact commits, and scope. The paper is complete
-> (40 pages, English). Sections §4.15–§4.17 describe intermediate
-> states and are partly superseded; details are in
+> (40 pages, English) and released as `paper-v1.0`. Sections
+> §4.15–§4.17 describe intermediate states and are partly superseded;
+> details are in
 > `checkpoints/44_review_04_risolta.md` and in the audit reports under
 > `docs/audit/`.
 
@@ -837,3 +838,6 @@ superseded.
   verified (including a corrected Pólya reference), metadata, MSC,
   keywords, data availability. English documentation translation
   started with `README.md`.
+- **2026-12-05** — paper released as `paper-v1.0`; public documentation
+  swept after the release, with stale planning and audit statements
+  updated or marked historical.

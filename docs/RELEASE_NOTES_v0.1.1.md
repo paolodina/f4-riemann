@@ -21,7 +21,9 @@ delta audit reports and the updated documentation.
     (verdict 2).
 - The archived independent audit scripts in
   `docs/audit/scripts/2026-12-04/`.
-- The paper skeleton and drafts under `docs/paper/`.
+- The paper skeleton and drafts under `docs/paper/`, as they stood at
+  this computational release. The final paper was released separately
+  as `paper-v1.0`; see `docs/RELEASE_NOTES_paper-v1.0.md`.
 
 ## Audits
 

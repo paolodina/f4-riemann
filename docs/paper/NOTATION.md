@@ -1,11 +1,13 @@
-# Paper notation — working proposal
+# Paper notation — final
 
-**Status:** paper-level notation for the \(f_4>0\) manuscript. It is a
-proposal, not a change to the frozen audit target
-(`audit-target-2026-12-04`, commit `3cc32ad`). Existing code and docs
-keep their names; the mapping tables below connect the two. The paper
-should use the left-hand symbols consistently and include the mapping
-in an appendix.
+**Status:** final paper notation. The manuscript uses these symbols
+consistently; the notation table is `tab:notation` in Section 2, and
+the code-name correspondences are identified where they matter, with
+the certificate schemas in Appendix F (`app:certificates`). This file
+is paper-level documentation, not part of the audited target; the
+current audited target is `audit-target-2026-12-04-v2` (commit
+`aaaf04c`). Existing code and docs keep their names; the mapping tables
+below connect the two.
 
 ## 1. Global objects and operators
 

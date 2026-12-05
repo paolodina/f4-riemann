@@ -44,4 +44,5 @@ recomputation.
 
 **Status of the target:** unchanged. The tag
 `audit-target-2026-12-04` still peels to `3cc32ad`; `v0.1.0` remains
-historical; `v0.1.1` only after the audit.
+historical. The audited release `v0.1.1` was tagged after the audit and
+contains the v2 target; see `docs/RELEASE_NOTES_v0.1.1.md`.

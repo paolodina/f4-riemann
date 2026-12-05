@@ -748,11 +748,10 @@ These are assumptions or audited components, not formal proofs.
 
 ---
 
-## 17. Next-phase objective
+## 17. Current status
 
 The priority is no longer to increase the number of intervals. The
-existing chain is complete and audited; the remaining work is
-presentation and publication.
+existing chain is complete and audited.
 
 The historical plan was:
 
@@ -764,6 +763,6 @@ The historical plan was:
 5. develop an analytic proof for the tail \(t\ge T\) (done 2026-12-04
    with the dominance certificate, see §16).
 
-All five steps are complete. The current priorities are the paper, the
-release, and the documentation; a formal verification is a separate
-project.
+All five steps are complete. The paper is released as `paper-v1.0`;
+the remaining publication steps are the GitHub release and the Zenodo
+DOI. A formal verification is a separate project.
