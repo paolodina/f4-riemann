@@ -1,32 +1,37 @@
-# MATHEMATICS — Positività del quarto iterato di Laguerre del kernel theta di Riemann
+# MATHEMATICS — positivity of the fourth Laguerre iterate of the Riemann theta kernel
 
-> **Aggiornamento 2026-12-03.** Stato consolidato, verifiche e correzioni:
-> [`STATUS.md`](STATUS.md). Le certificazioni riprodotte coprono `[0,0.01]`; il
-> claim su `[0.01,0.2]` è risultato non supportato.
+> **Update 2026-12-05.** This document is the analytic reference. The
+> current certified status is \(f_4(t)>0\) for every \(t\ge0\): the
+> proof is the four-region chain of the paper, with certificates and
+> audit at release `v0.1.1`. Consolidated state, verification record,
+> and historical notes are in [`STATUS.md`](STATUS.md); the paper is in
+> [`paper/manuscript/`](paper/manuscript/).
 
-## 1. Obiettivo matematico
+## 1. Mathematical objective
 
-L'obiettivo della ricerca è studiare la validità della proprietà:
+The project studies the positivity property
 
 \[
-\boxed{f_4(t)>0\qquad \forall t>0}
+\boxed{f_4(t)>0\qquad \forall t\ge0}
 \]
 
-dove \(f_4\) è il quarto iterato dell'operatore di Laguerre applicato alla funzione
+where \(f_4\) is the fourth iterate of the Laguerre operator applied to
 
 \[
 s(t)=\Phi(\sqrt t).
 \]
 
-Il problema riguarda quindi la positività di una particolare trasformazione differenziale del kernel theta di Riemann.
-
-La positività globale di \(f_4\) non è stata ancora dimostrata.
+The problem concerns the positivity of a particular differential
+transformation of the Riemann theta kernel. The property is now proved
+computer-assisted: four regions cover \([0,\infty)\), each with an
+explicit certificate, and the v1 and delta audits are closed (see
+`STATUS.md` and `docs/audit/`).
 
 ---
 
-## 2. Kernel theta di Riemann
+## 2. The Riemann theta kernel
 
-La funzione di partenza è:
+The starting function is
 
 \[
 \Phi(x)=
@@ -36,20 +41,18 @@ La funzione di partenza è:
 e^{5x-\pi n^2e^{4x}}.
 \]
 
-Questa è una rappresentazione del kernel theta di Riemann.
-
-La funzione soddisfa:
+This is a representation of the Riemann theta kernel. It satisfies
 
 \[
 \Phi(-x)=\Phi(x).
 \]
 
-Inoltre è analitica nella striscia \(|Im x|<\pi/8\) (e nelle strisce traslate
-di \(\pi/4\)); la serie è lacunare in \(q=e^{-\pi e^{4x}}\) e la frontiera
-della striscia è una frontiera naturale (teorema di Fabry). **Non** è una
-funzione intera.
+It is analytic in the strip \(|\Im x|<\pi/8\) (and in the strips
+translated by \(\pi/4\)); the series is lacunary in
+\(q=e^{-\pi e^{4x}}\), and the boundary of the strip is a natural
+boundary (Fabry's theorem). It is **not** an entire function.
 
-Di conseguenza ammette uno sviluppo di Taylor:
+Consequently it has a Taylor expansion
 
 \[
 \Phi(x)=
@@ -57,20 +60,22 @@ Di conseguenza ammette uno sviluppo di Taylor:
 \frac{\Phi^{(2j)}(0)}{(2j)!}x^{2j}.
 \]
 
-Introducendo:
+With
 
 \[
 s(t)=\Phi(\sqrt t),
 \]
 
-si ottiene una funzione analitica in \(t\) nel disco \(|t|<\pi^2/64\)
-(la singolarità più vicina è \(t=-\pi^2/64\)); **non** è intera in \(t\).
+one obtains a function analytic in \(t\) in the disk
+\(|t|<\pi^2/64\); the boundary value \(t=-\pi^2/64\) corresponds to
+\(x=i\pi/8\), at the edge of the strip. The function \(s\) is **not**
+entire. We write
 
 \[
 s(t)=\sum_{j=0}^{\infty}a_jt^j,
 \]
 
-con coefficienti:
+with
 
 \[
 \boxed{
@@ -78,29 +83,30 @@ a_j=\frac{\Phi^{(2j)}(0)}{(2j)!}
 }
 \]
 
-I certificati usano raggi massimi \(0.09\) (main), \(0.04\) (near-zero) e
-\(0.03\) (scan), tutti sotto \(\pi^2/64\approx0.1542\): la correzione non ne
-altera la validità.
+The certificates use maximal radii \(0.09\) (main), \(0.04\)
+(near-zero region), and \(0.03\) (historical scan), all below
+\(\pi^2/64\approx0.1542\); the analyticity statement is therefore
+sufficient.
 
-Questa rappresentazione è fondamentale per la strategia computazionale adottata.
+This representation is fundamental for the computational strategy.
 
 ---
 
-## 3. Derivazione delle funzioni theta
+## 3. Derivation of the theta functions
 
-Per calcolare le derivate di \(\Phi\), si introduce:
+To compute the derivatives of \(\Phi\), introduce
 
 \[
 y=\pi n^2e^{4x}.
 \]
 
-Il singolo termine della serie può essere scritto come:
+The individual term of the series can be written as
 
 \[
 \pi n^2e^{5x}(2y-3)e^{-\pi n^2e^{4x}}.
 \]
 
-Definiamo i polinomi \(Q_k(y)\) mediante:
+Define polynomials \(Q_k(y)\) by
 
 \[
 \Phi^{(k)}(x)=
@@ -108,27 +114,27 @@ Definiamo i polinomi \(Q_k(y)\) mediante:
 \pi n^2 e^{5x-\pi n^2e^{4x}}Q_k(y).
 \]
 
-La condizione iniziale è:
+The initial condition is
 
 \[
 Q_0(y)=2y-3.
 \]
 
-Poiché:
+Since
 
 \[
 \frac{dy}{dx}=4y,
 \]
 
-la derivazione di un termine produce la ricorrenza:
+differentiating one term gives the recurrence
 
 \[
 \boxed{
-Q_{k+1}(y)=4yQ_k'(y)+(5-4y)Q_k(y)
+Q_{k+1}(y)=4yQ_k'(y)+(5-4y)Q_k(y).
 }
 \]
 
-I primi polinomi sono:
+The first polynomials are
 
 \[
 Q_0(y)=2y-3,
@@ -138,9 +144,10 @@ Q_0(y)=2y-3,
 Q_1(y)=-8y^2+30y-15.
 \]
 
-Questa ricorrenza permette di calcolare le derivate di ordine arbitrario senza derivare simbolicamente l'intera serie theta a ogni passaggio.
+This recurrence computes derivatives of arbitrary order without
+differentiating the whole theta series symbolically at each step.
 
-In particolare:
+In particular,
 
 \[
 \Phi^{(2j)}(0)=
@@ -149,7 +156,7 @@ In particolare:
 Q_{2j}(\pi n^2).
 \]
 
-Pertanto:
+Therefore
 
 \[
 \boxed{
@@ -161,13 +168,13 @@ Q_{2j}(\pi n^2)
 }
 \]
 
-Questa formula è utilizzata per generare i coefficienti della serie di Taylor di \(s\).
+This formula generates the Taylor coefficients of \(s\).
 
 ---
 
-## 4. Operatore di Laguerre
+## 4. The Laguerre operator
 
-Si definisce l'operatore:
+Define
 
 \[
 \boxed{
@@ -175,27 +182,26 @@ L[g]=(g')^2-gg''
 }
 \]
 
-dove le derivate sono rispetto alla variabile \(t\).
+where derivatives are with respect to \(t\).
 
-Una proprietà utile, quando \(g\) è positiva, è:
+A useful identity, when \(g>0\), is
 
 \[
 L[g]=-g^2(\log g)''.
 \]
 
-Di conseguenza:
+Consequently
 
 \[
-L[g]\geq0
+L[g]\ge0
 \]
 
-equivale alla concavità di \(\log g\), purché \(g>0\).
+is equivalent to concavity of \(\log g\), provided \(g>0\). This links
+the Laguerre operator to log-concavity.
 
-Questa interpretazione collega l'operatore di Laguerre alla log-concavità.
+## 5. Iterates of the operator
 
-## 5. Iterati dell'operatore
-
-Si definiscono ricorsivamente:
+Define recursively
 
 \[
 f_0(t)=s(t),
@@ -205,7 +211,7 @@ f_0(t)=s(t),
 f_{k+1}(t)=L[f_k](t).
 \]
 
-Esplicitamente:
+Explicitly,
 
 \[
 f_1=(s')^2-ss'',
@@ -225,29 +231,29 @@ f_4=(f_3')^2-f_3f_3''
 }
 \]
 
-Il problema principale consiste nel verificare:
+The main problem is to verify
 
 \[
 f_4(t)>0
 \]
 
-per ogni \(t>0\).
+for every \(t\ge0\).
 
-È importante osservare che la positività di \(f_k\) non segue automaticamente dalla positività di \(f_{k-1}\).
-
-Ogni iterazione richiede un controllo ulteriore della struttura differenziale.
+It is important to observe that positivity of \(f_k\) does not follow
+automatically from positivity of \(f_{k-1}\): each iteration requires a
+further check of the differential structure.
 
 ---
 
-## 6. Serie di Taylor degli iterati
+## 6. Taylor series of the iterates
 
-Supponiamo di avere:
+Suppose
 
 \[
 g(t)=\sum_{j=0}^{\infty}c_jt^j.
 \]
 
-Le derivate sono:
+The derivatives are
 
 \[
 g'(t)=\sum_{j=0}^{\infty}(j+1)c_{j+1}t^j,
@@ -257,13 +263,13 @@ g'(t)=\sum_{j=0}^{\infty}(j+1)c_{j+1}t^j,
 g''(t)=\sum_{j=0}^{\infty}(j+2)(j+1)c_{j+2}t^j.
 \]
 
-L'operatore di Laguerre produce:
+The Laguerre operator gives
 
 \[
 L[g]=(g')^2-gg''.
 \]
 
-Il coefficiente di ordine \(n\) è:
+The coefficient of order \(n\) is
 
 \[
 \boxed{
@@ -277,27 +283,27 @@ Il coefficiente di ordine \(n\) è:
 }
 \]
 
-Questa formula consente di calcolare iterativamente i coefficienti di Taylor di:
+This formula computes iteratively the Taylor coefficients of
 
 \[
 f_1,\ f_2,\ f_3,\ f_4.
 \]
 
-È una rappresentazione utile sia per i calcoli numerici sia per le verifiche intervallari.
+It is useful both for numerical computations and for interval checks.
 
 ---
 
-## 7. Formula per le derivate degli iterati
+## 7. Formula for the derivatives of the iterates
 
-Per controllare le funzioni su intervalli, è utile disporre di maggioranti sulle derivate.
+To control functions on intervals, one needs bounds on derivatives.
 
-Per:
+For
 
 \[
 L[g]=(g')^2-gg'',
 \]
 
-la derivata di ordine \(n\) è:
+the derivative of order \(n\) is
 
 \[
 \frac{d^n}{dt^n}L[g]
@@ -307,7 +313,7 @@ la derivata di ordine \(n\) è:
 \frac{d^n}{dt^n}(gg'').
 \]
 
-Applicando la formula di Leibniz:
+Leibniz's formula gives
 
 \[
 \boxed{
@@ -323,28 +329,29 @@ g^{(i)}g^{(n-i+2)}
 }
 \]
 
-Questa identità è alla base della propagazione dei maggioranti delle derivate attraverso gli iterati di Laguerre.
+This identity is the basis of the propagation of derivative majorants
+through the Laguerre iterates.
 
 ---
 
-## 8. Contesto teorico: sign-regularity
+## 8. Theoretical context: sign regularity
 
-**Verificato il 2026-12-03.** Il lavoro è:
+**Verified 2026-12-03.** The reference is:
 
 S. Sra, *Sharp order-four sign regularity of a Jacobi theta kernel*, v1,
-10 ottobre 2026, 11 pp., Hexagon:2610.00721v1,
-<https://suvrit.github.io/papers/csordas/> (nessun arXiv/DOI nella pagina).
+10 October 2026, 11 pp., Hexagon:2610.00721v1,
+<https://suvrit.github.io/papers/csordas/> (no arXiv/DOI on the page).
 
-Theorem 1.1 del paper: `W1>0`, `W2<0`, `W3<0`, `W4>0` per `t≥0` (sotto
-Assumption 1.5, modello di fiducia nell'aritmetica intervallare); il kernel
-`Φ(√(x+y))` è strict reverse-regular fino all'ordine quattro, ma non RR5:
-`W5[s](10⁻²)<0`. Corollary 4.1: `L(s), L²(s), L³(s)>0`, cioè `f1,f2,f3>0`.
-Il paper **non tratta `f4`**. Metodo: stime polinomiali esatte per `t≥1` e
-aritmetica intervallare su `[0,1]`.
+Theorem 1.1 of the paper: `W1>0`, `W2<0`, `W3<0`, `W4>0` for `t≥0`
+(under Assumption 1.5, an interval-arithmetic trust model); the kernel
+`Φ(√(x+y))` is strictly reverse-regular up to order four, but not RR5:
+`W5[s](10⁻²)<0`. Corollary 4.1: `L(s), L²(s), L³(s)>0`, i.e.
+`f1,f2,f3>0`. The paper **does not treat `f4`**. Method: exact
+polynomial estimates for `t≥1` and interval arithmetic on `[0,1]`.
 
-Il risultato riguarda la sign-regularity del kernel theta fino all'ordine quattro.
-
-Nel contesto discusso, il risultato sostiene la positività dei primi tre iterati di Laguerre:
+The result concerns sign regularity of the theta kernel up to order
+four. In the present context it supports the positivity of the first
+three Laguerre iterates,
 
 \[
 f_1(t)>0,\qquad
@@ -352,117 +359,131 @@ f_2(t)>0,\qquad
 f_3(t)>0.
 \]
 
-Non dimostra invece la positività di:
+It does not prove positivity of \(f_4(t)\). That is the next level,
+addressed by this project's certificates.
 
-\[
-f_4(t).
-\]
-
-È proprio questo il livello successivo che la ricerca intende investigare.
-
-Il lavoro teorico costituisce un riferimento importante, ma non deve essere interpretato come una dimostrazione già disponibile del risultato cercato.
+The theoretical work is an important reference, but it must not be read
+as an already available proof of the target result.
 
 ---
 
-## 9. Relazione con l'ipotesi di Riemann
+## 9. Relation to the Riemann Hypothesis
 
-Il kernel theta di Riemann è strettamente collegato alla funzione xi di Riemann e alla distribuzione degli zeri della funzione zeta.
+The Riemann theta kernel is closely connected to the Riemann xi
+function and to the distribution of the zeros of the zeta function.
 
-Una formulazione classica dell'ipotesi di Riemann è collegata all'appartenenza della funzione xi alla classe di Laguerre-Pólya.
+A classical formulation of the Riemann Hypothesis is connected to the
+membership of the xi function in the Laguerre–Pólya class.
 
-Tuttavia, non è stato individuato un teorema che stabilisca l'equivalenza o l'implicazione:
+However, no theorem establishing an equivalence or implication
 
 \[
-f_4(t)>0\quad\forall t>0
+f_4(t)>0\quad\forall t\ge0
 \]
 
 \[
-\Longrightarrow RH.
+\Longrightarrow RH
 \]
 
-La positività del quarto iterato potrebbe essere una proprietà matematica interessante del kernel, ma non deve essere presentata come una dimostrazione dell'ipotesi di Riemann.
-
-Per stabilire una connessione effettiva sarebbe necessario un risultato teorico aggiuntivo.
+has been found. Positivity of the fourth iterate may be an interesting
+mathematical property of the kernel, but it must not be presented as a
+proof of the Riemann Hypothesis. Establishing an effective connection
+would require an additional theoretical result.
 
 ---
 
-## 10. Obiettivo matematico ancora aperto
+## 10. Proof strategy and current status
 
-Il problema può essere suddiviso in due parti.
+The problem splits into two parts.
 
-### Parte A — Dominio compatto
+### Part A — Compact domain
 
-Dimostrare:
+Prove
 
 \[
 f_4(t)>0
 \qquad t\in[0,T]
 \]
 
-per un valore finito di \(T\).
+for a finite \(T\). This is now closed by two certificates:
 
-Il lavoro computazionale ha prodotto certificazioni riprodotte su `[0,0.01]`
-(2026-12-03), ancora da auditare matematicamente. Il claim su `[0.01,0.2]` è
-risultato **non supportato**: metodo, parametri e dati non sono recuperabili.
-Vanno quindi distinte:
+- `[0,0.01]` by a global Taylor expansion at \(0\), a Cauchy remainder,
+  and adaptive leaves (`f4_near_zero_cover.json`);
+- `[0.01,0.2]` by 190 local Taylor–Cauchy cells with an interval
+  gradient and a propagated theta tail (`f4_compact_001_02.json`).
 
-- la parte compatta effettivamente coperta: `[0,0.01]`;
-- la parte `[0.01,0.2]`, da rifare con un metodo valido oltre `t≈0.154`;
-- la coda `t≥T`, ancora aperta.
+The earlier `[0.01,0.2]` claim was unsupported; it was redone from
+scratch with a method valid beyond \(t\approx0.154\), and the result is
+certified.
 
-Dettagli: `STATUS.md` §3 e §4.11.
+### Part B — Asymptotic tail
 
-### Parte B — Coda asintotica
-
-Dimostrare:
+Prove
 
 \[
 f_4(t)>0
-\qquad t\geq T.
+\qquad t\ge T.
 \]
 
-Questa parte non è ancora stata risolta.
+This is closed on \([1,\infty)\) by dominance of the \(n=1\) theta term:
+the product rule, the constants \(C_r\), \(PR_r\), \(B_{\max}\), \(K\),
+and the uniform tail bound give
+`dominance_cover.json` (109 intervals and the tail). The intermediate
+region \([0.2,1]\) is covered by the vector certificate
+`f4_vector_02_1.json` (800 cells).
 
-Una dimostrazione globale richiede quindi una combinazione di:
+A global proof therefore combines:
 
-1. certificazione su un intervallo compatto;
-2. dimostrazione analitica della positività per \(t\) sufficientemente grande;
-3. raccordo rigoroso tra i due domini.
+1. certification on compact intervals;
+2. an analytic proof for sufficiently large \(t\);
+3. a rigorous matching of the two domains at the endpoints.
+
+The four regions and their interfaces are assembled in the paper; the
+audit closed the chain at `v0.1.1` with the stated residual conditions.
 
 ---
 
-## 11. Convenzioni e notazione
+## 11. Conventions and notation
 
-In tutti gli script e nei documenti del progetto:
+In all scripts and project documents:
 
-- \(\Phi\) indica il kernel theta in variabile reale \(x\);
+- \(\Phi\) denotes the theta kernel in the real variable \(x\);
 - \(s(t)=\Phi(\sqrt t)\);
 - \(L[g]=(g')^2-gg''\);
 - \(f_0=s\);
 - \(f_{k+1}=L[f_k]\);
-- \(a_j\) indica il coefficiente di Taylor di \(s\);
-- \(Q_k\) indica il polinomio associato alla derivata \(k\)-esima di \(\Phi\).
+- \(a_j\) denotes a Taylor coefficient of \(s\);
+- \(Q_k\) denotes the polynomial associated with the \(k\)-th derivative
+  of \(\Phi\).
 
-Tutte le derivate degli iterati \(f_k\) sono rispetto a \(t\), mentre le derivate di \(\Phi\) sono rispetto a \(x\).
-
-Questa distinzione è importante per evitare errori nella derivazione e nell'implementazione.
+All derivatives of the iterates \(f_k\) are with respect to \(t\), while
+derivatives of \(\Phi\) are with respect to \(x\). This distinction is
+important to avoid errors in derivations and implementations.
 
 ---
 
-## 12. Stato epistemico
+## 12. Epistemic status
 
-È necessario mantenere distinte le seguenti categorie:
+The following categories must be kept distinct:
 
-**Identità analitiche:** definizioni, ricorrenze e formule di derivazione riportate in questo documento.
+**Analytic identities:** definitions, recurrences, and derivative
+formulas in this document.
 
-**Risultati teorici esterni:** risultati di sign-regularity attribuiti alla letteratura, da verificare direttamente sulle fonti originali prima di una pubblicazione.
+**External theoretical results:** sign-regularity results attributed to
+the literature, to be verified against the original sources before
+publication. Sra's paper has been checked directly.
 
-**Risultati computazionali:** valori e certificazioni riportati dagli script Python/Arb, ancora da sottoporre ad audit indipendente.
+**Computational results:** values and certificates produced by the
+Python/Arb scripts. The v0.1.1 artifacts were audited by the v1 and
+delta audits; the residual conditions are in `STATUS.md`,
+`docs/audit/`, and the paper.
 
-**Congettura investigata:**
+**The investigated statement:**
 
 \[
-\boxed{f_4(t)>0\quad\forall t>0}
+\boxed{f_4(t)>0\quad\forall t\ge0}
 \]
 
-La congettura rimane il risultato centrale da dimostrare.
+This statement is the central result of the project and is now proved
+computer-assisted on the audited target, with the assumptions stated in
+the paper and in `docs/TRUSTED_CORE.md`.

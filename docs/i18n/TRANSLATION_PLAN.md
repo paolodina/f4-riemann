@@ -20,7 +20,8 @@ audit are required for this operation.
 
 ## High priority — public documentation
 
-**Completed (2026-12-05):** `README.md`, `docs/STATUS.md`.
+**Completed (2026-12-05):** `README.md`, `docs/STATUS.md`,
+`docs/MATHEMATICS.md`.
 
 | File | Lines | Action |
 |---|---:|---|
