@@ -35,6 +35,8 @@ hash-bound files, certificates, manifest, logs, or audit reports.
       proof status and the corrected analyticity statement.
 - [x] Translated and updated `docs/COMPUTATIONAL_METHOD.md`, including
       the current four-region chain and the audited v0.1.1 status.
+- [x] Translated and updated `docs/OPEN_ISSUES.md` and
+      `docs/PROOF_STRUCTURE.md`, marking the completed roadmap phases.
 
 ## To do
 
@@ -43,8 +45,6 @@ hash-bound files, certificates, manifest, logs, or audit reports.
 - [ ] Update the status sections of `docs/TRUSTED_CORE.md` and
       `docs/M4_DERIVATION.md` to the `v0.1.1` state (they are already
       in English, but still describe the pre-audit state).
-- [ ] Translate and update `docs/OPEN_ISSUES.md` and
-      `docs/PROOF_STRUCTURE.md`.
 - [ ] Translate or summarize in English `docs/ASYMPTOTIC.md` and
       `docs/HANDOFF.md`, marking them as historical.
 - [ ] Translate `docs/paper/README.md`,

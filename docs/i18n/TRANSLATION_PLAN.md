@@ -21,7 +21,8 @@ audit are required for this operation.
 ## High priority — public documentation
 
 **Completed (2026-12-05):** `README.md`, `docs/STATUS.md`,
-`docs/MATHEMATICS.md`, `docs/COMPUTATIONAL_METHOD.md`.
+`docs/MATHEMATICS.md`, `docs/COMPUTATIONAL_METHOD.md`,
+`docs/OPEN_ISSUES.md`, `docs/PROOF_STRUCTURE.md`.
 
 | File | Lines | Action |
 |---|---:|---|
