@@ -23,8 +23,8 @@ audit are required for this operation.
 **Completed (2026-12-05):** `README.md`, `docs/STATUS.md`,
 `docs/MATHEMATICS.md`, `docs/COMPUTATIONAL_METHOD.md`,
 `docs/OPEN_ISSUES.md`, `docs/PROOF_STRUCTURE.md`, the index READMEs,
-and English historical summaries of `docs/ASYMPTOTIC.md` and
-`docs/HANDOFF.md`.
+English historical summaries of `docs/ASYMPTOTIC.md` and
+`docs/HANDOFF.md`, and `docs/AUDIT_PROMPT_2026-12-04.md`.
 
 | File | Lines | Action |
 |---|---:|---|

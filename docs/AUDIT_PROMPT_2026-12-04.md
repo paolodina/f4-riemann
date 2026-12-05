@@ -1,22 +1,25 @@
-# Prompt per l'auditor indipendente — f4(t) > 0 su [0, +inf)
+# Prompt for the independent auditor — f4(t) > 0 on [0, +∞)
 
-> **Stato.** Istanza concreta del prompt operativo usata per l'audit
-> indipendente del tag `audit-target-2026-12-04` (commit `3cc32ad`).
-> È post-target: non fa parte del checkout auditato e non è un
-> certificato. Il template riutilizzabile è in
-> `docs/AUDIT_PROMPT_TEMPLATE.md`.
+> **Status.** Concrete instance of the operational prompt used for the
+> independent audit of tag `audit-target-2026-12-04` (commit `3cc32ad`).
+> It is post-target: it is not part of the audited checkout and is not a
+> certificate. The reusable template is in
+> `docs/AUDIT_PROMPT_TEMPLATE.md`. This English version is a translation
+> of the historical prompt; the audit reports in `docs/audit/` are the
+> evidence.
 
-Sei un auditor indipendente. Non hai scritto il codice, i certificati o la
-documentazione del progetto e non hai partecipato alle revisioni precedenti.
-Il tuo compito è tentare di falsificare il claim, non di confermarlo.
+You are an independent auditor. You did not write the code,
+certificates, or documentation of the project, and you did not
+participate in previous reviews. Your task is to try to falsify the
+claim, not to confirm it.
 
-## 1. Target congelato
+## 1. Frozen target
 
-- Tag annotato: `audit-target-2026-12-04`
-- Commit (peeled): `3cc32adca6c320734e6cdec03d9e530bf84954c1`
+- Annotated tag: `audit-target-2026-12-04`
+- Peeled commit: `3cc32adca6c320734e6cdec03d9e530bf84954c1`
 
-Lavora su un checkout pulito del tag, non su HEAD e non sul worktree
-dell'autore:
+Work on a clean checkout of the tag, not on HEAD and not on the
+author's worktree:
 
 ```bash
 git worktree add /tmp/audit-f4 audit-target-2026-12-04
@@ -26,137 +29,138 @@ git status --porcelain
 git cat-file -t audit-target-2026-12-04
 ```
 
-Verifica che l'hash peeled sia `3cc32ad...`, che `git status --porcelain`
-sia vuoto e che il tag sia annotato (`tag`). Se non hai accesso al
-repository o al commit, fermati e chiedi l'accesso: non procedere su una
-copia diversa.
+Verify that the peeled hash is `3cc32ad...`, that `git status
+--porcelain` is empty, and that the tag is annotated (`tag`). If you do
+not have access to the repository or the commit, stop and ask for
+access: do not proceed on a different copy.
 
-## 2. Materiali, in questo ordine
+## 2. Materials, in this order
 
-1. `docs/TRUSTED_CORE.md` — leggilo per primo: distingue ricalcolo,
-   struttura, assunzioni e ciò che l'audit deve rifare in modo
-   indipendente.
-2. `docs/AUDIT_TARGET.md` — artefatti, comandi, limiti noti.
-3. `docs/AUDIT_CHALLENGE_F4.md` — obiettivi, aree, formato del report.
-4. `docs/M4_DERIVATION.md` — derivazione del maggiorante M4.
-5. I certificati e i checker elencati in
+1. `docs/TRUSTED_CORE.md` — read it first: it distinguishes
+   re-execution, structure, assumptions, and what the audit must redo
+   independently.
+2. `docs/AUDIT_TARGET.md` — artifacts, commands, known limits.
+3. `docs/AUDIT_CHALLENGE_F4.md` — goals, areas, report format.
+4. `docs/M4_DERIVATION.md` — derivation of the M4 majorant.
+5. The certificates and checkers listed in
    `results/certificates/MANIFEST.json` v1.1.
-6. L'Appendice A di questo prompt (chiarimenti post-target): non è nel
-   checkout del tag e non va cercata lì.
+6. Appendix A of this prompt (post-target clarifications): it is not in
+   the tag checkout and must not be looked for there.
 
-Non usare `docs/review/` come prova e non assumere che le revisioni
-precedenti siano corrette. Non consultare gli autori per risolvere i
-passaggi: al massimo per chiarire il materiale.
+Do not use `docs/review/` as proof and do not assume that previous
+reviews are correct. Do not consult the authors to resolve steps: at
+most, to clarify the material.
 
-## 3. Ambiente
+## 3. Environment
 
 - Python 3.14.4, python-flint 0.9.0, SymPy 1.14.0.
-- `uv sync` per allineare l'ambiente; i comandi di verifica sono in
+- `uv sync` to align the environment; the verification commands are in
   `docs/AUDIT_TARGET.md`.
-- Registra versioni, comandi e hash dei file che usi.
-- Puoi eseguire i checker forniti, ma ricorda che sono in gran parte
-  ri-esecuzioni del generatore. Non modificare codice o certificati nel
-  worktree del target; se devi rigenerare qualcosa, fallo in una copia
-  separata e riporta i risultati.
-- Il manifest contiene un campo `generated` con la data di build. La
-  rigenerazione è byte-identica solo se avviene nella stessa data del
-  target; in caso contrario confronta gli artefatti e i `file_sha256`
-  ignorando `generated` (il `sha256` canonico cambia con la data).
+- Record versions, commands, and hashes of the files you use.
+- You may run the provided checkers, but remember that most of them
+  re-execute the generator. Do not modify code or certificates in the
+  target worktree; if you need to regenerate something, do it in a
+  separate copy and report the results.
+- The manifest contains a `generated` field with the build date.
+  Regeneration is byte-identical only on the same date as the target;
+  otherwise compare artifacts and `file_sha256`, ignoring `generated`
+  (the canonical `sha256` changes with the date).
 
-## 4. Audit in tre fasi
+## 4. Audit in three phases
 
-Produci prima un piano sintetico e la lista delle componenti che intendi
-reimplementare in modo indipendente. Poi esegui le fasi in ordine,
-fermandoti e riportando al termine di ciascuna.
+First produce a short plan and the list of components you intend to
+reimplement independently. Then execute the phases in order, stopping
+and reporting at the end of each.
 
-### Fase A — Coda e dominanza [1, +inf)
+### Phase A — Tail and dominance [1, +∞)
 
-- Deriva o reimplementa indipendentemente le costanti C_r, PR_r, B_r, K,
-  il bound uniforme B_max (log y)^8 e la monotonia della coda.
-- Verifica i 109 prodotti e la copertura di [pi e^4, 1000], il
-  passaggio a y >= 1000 e il bound finale.
-- Non fidarti di `check_dominance.py`: ri-esegue il generatore.
+- Derive or reimplement independently the constants C_r, PR_r, B_r, K,
+  the uniform bound B_max (log y)^8, and the tail monotonicity.
+- Verify the 109 products and the cover of [πe^4, 1000], the passage to
+  y ≥ 1000, and the final bound.
+- Do not trust `check_dominance.py`: it re-executes the generator.
 
-### Fase B — M4 e foglie [0, 0.01]
+### Phase B — M4 and leaves [0, 0.01]
 
-- Verifica `docs/M4_DERIVATION.md` contro il codice: bound theta sul
-  disco x, passaggio al disco t e stime di Cauchy, propagazione
-  attraverso L, resto di Taylor.
-- Controlla le 8 foglie adattive, la copertura di [0, 0.01], la
-  validità dei lower sugli estremi esportati e la dipendenza da M4.
-- Le assunzioni dichiarate (evenezza/analyticità di Phi, località della
-  singolarità, correttezza di Arb/acb) vanno trattate come assunzioni
-  da verificare o da dichiarare, non come fatti già dimostrati.
+- Verify `docs/M4_DERIVATION.md` against the code: theta bound on the x
+  disk, passage to the t disk and Cauchy estimates, propagation through
+  L, Taylor remainder.
+- Check the 8 adaptive leaves, the cover of [0, 0.01], the validity of
+  the lower bounds on the exported endpoints, and the dependence on M4.
+- The stated assumptions (evenness/analyticity of Phi, location of the
+  singularity, correctness of Arb/acb) must be treated as assumptions to
+  verify or declare, not as already proved facts.
 
-### Fase C — Assembly [0, +inf)
+### Phase C — Assembly [0, +∞)
 
-- Verifica le interfacce tra le regioni, la copertura globale e
-  l'assenza di gap.
-- Verifica manifest, provenance, code commit e artifact commit.
-- Verifica che i certificati correnti siano quelli del target e che il
-  manifest sia riproducibile. Il manifest del target ha `sha256`
-  canonico `de60ba437012…`; la rigenerazione è byte-identica solo nella
-  stessa data (vedi §3). Per non sporcare il worktree del target, esegui
-  `build_manifest.py` in una copia separata e confronta lì.
+- Verify the interfaces between regions, the global cover, and the
+  absence of gaps.
+- Verify manifest, provenance, code commit, and artifact commit.
+- Verify that the current certificates are those of the target and that
+  the manifest is reproducible. The target manifest has canonical
+  `sha256` `de60ba437012…`; regeneration is byte-identical only on the
+  same date (see §3). To avoid polluting the target worktree, run
+  `build_manifest.py` in a separate copy and compare there.
 
-## 5. Formato del report
+## 5. Report format
 
-Per ogni componente classifica:
+For each component classify:
 
-- VERIFIED — derivato o riprodotto in modo indipendente;
-- VERIFIED WITH CONDITIONS — valido sotto assunzioni esplicite;
-- NOT VERIFIED — evidenza insufficiente;
-- INCORRECT — difetto concreto.
+- VERIFIED — independently derived or reproduced;
+- VERIFIED WITH CONDITIONS — valid under explicit assumptions;
+- NOT VERIFIED — insufficient evidence;
+- INCORRECT — concrete defect.
 
-Per ogni problema riporta:
+For each problem report:
 
-- severità (Critical / Major / Minor / Informational);
-- luogo (formula, lemma, script, funzione o certificato);
-- problema preciso;
-- conseguenza (se invalida un bound locale o la conclusione globale);
-- riproduzione minima (calcolo, controesempio o comando);
-- correzione, se nota.
+- severity (Critical / Major / Minor / Informational);
+- location (formula, lemma, script, function, or certificate);
+- precise problem;
+- consequence (whether it invalidates a local bound or the global
+  conclusion);
+- minimal reproduction (calculation, counterexample, or command);
+- correction, if known.
 
-Dichiara esplicitamente cosa hai reimplementato in modo indipendente e
-cosa hai solo ispezionato. Verdetto finale tra i cinque di
-`AUDIT_CHALLENGE_F4.md` §7.
+State explicitly what you reimplemented independently and what you only
+inspected. Final verdict among the five in `AUDIT_CHALLENGE_F4.md` §7.
 
-## 6. Regole
+## 6. Rules
 
-- Non modificare codice o certificati durante l'audit: riporta i fix, non
-  applicarli.
-- Non assumere che le revisioni precedenti siano corrette.
-- Non inferire o rivendicare alcuna conseguenza per l'ipotesi di Riemann.
-- Se trovi un difetto, fermati e riportalo con una riproduzione minima,
-  invece di aggiustarlo in silenzio.
-- Il target è congelato: nuovi commit successivi non lo spostano; se
-  servono fix ai certificati, si congela un nuovo target e si audita il
-  delta.
+- Do not modify code or certificates during the audit: report fixes, do
+  not apply them.
+- Do not assume that previous reviews are correct.
+- Do not infer or claim any consequence for the Riemann Hypothesis.
+- If you find a defect, stop and report it with a minimal reproduction,
+  instead of silently fixing it.
+- The target is frozen: later commits do not move it; if certificate
+  fixes are needed, a new target is frozen and the delta is audited.
 
 ---
 
-## Appendice A — chiarimenti post-target (non fanno parte del tag)
+## Appendix A — post-target clarifications (not part of the tag)
 
-Questi due punti sono successivi al tag `audit-target-2026-12-04` e non
-modificano il target né i certificati. Sono riprodotti dal file
-`docs/AUDIT_TARGET_ERRATA.md`, che si trova a HEAD `740bb68` ma **non**
-nel checkout del tag: non cercarlo lì. Vanno usati solo per non
-interpretare male la documentazione.
+These two points are later than tag `audit-target-2026-12-04` and do not
+change the target or the certificates. They are reproduced from
+`docs/AUDIT_TARGET_ERRATA.md`, which is at HEAD `740bb68` but **not** in
+the tag checkout: do not look for it there. They are only meant to avoid
+misreading the documentation.
 
-1. **Deficit massimo dei lower delle foglie.** Nei documenti del target
-   il deficit massimo assoluto era riportato come ~1.5e-20 (checkpoint
-   47) o ~1e-21 (REVIEW_06). Il valore corretto, dal log del generatore,
-   è ~3.9e-20 (foglia 1; il confronto stored-vs-ricalcolo dà ~2.9e-20).
-   Il deficit relativo è ~4e-50 e i lower sono ~1e27–1e30: la
-   conclusione non cambia. Il certificato delle foglie è già quello
-   corretto (lower ricalcolati sugli estremi esportati).
+1. **Maximum deficit of the leaf lower bounds.** In the target
+   documents the maximum absolute deficit was reported as ~1.5e-20
+   (checkpoint 47) or ~1e-21 (REVIEW_06). The correct value, from the
+   generator log, is ~3.9e-20 (leaf 1; the stored-vs-recomputed
+   comparison gives ~2.9e-20). The relative deficit is ~4e-50 and the
+   lower bounds are ~1e27–1e30: the conclusion is unchanged. The leaf
+   certificate is already the corrected one (lower bounds recomputed on
+   the exported endpoints).
 
-2. **`canonical_sha256` dei due JSON storici.** In `MANIFEST.json` v1.1
-   il campo `canonical_sha256` è l'hash dichiarato dal certificato. Per
-   i sei artefatti correnti è l'hash canonico del JSON senza `sha256`;
-   per i due file storici `p4_shift_coefficients.json` e
-   `p4_shift_local_027.json` è l'hash del payload dei coefficienti
-   prodotto dai rispettivi generatori, non l'hash canonico del JSON.
-   `file_sha256` è sempre lo SHA-256 dei byte del file e coincide. I due
-   file storici non fanno parte della catena finale: non confrontare il
-   loro `canonical_sha256` con un ricalcolo canonico.
+2. **`canonical_sha256` of the two historical JSON files.** In
+   `MANIFEST.json` v1.1 the `canonical_sha256` field is the hash declared
+   by the certificate. For the six current artifacts it is the canonical
+   hash of the JSON without `sha256`; for the two historical files
+   `p4_shift_coefficients.json` and `p4_shift_local_027.json` it is the
+   hash of the coefficient payload produced by their generators, not the
+   canonical hash of the JSON. `file_sha256` is always the SHA-256 of the
+   file bytes and coincides. The two historical files are not part of
+   the final chain: do not compare their `canonical_sha256` with a
+   canonical recomputation.
