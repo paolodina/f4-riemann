@@ -22,9 +22,9 @@ audit are required for this operation.
 
 **Completed (2026-12-05):** `README.md`, `docs/STATUS.md`,
 `docs/MATHEMATICS.md`, `docs/COMPUTATIONAL_METHOD.md`,
-`docs/OPEN_ISSUES.md`, `docs/PROOF_STRUCTURE.md`, and the index READMEs
-(`docs/paper/README.md`, `docs/checkpoints/README.md`,
-`scripts/archive/README.md`).
+`docs/OPEN_ISSUES.md`, `docs/PROOF_STRUCTURE.md`, the index READMEs,
+and English historical summaries of `docs/ASYMPTOTIC.md` and
+`docs/HANDOFF.md`.
 
 | File | Lines | Action |
 |---|---:|---|

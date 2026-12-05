@@ -1,27 +1,37 @@
-# HANDOFF — Ricerca sulla positività del quarto iterato di Laguerre del kernel theta di Riemann
+# HANDOFF — research on the positivity of the fourth Laguerre iterate (historical)
 
-> **Aggiornamento 2026-12-03.** Questo documento è storico. Lo stato consolidato,
-> l'inventario aggiornato e le verifiche di lettura sono in
-> [`STATUS.md`](STATUS.md); le priorità di lavoro restano in
-> [`OPEN_ISSUES.md`](OPEN_ISSUES.md).
+> **Status (2026-12-05).** This document is historical. The current
+> consolidated state, inventory, and verification record are in
+> [`STATUS.md`](STATUS.md); the paper is in
+> [`paper/manuscript/`](paper/manuscript/). The global result is now
+> proved computer-assisted and audited at release `v0.1.1`. This file
+> records the state of the work at the time of the handoff from the
+> ChatGPT session.
 
-## 1. Contesto e obiettivo
+## 1. Context and objective
 
-Questo progetto nasce dall'indagine sulla possibile positività globale del quarto iterato dell'operatore di Laguerre applicato al kernel theta di Riemann.
-
-L'obiettivo è studiare e possibilmente dimostrare:
+The project investigates the positivity of the fourth Laguerre iterate
+of the Riemann theta kernel:
 
 \[
-\boxed{f_4(t)>0\qquad \forall t>0}
+\boxed{f_4(t)>0\qquad\forall t\ge0}
 \]
 
-Il lavoro è stato sviluppato attraverso calcoli simbolici, aritmetica intervallare ad alta precisione (Arb), maggioranti analitici e certificazioni numeriche basate su Taylor-Cauchy.
+with
 
-Il progetto è ancora in fase di verifica: non considerare acquisita una dimostrazione globale.
+\[
+s(t)=\Phi(\sqrt t),\qquad
+f_0=s,\qquad f_{k+1}=(f_k')^2-f_kf_k''.
+\]
 
-## 2. Definizioni fondamentali
+The work used symbolic computation, high-precision interval arithmetic
+(Arb), analytic majorants, and Taylor–Cauchy numerical certification.
+At the time of the handoff the global proof was not yet considered
+established.
 
-Il kernel utilizzato è:
+## 2. Fundamental definitions
+
+The kernel is
 
 \[
 \Phi(x)=\sum_{n=1}^{\infty}
@@ -29,297 +39,107 @@ Il kernel utilizzato è:
 e^{5x-\pi n^2e^{4x}}.
 \]
 
-Si definisce:
+The theta polynomials satisfy
 
 \[
-s(t)=\Phi(\sqrt t).
+Q_0(y)=2y-3,
+\qquad
+Q_{k+1}(y)=4yQ_k'(y)+(5-4y)Q_k(y),
 \]
 
-Il kernel \(\Phi\) è pari e analitico nella striscia \(|Im x|<\pi/8\)
-(non intero: la serie ha una frontiera naturale); di conseguenza \(s(t)\)
-ammette uno sviluppo in serie di Taylor con raggio \(\pi^2/64\):
+and the Taylor coefficients of \(s\) are
 
 \[
-s(t)=\sum_{j=0}^{\infty}a_jt^j.
+a_j=\frac{\Phi^{(2j)}(0)}{(2j)!}.
 \]
 
-L'operatore di Laguerre è:
+The Laguerre operator is \(L[g]=(g')^2-gg''\).
 
-\[
-L[g]=(g')^2-gg''.
-\]
+## 3. State of the work at handoff
 
-Gli iterati sono:
+- Near-zero certification on `[0,0.0005]` was reported
+  (lower bound about `3.9019e30`) with `N_THETA=20`.
+- The global Taylor–Cauchy certificate on `[0,0.01]` was reported
+  (8 leaves, minimum lower bound about `9.890567e27`), with
+  \(M_4\approx1.51717e112\).
+- The scan on `[0.0005,0.01]` reported 9500 conditionally certified
+  intervals, depending on `M4_BOUND`.
+- The claim on `[0.01,0.2]` was unsupported: source, parameters, and
+  CSV were not recoverable.
+- The asymptotic tail was not yet proved.
+- Direct numerical evaluation at sampled points in `[0.0005,10]` gave
+  `f4>0`.
 
-\[
-f_1=L[s],
-\]
+All these items were later revisited: the compact region was redone
+(190 cells), the vector region was certified (800 cells), the dominance
+tail was proved, and the chain was audited.
 
-\[
-f_2=L[f_1],
-\]
+## 4. Project structure at handoff
 
-\[
-f_3=L[f_2],
-\]
-
-\[
-f_4=L[f_3].
-\]
-
-La proprietà oggetto della ricerca è la positività stretta di \(f_4\) sull'intero semiasse positivo.
-
-## 3. Stato attuale del lavoro
-
-### 3.1 Valutazioni numeriche puntuali
-
-Sono stati riportati i seguenti risultati ottenuti con Arb:
-
-\[
-f_4(0)\approx
-6.5197742712447968\cdot10^{30}.
-\]
-
-\[
-f_4(0.01)\approx
-1.2504935822433982\cdot10^{28}.
-\]
-
-Entrambi i valori sono positivi e sono stati accompagnati da intervalli Arb molto stretti.
-
-### 3.2 Certificazione vicino a zero
-
-Lo script:
-
-`certify_f4_near_zero.py`
-
-ha riportato una certificazione di positività su:
-
-\[
-[0,0.0005].
-\]
-
-La certificazione utilizza uno sviluppo di Taylor e un controllo del resto tramite maggioranti di Cauchy.
-
-### 3.3 Certificazione su [0, 0.01]
-
-Lo script principale:
-
-`certify_f4_full_interval.py`
-
-è stato modificato portando:
-
-```python
-N_THETA = 50
-```
-
-La precedente configurazione con `N_THETA = 20` aveva prodotto problemi nei controlli dei coefficienti di Taylor di ordine elevato, a causa di un maggiorante della coda della serie theta troppo largo.
-
-Con `N_THETA = 50` i controlli diagnostici sono risultati compatibili con i maggioranti di Cauchy.
-
-L'ultima esecuzione riportata ha prodotto:
-
-- `M_s ≈ 2929.156422`
-- `M4 ≈ 1.5171716740070136e112`
-- `T/R_IN = 0.25`
-- resto globale ≈ `2.3676355840691386e15`
-- intervalli elaborati: 15
-- intervalli certificati: 8
-- intervalli non certificati: 0
-- minimo dei limiti inferiori ≈ `9.890567342621373e27`
-
-Messaggio finale dello script:
+The repository contained:
 
 ```text
-POSITIVITA' CERTIFICATA SU [0, 0.01].
+docs/       mathematical and project documents
+scripts/    certification scripts and prototypes
+results/    CSV scans and logs
 ```
 
-**ATTENZIONE:** questo è il risultato riportato dall'esecuzione dello script, non una certificazione sottoposta a verifica indipendente. In particolare, deve ancora essere controllato che gli intervalli terminali dell'algoritmo adattivo coprano effettivamente tutto `[0, 0.01]` senza lacune.
+The current structure is described in `README.md` and `STATUS.md`.
 
-### 3.4 Certificazione su [0.0005, 0.01]
+## 5. Theoretical context
 
-È stato eseguito anche uno scan Taylor-Cauchy su questo intervallo.
+Sra's paper, *Sharp order-four sign regularity of a Jacobi theta
+kernel*, proves `W1>0`, `W2<0`, `W3<0`, `W4>0` and, as Corollary 4.1,
+`f1,f2,f3>0`. It does **not** prove `f4>0`. No implication from
+`f4>0` to the Riemann Hypothesis is known or claimed.
 
-Lo scan ha riportato 9500 intervalli certificati.
+## 6. Computational strategy
 
-Il risultato dipende dal maggiorante complesso calcolato da:
+The strategy combined:
 
-`certify_m0_complex_bound.py`
+- Taylor expansions of \(s\) and its Laguerre iterates;
+- Cauchy majorants on complex disks;
+- propagation of derivative majorants through \(L\);
+- adaptive interval subdivision;
+- interval arithmetic in Arb/acb.
 
-La correttezza del maggiorante è stata sottoposta a controlli preliminari, ma non ancora a un audit indipendente completo.
+The current chain uses four regional methods: near-zero Taylor–Cauchy,
+compact cells, vector propagation, and dominance.
 
-### 3.5 Scan su intervalli più ampi
+## 7. Immediate priorities at handoff
 
-È stato eseguito uno scan Arb che ha riportato positività certificata su:
+At the time, the priorities were:
 
-\[
-[0.01,0.2].
-\]
+1. recover and verify the original scripts and outputs;
+2. verify `M0`/`M4` and the theta-tail majorants;
+3. fix the `rlo/rhi` rigor bug and reproduce the scan;
+4. export the adaptive leaves and verify coverage;
+5. redo `[0.01,0.2]` with a method valid beyond \(t\approx0.154\);
+6. close the asymptotic tail.
 
-Occorre recuperare lo script e i risultati originali per verificare la copertura e la natura esatta di questa certificazione.
-
-Non considerare ancora raccordati formalmente tutti i risultati.
-
-## 4. Struttura attuale del progetto
-
-I file individuati sono:
-
-```text
-certify_f4_full_interval.py
-certify_f4_near_zero.py
-certify_m0_complex_bound.py
-f4_0.py
-f4_foo.py
-f4_scan_0005_001.csv
-f4_scan.csv
-f4_scan_verified_0005_001.csv
-f4_taylor_cauchy_0005_001.csv
-fa.py
-pyproject.toml
-README.md
-scan_f4_positive.py
-```
-
-Gli script principali da preservare sono:
-
-```text
-certify_f4_full_interval.py
-certify_f4_near_zero.py
-certify_m0_complex_bound.py
-scan_f4_positive.py
-```
-
-I CSV da preservare in attesa di un audit della provenienza sono:
-
-```text
-f4_scan_verified_0005_001.csv
-f4_taylor_cauchy_0005_001.csv
-```
-
-Non eliminare gli altri file prima di averne verificato il contenuto.
-
-## 5. Risultati teorici di contesto
-
-Durante il lavoro è stato esaminato il preprint di Suvrit Sra del 2026:
-
-*Sharp order-four sign regularity of a Jacobi theta kernel*.
-
-Il risultato discusso stabilisce sign-regularity fino all'ordine quattro, ma non dimostra la positività del quarto iterato \(f_4\).
-
-Nel quadro esaminato, il risultato sostiene la positività dei primi tre iterati, non quella del quarto.
-
-È inoltre importante non confondere la positività di \(f_4\) con una dimostrazione dell'ipotesi di Riemann.
-
-Non è stato individuato un teorema che permetta di dedurre RH dalla sola condizione:
-
-\[
-f_4(t)>0\quad \forall t>0.
-\]
-
-La relazione con RH rimane quindi un possibile contesto teorico, non una conseguenza dimostrata del risultato cercato.
-
-## 6. Strategia computazionale adottata
-
-Il metodo utilizza:
-
-1. Calcolo delle derivate pari di \(\Phi\) nel punto zero.
-2. Generazione dei coefficienti della serie di Taylor di \(s(t)\).
-3. Applicazione iterata dell'operatore di Laguerre.
-4. Aritmetica intervallare Arb ad alta precisione.
-5. Maggioranti complessi per il controllo delle derivate.
-6. Stime di Cauchy per controllare i coefficienti e il resto.
-7. Espansioni di Taylor traslate e suddivisione adattiva degli intervalli.
-8. Certificazione della positività attraverso lower bound strettamente positivi.
-
-La precisione utilizzata nell'ultima esecuzione principale era:
-
-```python
-ctx.dps = 800
-```
-
-La configurazione dei raggi era:
-
-```python
-RHO_IN = arb("0.20")
-RHO_OUT = arb("0.30")
-
-R_IN = RHO_IN**2
-R_OUT = RHO_OUT**2
-```
-
-Ulteriori dettagli matematici e computazionali sono demandati ai documenti:
-
-- `MATHEMATICS.md`
-- `COMPUTATIONAL_METHOD.md`
-
-## 7. Priorità immediate
-
-Il lavoro deve riprendere da un audit indipendente della certificazione già ottenuta, non da una nuova implementazione da zero.
-
-Ordine consigliato:
-
-1. Recuperare tutti i sorgenti effettivi degli script.
-2. Verificare il maggiorante complesso di `certify_m0_complex_bound.py`.
-3. Verificare la ricorrenza dei polinomi delle derivate theta.
-4. Verificare i maggioranti delle code della serie.
-5. Verificare la propagazione dei maggioranti attraverso gli operatori di Laguerre.
-6. Verificare il calcolo del resto Taylor-Cauchy.
-7. Verificare la copertura integrale di `[0, 0.01]`.
-8. Riprodurre indipendentemente la certificazione.
-9. Verificare lo scan su `[0.01, 0.2]`.
-10. Estendere progressivamente l'intervallo certificato.
-
-Successivamente sarà necessario affrontare il comportamento per:
-
-\[
-t\longrightarrow+\infty.
-\]
-
-Una certificazione su un intervallo compatto non dimostra infatti la positività globale su tutto \(t>0\).
+All six were completed. The V1 and delta audits then checked the chain.
 
 ## 8. Lean 4
 
-È stata discussa la possibilità di utilizzare Lean 4.
+Lean 4 was considered as a possible formalization tool. The decision was
+to postpone it until the Arb certification was stable. It remains a
+separate project.
 
-La decisione attuale è di non introdurlo immediatamente.
+## 9. Instructions for a new session
 
-Prima è necessario stabilizzare la certificazione Arb e verificarne la correttezza matematica.
+The historical handoff asked a new session to:
 
-Lean potrà essere valutato successivamente per formalizzare le identità analitiche, le ricorrenze e, se possibile, il certificato numerico.
+- read `STATUS.md`, `MATHEMATICS.md`, `COMPUTATIONAL_METHOD.md`, and
+  `OPEN_ISSUES.md`;
+- verify the scripts and the provenance of the CSV files;
+- not modify the frozen targets;
+- reproduce the runs before drawing conclusions.
 
-## 9. Istruzioni per la nuova sessione
+These instructions are now superseded by the audited `v0.1.1` state and
+the paper.
 
-Agisci come assistente matematico e computazionale incaricato di proseguire questa ricerca.
+## 10. Provenance warning
 
-Requisiti:
-
-- Non ripartire da zero: preserva il lavoro già svolto.
-- Non assumere che i risultati riportati siano automaticamente corretti.
-- Verifica il codice effettivo prima di proporre modifiche.
-- Non inventare risultati o certificazioni.
-- Distingui sempre tra calcolo numerico, certificazione intervallare e dimostrazione analitica.
-- Preferisci controlli rigorosi e riproducibili.
-- Quando proponi modifiche agli script, indica esattamente quali funzioni e quali formule cambiare.
-- Non suggerire che la positività di \(f_4\) implichi RH senza un teorema esplicito.
-
-### Primo compito della nuova sessione
-
-Richiedere i sorgenti di:
-
-```text
-certify_f4_full_interval.py
-certify_m0_complex_bound.py
-certify_f4_near_zero.py
-```
-
-e procedere con un audit matematico e computazionale, iniziando dal maggiorante complesso e dalla copertura effettiva di `[0, 0.01]`.
-
----
-
-## 10. Avvertenza sulla provenienza
-
-Questo handoff è stato costruito sulla base delle informazioni disponibili nella sessione di ChatGPT corrente.
-
-Non contiene ancora la ricostruzione integrale delle circa 40 conversazioni precedenti, né i sorgenti completi degli script.
-
-Dopo aver recuperato la cronologia esportata e i file locali, aggiornare questo documento con eventuali dettagli, correzioni, risultati e decisioni mancanti.
+The historical documents in `provenance/` record the ChatGPT session and
+must not be treated as proof. The current provenance is the certificate
+chain, the manifest, and the audit reports in `docs/audit/`.

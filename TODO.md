@@ -39,6 +39,8 @@ hash-bound files, certificates, manifest, logs, or audit reports.
       `docs/PROOF_STRUCTURE.md`, marking the completed roadmap phases.
 - [x] Translated the index READMEs: `docs/paper/README.md`,
       `docs/checkpoints/README.md`, `scripts/archive/README.md`.
+- [x] Summarized in English `docs/ASYMPTOTIC.md` and `docs/HANDOFF.md`,
+      marking them as historical and pointing to the current closure.
 
 ## To do
 
@@ -47,8 +49,6 @@ hash-bound files, certificates, manifest, logs, or audit reports.
 - [ ] Update the status sections of `docs/TRUSTED_CORE.md` and
       `docs/M4_DERIVATION.md` to the `v0.1.1` state (they are already
       in English, but still describe the pre-audit state).
-- [ ] Translate or summarize in English `docs/ASYMPTOTIC.md` and
-      `docs/HANDOFF.md`, marking them as historical.
 - [ ] Decide whether to translate `docs/AUDIT_PROMPT_2026-12-04.md`, or
       keep it as historical evidence.
 - [ ] Check that no public document still says “audit pending” or that
