@@ -1,12 +1,13 @@
 # Bibliography — starter list
 
-**Status:** working bibliography for the \(f_4>0\) paper. Only the Sra
-entry is verified in this repository (`docs/checkpoints/01_paper_sra.md`,
-`docs/MATHEMATICS.md` §8). Entries marked **[S]** are standard but their
-edition/pages must be checked against the actual source before
-submission; entries marked **[C]** are RH/Laguerre–Pólya context and are
-not claims of implication; **[T]** are software/tool references. This
-file is not provenance: verify each entry before citing it.
+**Status:** bibliography for the \(f_4>0\) paper. The Sra entry is
+verified in this repository (`docs/checkpoints/01_paper_sra.md`,
+`docs/MATHEMATICS.md` §8). The entries marked **[S]** and **[C]** were
+checked against standard bibliographic records on 2026-12-05
+(publisher/library catalogues, zbMATH, Scopus/DOI), and DOIs were added
+where available. Entries marked **[C]** are RH/Laguerre–Pólya context
+and are not claims of implication; **[T]** are software/tool
+references. This file is not provenance.
 
 ## A. Theta kernel, zeta function, sign regularity
 
@@ -45,16 +46,22 @@ file is not provenance: verify each entry before citing it.
 These are **context only**: no implication from \(f_4>0\) to RH is
 claimed or used.
 
-7. **[C]** G. Pólya, *On the zeros of certain polynomials*, J. London
-   Math. Soc. 1 (1926), 176–180.
-   - Used for: the classical Pólya–Jensen positivity criterion.
+7. **[C]** G. Pólya, *On the zeros of certain trigonometric integrals*,
+   J. London Math. Soc. 1 (1926), 98–99, DOI
+   <https://doi.org/10.1112/jlms/s1-1.1.98>.
+   - Used for: classical context on cosine transforms with only real
+     zeros.
+   - Note: the earlier draft listed “On the zeros of certain
+     polynomials”, 176–180; that reference was incorrect and has been
+     replaced after verification.
 8. **[C]** G. Csordas, T. S. Norfolk, R. S. Varga, *The Riemann
    hypothesis and the Turán inequalities*, Trans. Amer. Math. Soc. 296
    (1986), 521–541.
    - Used for: Jensen polynomials and the Laguerre–Pólya class.
 9. **[C]** M. Griffin, K. Ono, L. Rolen, D. Zagier, *Jensen polynomials
    for the Riemann zeta function and other sequences*, Proc. Natl.
-   Acad. Sci. USA 116 (2019), 11103–11110.
+   Acad. Sci. USA 116 (2019), 11103–11110, DOI
+   <https://doi.org/10.1073/pnas.1902572116>.
    - Used for: modern Jensen-polynomial context.
 10. **[C]** B. Ya. Levin, *Distribution of Zeros of Entire Functions*,
     AMS Translations of Mathematical Monographs 5, 1964 (revised 1980).
@@ -64,7 +71,8 @@ claimed or used.
 
 11. **[S]** F. Johansson, *Arb: efficient arbitrary-precision
     midpoint-radius interval arithmetic*, IEEE Transactions on
-    Computers 66 (2017), 1281–1292.
+    Computers 66(8) (2017), 1281–1292, DOI
+    <https://doi.org/10.1109/TC.2017.2690633>.
     - Used for: the Arb/acb enclosure model and the trust model.
 12. **[T]** The FLINT team, *FLINT: Fast Library for Number Theory*,
     <https://flintlib.org>.

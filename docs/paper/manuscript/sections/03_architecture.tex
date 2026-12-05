@@ -73,8 +73,10 @@ proof, not as four unrelated proofs.
 \subsection{What the certificates are, and what they are not}
 
 The certificates are Arb/acb enclosures, not formal proofs. The trusted
-computing base is Arb/acb, SymPy for the symbolic identities, the
-generator formulas and the checker logic. SymPy is used to build the
+computing base is Arb/acb \citep{johansson2017}, used through
+python-flint \citep{pythonflint} on top of FLINT \citep{flint}, SymPy
+for the symbolic identities, the generator formulas and the checker
+logic. SymPy is used to build the
 exact symbolic objects (the shifted numerators \(N_{k}\) and the
 coefficients \(c_{r,j}\)) and to check symbolically, in
 \texttt{verify\_operator\_coefficients.py}, the closed form of
