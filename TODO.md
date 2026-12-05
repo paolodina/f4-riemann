@@ -55,7 +55,7 @@ hash-bound files, certificates, manifest, logs, or audit reports.
 
 ### Historical documents
 
-- [ ] Keep `docs/checkpoints/[0-9]*.md`, `docs/review/*.md`, and
+- [x] Kept `docs/checkpoints/[0-9]*.md`, `docs/review/*.md`, and
       `docs/provenance/*.md` in Italian, with an English note in
       `docs/checkpoints/README.md` (the other two directories have no
       index file; add one if useful).
@@ -64,23 +64,25 @@ hash-bound files, certificates, manifest, logs, or audit reports.
 
 ### Final checks
 
-- [ ] `git diff --name-only` must not show files under `scripts/`,
-      `results/certificates/`, `results/logs/`, or `MANIFEST.json`.
-- [ ] The paper's references to `3cc32ad`, `aaaf04c`, `852649a3`,
-      `de60ba43`, and `v0.1.1` remain unchanged.
-- [ ] `README.md` contains the note:
+- [x] `git diff --name-only main..docs/i18n` shows no code or
+      certificate files; the only file under `scripts/` is the
+      documentation `scripts/archive/README.md`.
+- [x] The paper's references to `3cc32ad`, `aaaf04c`, `852649a3`,
+      `de60ba43`, and `v0.1.1` are unchanged (the paper is not modified
+      on this branch).
+- [x] `README.md` contains the note:
       “Source comments and historical development records are in Italian;
       the paper, certificates, and audit reports are in English.”
-- [ ] No new audit or certificate regeneration is required for this
+- [x] No new audit or certificate regeneration is required for this
       operation.
 
 ## Open decisions
 
-1. Do checkpoints, reviews, and provenance stay in Italian or get
-   translated?
+1. Keep checkpoints, reviews, and provenance in Italian (decision:
+   yes, as historical records; reconsider only if zero visible Italian
+   is required).
 2. Should a documentation-only release be made, or are commits enough?
-3. Should the concrete audit prompt be translated or kept as evidence?
-4. Publication route: GitHub release + Zenodo DOI is the default; is
+3. Publication route: GitHub release + Zenodo DOI is the default; is
    arXiv or journal submission wanted later?
 
 ## Not applicable in this plan

@@ -24,23 +24,24 @@ audit are required for this operation.
 `docs/MATHEMATICS.md`, `docs/COMPUTATIONAL_METHOD.md`,
 `docs/OPEN_ISSUES.md`, `docs/PROOF_STRUCTURE.md`, the index READMEs,
 English historical summaries of `docs/ASYMPTOTIC.md` and
-`docs/HANDOFF.md`, `docs/AUDIT_PROMPT_2026-12-04.md`, and updated status
-sections of `docs/TRUSTED_CORE.md` and `docs/M4_DERIVATION.md`.
+`docs/HANDOFF.md`, `docs/AUDIT_PROMPT_2026-12-04.md`,
+`docs/AUDIT_PROMPT_TEMPLATE.md`, and updated status sections of
+`docs/TRUSTED_CORE.md` and `docs/M4_DERIVATION.md`.
 
 | File | Lines | Action |
 |---|---:|---|
-| `README.md` | 178 | Translate **and update**: it still says the independent audit is pending. |
-| `docs/STATUS.md` | 822 | Translate and update: it still contains “audit pending”. |
-| `docs/MATHEMATICS.md` | 467 | Translate; update the final audit note. |
-| `docs/COMPUTATIONAL_METHOD.md` | 762 | Translate; update the “independent audit still required” conclusions. |
-| `docs/OPEN_ISSUES.md` | 594 | Translate; many items are historical or closed. |
-| `docs/PROOF_STRUCTURE.md` | 200 | Translate; the final note is superseded by the current state. |
-| `docs/ASYMPTOTIC.md` | 698 | Translate or add an English summary; it is marked historical. |
-| `docs/HANDOFF.md` | 324 | Translate or mark as historical in English. |
-| `docs/paper/README.md` | 50 | Translate. |
-| `docs/AUDIT_PROMPT_2026-12-04.md` | 162 | Translate if the concrete audit prompt is to be English; it is not hash-bound. |
-| `docs/checkpoints/README.md` | 44 | Translate the index; numbered checkpoints remain historical. |
-| `scripts/archive/README.md` | 29 | Translate: it is documentation, not code. |
+| `README.md` | 178 | Done 2026-12-05: translated and updated. |
+| `docs/STATUS.md` | 822 | Done 2026-12-05: translated and updated. |
+| `docs/MATHEMATICS.md` | 467 | Done 2026-12-05: translated and updated. |
+| `docs/COMPUTATIONAL_METHOD.md` | 762 | Done 2026-12-05: translated and updated. |
+| `docs/OPEN_ISSUES.md` | 594 | Done 2026-12-05: translated and updated. |
+| `docs/PROOF_STRUCTURE.md` | 200 | Done 2026-12-05: translated and updated. |
+| `docs/ASYMPTOTIC.md` | 698 | Done 2026-12-05: English historical summary. |
+| `docs/HANDOFF.md` | 324 | Done 2026-12-05: English historical summary. |
+| `docs/paper/README.md` | 50 | Done 2026-12-05: translated. |
+| `docs/AUDIT_PROMPT_2026-12-04.md` | 162 | Done 2026-12-05: translated as historical prompt. |
+| `docs/checkpoints/README.md` | 44 | Done 2026-12-05: translated. |
+| `scripts/archive/README.md` | 29 | Done 2026-12-05: translated. |
 | `results/logs/2026-12-04_tail_cover_02_1_summary.md` | 42 | Keep as is: log evidence, not translated. |
 
 Approximate total: **4,400 lines**.
@@ -82,8 +83,9 @@ translated too, with the risk of altering historical documents.
 
 ## Warning: translation is not the same as updating
 
-Several Italian documents are also out of date with respect to the
-current state:
+The documents below were out of date with respect to the current state;
+they were translated and updated on 2026-12-05. The list records what
+had to be corrected, not current work.
 
 - `README.md`: audit not yet performed, previous release;
 - `docs/STATUS.md`: “audit pending”;
